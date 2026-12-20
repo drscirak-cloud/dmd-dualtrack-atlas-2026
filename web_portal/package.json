@@ -1,0 +1,19 @@
+{
+  "name": "dmd-dualtrack-portal",
+  "version": "4.16.0",
+  "private": true,
+  "type": "module",
+  "description": "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (v4.16)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "@microsoft/focusgroup-polyfill": "^1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

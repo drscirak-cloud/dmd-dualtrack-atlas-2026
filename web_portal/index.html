@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch {}
+    </script>
+    <title>DMD Dual-Track Systematics (Atlas v4.16) | Variant Explorer, 3D Viewer, Submit &amp; UCSC Hub</title>
+    <meta
+      name="description"
+      content="Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (v4.16): ClinVar+LOVD 5-PDB within-template benchmark, cross-model splicing comparison, ESM1b, 3D PDB viewer, and 100% REVEL-free hg38 UCSC Track Hub."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/dmd-app-icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdbe-molstar@3.2.0/build/pdbe-molstar-light.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="./icons/dmd-app-icon.svg" alt="" width="34" height="34" class="brand-icon" />
+          <div>
+            <div class="brand-title">DMD Dual-Track Systematics</div>
+            <div class="brand-sub">NM_004006.3 (Dp427m) · GRCh38 / hg38 · Atlas v4.16</div>
+          </div>
+        </div>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#overview" data-route="overview" aria-current="page">Overview</a>
+          <a href="#saturation" data-route="saturation">6.73M Atlas</a>
+          <a href="#deletions" data-route="deletions">Deletions &amp; SR (246)</a>
+          <a href="#missense" data-route="missense">Missense &amp; Splicing (77)</a>
+          <a href="#structures" data-route="structures">3D PDB Viewer</a>
+          <a href="#ucsc" data-route="ucsc">UCSC Track Hub</a>
+          <a href="#submit" data-route="submit">Submit Variant</a>
+          <a href="#methods" data-route="methods">Methods &amp; Downloads</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="installPwaBtn" class="btn btn-secondary btn-sm" hidden>
+            Install App
+          </button>
+          <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-sm">
+            <span class="theme-label-light">Switch to dark theme</span>
+            <span class="theme-label-dark">Switch to light theme</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-shell" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>DMD Dual-Track Systematics (Release v4.16)</strong> · Canonical anchor
+          <code>ENSG00000198947.19</code> · <code>NM_004006.3</code> / <code>ENST00000357033.9</code> ·
+          <code>chrX:31,097,677-33,339,609</code> (minus strand)
+        </div>
+        <div class="footer-meta">
+          Cirak, Akpulat, Özdemir, Bamborschke, Yiş, Ostojić, Thiele, Motameny · Correspondence: Sebahattin Cirak, MD (ORCID 0009-0001-1011-2618), Ulm University Medical Center, Frauensteige 10, 89075 Ulm · sebahattin.cirak@uni-ulm.de · BMBF/DZKJ 01GL2407A · DFG CI 218/1-1, CI 218/5-1, WGGC 407493903 · Code: MIT | Original Atlas &amp; REVEL-Free Hub: CC-BY-NC-4.0 | gnomAD v4.1 Primary Overlay: CC0 1.0
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="detailDialog" closedby="any" aria-labelledby="dialogTitle" class="detail-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="dialogEyebrow"></p>
+          <h2 id="dialogTitle">Details</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost btn-sm" aria-label="Close detail dialog">Close</button>
+        </form>
+      </div>
+      <div id="dialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <div id="sortStatusRegion" role="status" class="visually-hidden" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

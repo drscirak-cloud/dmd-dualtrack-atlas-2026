@@ -1,0 +1,6 @@
+hub DMD_Saturation_Atlas_v4_16
+shortLabel DMD Saturation v4.16
+longLabel DMD Mechanism-Based Saturation Atlas v4.16 (6,725,799 SNVs, OpenSpliceAI MANE 10kb, AlphaMissense, ESM1b, masked ThermoMPNN, gnomAD v4.1 CC0)
+genomesFile genomes.txt
+email sebahattin.cirak@uni-ulm.de
+descriptionUrl hg38/dmd_v4_16_hub.html

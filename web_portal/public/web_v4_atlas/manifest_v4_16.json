@@ -1,0 +1,492 @@
+{
+  "version": "v4.16",
+  "generated_utc": "2026-12-20T07:30:59Z",
+  "counts": {
+    "total_snvs": 6725799,
+    "coding_snvs": 33174,
+    "exon_flank50_snvs": 70278,
+    "high_splice_ge_0p20": 6228,
+    "high_splice_ge_0p50": 2484,
+    "alphamissense_enst00000357033": 24447,
+    "esm1b_p11532": 24451,
+    "revel_enst00000357033": 0,
+    "thermompnn_pdb_count": 6,
+    "thermompnn_clean_human_wt_missense_snvs": 5192,
+    "thermompnn_clean_human_wt_residues": 782,
+    "thermompnn_clean_human_wt_theoretical_subs": 14858,
+    "thermompnn_masked_construct_snvs": 27,
+    "gnomad_v4_1_snvs": 382162,
+    "coding_gnomad_v4_1_snvs": 5534,
+    "clinvar_grch38_valid_acgt_snvs": 9039,
+    "coding_clinvar_grch38_snvs": 6251
+  },
+  "bin_size": 51200,
+  "n_bins": 44,
+  "record_bytes": 40,
+  "bins": [
+    {
+      "bin_id": 0,
+      "file": "bins/locus_bin_00.bin.gz",
+      "start": 31097677,
+      "end": 31148876,
+      "n_bases": 51200,
+      "bytes_gz": 748671
+    },
+    {
+      "bin_id": 1,
+      "file": "bins/locus_bin_01.bin.gz",
+      "start": 31148877,
+      "end": 31200076,
+      "n_bases": 51200,
+      "bytes_gz": 740823
+    },
+    {
+      "bin_id": 2,
+      "file": "bins/locus_bin_02.bin.gz",
+      "start": 31200077,
+      "end": 31251276,
+      "n_bases": 51200,
+      "bytes_gz": 722314
+    },
+    {
+      "bin_id": 3,
+      "file": "bins/locus_bin_03.bin.gz",
+      "start": 31251277,
+      "end": 31302476,
+      "n_bases": 51200,
+      "bytes_gz": 743050
+    },
+    {
+      "bin_id": 4,
+      "file": "bins/locus_bin_04.bin.gz",
+      "start": 31302477,
+      "end": 31353676,
+      "n_bases": 51200,
+      "bytes_gz": 726209
+    },
+    {
+      "bin_id": 5,
+      "file": "bins/locus_bin_05.bin.gz",
+      "start": 31353677,
+      "end": 31404876,
+      "n_bases": 51200,
+      "bytes_gz": 706565
+    },
+    {
+      "bin_id": 6,
+      "file": "bins/locus_bin_06.bin.gz",
+      "start": 31404877,
+      "end": 31456076,
+      "n_bases": 51200,
+      "bytes_gz": 726401
+    },
+    {
+      "bin_id": 7,
+      "file": "bins/locus_bin_07.bin.gz",
+      "start": 31456077,
+      "end": 31507276,
+      "n_bases": 51200,
+      "bytes_gz": 729062
+    },
+    {
+      "bin_id": 8,
+      "file": "bins/locus_bin_08.bin.gz",
+      "start": 31507277,
+      "end": 31558476,
+      "n_bases": 51200,
+      "bytes_gz": 717050
+    },
+    {
+      "bin_id": 9,
+      "file": "bins/locus_bin_09.bin.gz",
+      "start": 31558477,
+      "end": 31609676,
+      "n_bases": 51200,
+      "bytes_gz": 729787
+    },
+    {
+      "bin_id": 10,
+      "file": "bins/locus_bin_10.bin.gz",
+      "start": 31609677,
+      "end": 31660876,
+      "n_bases": 51200,
+      "bytes_gz": 738494
+    },
+    {
+      "bin_id": 11,
+      "file": "bins/locus_bin_11.bin.gz",
+      "start": 31660877,
+      "end": 31712076,
+      "n_bases": 51200,
+      "bytes_gz": 710773
+    },
+    {
+      "bin_id": 12,
+      "file": "bins/locus_bin_12.bin.gz",
+      "start": 31712077,
+      "end": 31763276,
+      "n_bases": 51200,
+      "bytes_gz": 726019
+    },
+    {
+      "bin_id": 13,
+      "file": "bins/locus_bin_13.bin.gz",
+      "start": 31763277,
+      "end": 31814476,
+      "n_bases": 51200,
+      "bytes_gz": 718293
+    },
+    {
+      "bin_id": 14,
+      "file": "bins/locus_bin_14.bin.gz",
+      "start": 31814477,
+      "end": 31865676,
+      "n_bases": 51200,
+      "bytes_gz": 717442
+    },
+    {
+      "bin_id": 15,
+      "file": "bins/locus_bin_15.bin.gz",
+      "start": 31865677,
+      "end": 31916876,
+      "n_bases": 51200,
+      "bytes_gz": 721241
+    },
+    {
+      "bin_id": 16,
+      "file": "bins/locus_bin_16.bin.gz",
+      "start": 31916877,
+      "end": 31968076,
+      "n_bases": 51200,
+      "bytes_gz": 724373
+    },
+    {
+      "bin_id": 17,
+      "file": "bins/locus_bin_17.bin.gz",
+      "start": 31968077,
+      "end": 32019276,
+      "n_bases": 51200,
+      "bytes_gz": 732974
+    },
+    {
+      "bin_id": 18,
+      "file": "bins/locus_bin_18.bin.gz",
+      "start": 32019277,
+      "end": 32070476,
+      "n_bases": 51200,
+      "bytes_gz": 725034
+    },
+    {
+      "bin_id": 19,
+      "file": "bins/locus_bin_19.bin.gz",
+      "start": 32070477,
+      "end": 32121676,
+      "n_bases": 51200,
+      "bytes_gz": 723240
+    },
+    {
+      "bin_id": 20,
+      "file": "bins/locus_bin_20.bin.gz",
+      "start": 32121677,
+      "end": 32172876,
+      "n_bases": 51200,
+      "bytes_gz": 730253
+    },
+    {
+      "bin_id": 21,
+      "file": "bins/locus_bin_21.bin.gz",
+      "start": 32172877,
+      "end": 32224076,
+      "n_bases": 51200,
+      "bytes_gz": 737757
+    },
+    {
+      "bin_id": 22,
+      "file": "bins/locus_bin_22.bin.gz",
+      "start": 32224077,
+      "end": 32275276,
+      "n_bases": 51200,
+      "bytes_gz": 724243
+    },
+    {
+      "bin_id": 23,
+      "file": "bins/locus_bin_23.bin.gz",
+      "start": 32275277,
+      "end": 32326476,
+      "n_bases": 51200,
+      "bytes_gz": 715946
+    },
+    {
+      "bin_id": 24,
+      "file": "bins/locus_bin_24.bin.gz",
+      "start": 32326477,
+      "end": 32377676,
+      "n_bases": 51200,
+      "bytes_gz": 763741
+    },
+    {
+      "bin_id": 25,
+      "file": "bins/locus_bin_25.bin.gz",
+      "start": 32377677,
+      "end": 32428876,
+      "n_bases": 51200,
+      "bytes_gz": 741509
+    },
+    {
+      "bin_id": 26,
+      "file": "bins/locus_bin_26.bin.gz",
+      "start": 32428877,
+      "end": 32480076,
+      "n_bases": 51200,
+      "bytes_gz": 746446
+    },
+    {
+      "bin_id": 27,
+      "file": "bins/locus_bin_27.bin.gz",
+      "start": 32480077,
+      "end": 32531276,
+      "n_bases": 51200,
+      "bytes_gz": 732152
+    },
+    {
+      "bin_id": 28,
+      "file": "bins/locus_bin_28.bin.gz",
+      "start": 32531277,
+      "end": 32582476,
+      "n_bases": 51200,
+      "bytes_gz": 731658
+    },
+    {
+      "bin_id": 29,
+      "file": "bins/locus_bin_29.bin.gz",
+      "start": 32582477,
+      "end": 32633676,
+      "n_bases": 51200,
+      "bytes_gz": 721854
+    },
+    {
+      "bin_id": 30,
+      "file": "bins/locus_bin_30.bin.gz",
+      "start": 32633677,
+      "end": 32684876,
+      "n_bases": 51200,
+      "bytes_gz": 728242
+    },
+    {
+      "bin_id": 31,
+      "file": "bins/locus_bin_31.bin.gz",
+      "start": 32684877,
+      "end": 32736076,
+      "n_bases": 51200,
+      "bytes_gz": 717781
+    },
+    {
+      "bin_id": 32,
+      "file": "bins/locus_bin_32.bin.gz",
+      "start": 32736077,
+      "end": 32787276,
+      "n_bases": 51200,
+      "bytes_gz": 718728
+    },
+    {
+      "bin_id": 33,
+      "file": "bins/locus_bin_33.bin.gz",
+      "start": 32787277,
+      "end": 32838476,
+      "n_bases": 51200,
+      "bytes_gz": 714637
+    },
+    {
+      "bin_id": 34,
+      "file": "bins/locus_bin_34.bin.gz",
+      "start": 32838477,
+      "end": 32889676,
+      "n_bases": 51200,
+      "bytes_gz": 714288
+    },
+    {
+      "bin_id": 35,
+      "file": "bins/locus_bin_35.bin.gz",
+      "start": 32889677,
+      "end": 32940876,
+      "n_bases": 51200,
+      "bytes_gz": 724819
+    },
+    {
+      "bin_id": 36,
+      "file": "bins/locus_bin_36.bin.gz",
+      "start": 32940877,
+      "end": 32992076,
+      "n_bases": 51200,
+      "bytes_gz": 722791
+    },
+    {
+      "bin_id": 37,
+      "file": "bins/locus_bin_37.bin.gz",
+      "start": 32992077,
+      "end": 33043276,
+      "n_bases": 51200,
+      "bytes_gz": 723899
+    },
+    {
+      "bin_id": 38,
+      "file": "bins/locus_bin_38.bin.gz",
+      "start": 33043277,
+      "end": 33094476,
+      "n_bases": 51200,
+      "bytes_gz": 723025
+    },
+    {
+      "bin_id": 39,
+      "file": "bins/locus_bin_39.bin.gz",
+      "start": 33094477,
+      "end": 33145676,
+      "n_bases": 51200,
+      "bytes_gz": 724159
+    },
+    {
+      "bin_id": 40,
+      "file": "bins/locus_bin_40.bin.gz",
+      "start": 33145677,
+      "end": 33196876,
+      "n_bases": 51200,
+      "bytes_gz": 726843
+    },
+    {
+      "bin_id": 41,
+      "file": "bins/locus_bin_41.bin.gz",
+      "start": 33196877,
+      "end": 33248076,
+      "n_bases": 51200,
+      "bytes_gz": 731523
+    },
+    {
+      "bin_id": 42,
+      "file": "bins/locus_bin_42.bin.gz",
+      "start": 33248077,
+      "end": 33299276,
+      "n_bases": 51200,
+      "bytes_gz": 733696
+    },
+    {
+      "bin_id": 43,
+      "file": "bins/locus_bin_43.bin.gz",
+      "start": 33299277,
+      "end": 33339609,
+      "n_bases": 40333,
+      "bytes_gz": 579611
+    }
+  ],
+  "generated_local": "2026-12-20 08:30:59 MEZ",
+  "v4_16_publication_files": {
+    ".zenodo.json": "81e28148e56290e6f96a28234638573a86aa19308c772eac055cef6600173bce",
+    "CITATION.cff": "18acfa96661cf8d08b06fd6b0aa5de5e680fb4a5bc416eb17c5615c1107626c3",
+    "LICENSE": "9edc3a989494fc579376a47afc0fe45ea1b9e686692d35641a442dcc41457521",
+    "LICENSE_CODE_MIT.txt": "69e2bcbd77abf2777c08ac26ffb36ce0635971313396c2c03f12ab07ef62379f",
+    "LICENSE_DATA_CC_BY_NC_4_0.txt": "9e7ba842b88fbafa07d61431e76b95e501a3540a8d0aa87c6c4fb69631a1689b",
+    "LICENSE_GNOMAD_CC0_1_0.txt": "abbb0479731bb003a6975006bcf5c1f0b1d2549c3cf0b24d891bcb0057a4744b",
+    "README_PEER_REVIEW_v4_16.md": "d633e2528a6d59f22af67077b628515582a522ac89b2e1fe336fc81b94aa5d8a",
+    "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": "237c80dfae6cef2905da465c96bc5ebd8c610beb63ba5efc11f60182a8e374f3",
+    "code_reproducibility/fetch_revel_enst00000357033_v4_16.py": "6306f336ce93cf7f6caf250dfd38e90957a78a27d3f0e827b91f978d25fe5b6d",
+    "code_reproducibility/generate_all_figures_v4_16.py": "6aff85db7864541c11fe5f31e0989d724ae40de523bf8a4b212edb6baaadfd7d",
+    "code_reproducibility/requirements.txt": "e76059e8d1ba3c81d8e718fcf1b34d61ad107ea9a77b218c02db8036105258b1",
+    "code_reproducibility/run_track3_v3_2_5_corrected_evaluation.py": "1604311fe97e98b39a2f8205f98d77baf7fff5e24ea2295a161f7cc056449112",
+    "code_reproducibility/triage_dmd_variant.py": "319efffc3bb0fa75c9b1869283212d0f30a0a9a783b4566943abc9ecfcc7bb4c",
+    "code_reproducibility/verify_v4_16_all_claims_offline.py": "973f5721f57780e108f21d23a89092abfc976e33d944f51eb45f10a0328821ce",
+    "figures_450dpi/DMD_DualTrack_v4_16_All_Figures_450DPI.pptx": "89bf3046125cfc7e54d1b151ace87d06391aeb4ed6a5754128c2064b681639de",
+    "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.pdf": "3159841a613b53592dfd158ff6dfa944198f167a253637ae7a60fbc827112e5e",
+    "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.png": "af792a9dfb06b35e57006c73b70da0c32312d6fcbe4bce9859e0bbd1231894a4",
+    "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.pptx": "c82da177cd32d495aed37f4cceb6783686c966aef6b455809f1cea45335b8223",
+    "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.svg": "b4966117a9ad908d021847c26cb83242329c490f7ce76430d283c9a9460f0394",
+    "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.tif": "cb1c0ff1c824da04e1bb182306fcf3b98da87bfb48c29e1f372874fa0a6d27c7",
+    "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.pdf": "b22b63a2d0260c43ad1c793c5062b7c5108a57c3c3392b65513f7c6437cbff0d",
+    "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.png": "096e061f6fee40e57d0d276186bbdd10d02e6505037e3940328e5b807ad1238c",
+    "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.pptx": "4274d4b9ee10fed8225cdb3e1fc77fba01fbac89796f0969721cc3aa71f66b74",
+    "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.svg": "e293ec62834ba88f44b09012af0f3ff2dd4d989166d840b564de2d3f02338949",
+    "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.tif": "150c8d0d6dba8c2108d884f1e716e9701ea3ea0fbc602b39fbce475597993970",
+    "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.pdf": "f6f6b834b13fecd4910886a9222b27f90024942c476c88e125335e37848f63d7",
+    "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.png": "729b3e03dbdb3ed4bd4c341c2a4fe252006510fcfa2b27181ea9023a216eece9",
+    "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.pptx": "cfa829fa75d72fa56731493310ae28877b69677f0d123e3957e5fe8ec8d27896",
+    "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.svg": "831c5ae158bf77f5cbc6c98dc82cb37846d1f17ef23eae4d94d9cdcd40a5ea87",
+    "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.tif": "2eb8c0b0f53858b5b0c52423d31f2c253a5a720d5dfac6c460f1efb5b0e1b815",
+    "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.pdf": "4d13b9fbbea1e8b29dd0dd4bac47e84225f5c07d54132a54220ae72372665278",
+    "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.png": "b0db7e385ae01f1ce12b9d5ac474d7e4266756e223af7fe99634943426e3c84a",
+    "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.pptx": "91f405a8ed22175217b9192fc240753d647703e022420773120d489004925ac8",
+    "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.svg": "ab094793830889b1960d930b7ec697e7c6e86577ea4ddce5880d11c5bfdd8f06",
+    "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.tif": "37539a4c72642b10dde9fb36cecb274bc503a2741f24b71dbfa6a2a7b3b68fb5",
+    "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.pdf": "8c5ef323d54ffefe9bcf3de1e90e0df5d165cca798702fa26d703e8d4a766fe6",
+    "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.png": "1b4908a3c5d5c28927c90a774fc2d8cf7683f63d0a6e2e08066f4c335f8f39ef",
+    "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.pptx": "938577f630221253f7537e1044fdc64acce2b3e1efea43cd5423da6025f1eed0",
+    "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.svg": "54493c36077fdf838be526be0f8896557aa17dbfd6e51e1e0fa2eaf68de4a5c0",
+    "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.tif": "1056d69d647f0eb998797aaed30625c1ccb2d9d60e1c13bd241f1653249c8c2a",
+    "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.pdf": "b9b776da685ffc44efabd12728a2e4d3d9eaa640aaf36eb707f2044a962e1d1e",
+    "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.png": "2b339a2eadaabaab3e462d708e0bdcad551c463b7b5f958ae793225d6ab27c8d",
+    "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.pptx": "e8622b70e11a9503a9ed2149688a15c7b8e373810dceea66ab07cf0d0fe0c549",
+    "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.svg": "44d0e795e2f304afd57e050ce8e0c61a887b9b189343f0bd46fc35b8284127ca",
+    "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.tif": "a2a6abc78fbb3b3f630918ee211c391310b2ae1a3b2b5f15ebad65bffb4a5578",
+    "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.pdf": "3ae986570c6a7cd7112689ffdb6aefe1fbfdccce41c8736f566ea48ceedebef5",
+    "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.png": "dcd572559a242d288b9aee00c913f6b607a8fc104e3a9e0bf5efc5c6156a0fa0",
+    "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.pptx": "77423e5723b60e9ca0effc095b08bb539ac227a801b29d0d193c2924ae1ff5e0",
+    "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.svg": "5a3753dcd4c0e6573ccbcc4a84cb1e8249cadfd39273420306dc8e9d2502c259",
+    "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.tif": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "ff1cce34417e68cce3c9a8a44ace6e19efa52f111563ac3d2f12f957370683c2",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "68c99fb03120e8d4e10b1353ebd996622effa72c7425eeca3b0a64eacffd5cb1",
+    "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": "03bef07baf78dff097ccb9d13e3cf649fc0bbeccfe25c88cc00f9a82eaea8ada",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "3ecc8b7d9e9fd6c9559d65270e7bf184030918f9fddaa27c07bfd4cac229703b",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "148552d5b498656d04aee963761dfe3392d10a1fe9320cd9ee3f7885c05a23d1",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": "27a698694e54d4f24aefbe42ac94cc0d1626af7829820f16b322aaab3ea40cdc",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": "e23599ebe3f37b2569e233b791514711a51799d4c3ec295061a4112774a53503",
+    "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": "04dd6369f00ca66e008732d8850eb19e395965668ccd62db50d3e3c544932aed",
+    "repaired_data/Track3_Full_Evaluation_Results_v4_16_strict_precision.json": "5525b93efa84c0341c798684b7e4c5ccbd8e71797fa7c2c109ee4ce343b99696",
+    "repaired_data/cds_33174_original_v4_16_CC_BY_NC.json.gz": "36eeee16b29dde1758d7a1a01d82b3fb2e5a1ea76efc791ec1fe4264126d3277",
+    "repaired_data/delEx44_45_InterRun_Seed_Audit_v4_16.csv": "2194d2703721d13244188e04d6afa56601714272a1682eb02de4f9b80b5d8dbe",
+    "repaired_data/fetch_lovd_dmd_pdb_v4_16.py": "237c80dfae6cef2905da465c96bc5ebd8c610beb63ba5efc11f60182a8e374f3",
+    "repaired_data/fetch_revel_enst00000357033_v4_16.py": "6306f336ce93cf7f6caf250dfd38e90957a78a27d3f0e827b91f978d25fe5b6d",
+    "repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
+    "repaired_data/high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
+    "repaired_data/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
+    "repaired_data/pdb_renders_3d/1EG4_3d.png": "9d189b7e2bf9fe7c67c9a547622af951f391b5ed4bae08df15a3a56f52613905",
+    "repaired_data/pdb_renders_3d/8YT8_3d.png": "1bf89fa6e4246c56c6279bea6923759d0bdd61c2c6a2af1a5ae24d4ee9018532",
+    "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
+    "repaired_data/pdb_renders_3d/pdb_3d_coords.json": "0285efc9d5c47d46c93d30de0828b806ae7f956bb93d40c424be34930897f814",
+    "repaired_data/spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0",
+    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "36fa89b19405bd57dc0cd3657b95adf72d0bf066c137ea59f7bd2e0d111d3d15",
+    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "4bd3898920d52e4e5396ab014f4891d786b4ac7e4119f100926fe83d37ff97f6",
+    "tables/Table1_Missense_Benchmark_Summary_v4_16.csv": "57c557c3e8698aaff36f76cb37aefa044e76a4135661c76085d6a32d8ddec575",
+    "tables/Table2_CrossModel_Splicing_Threshold_Performance_v4_16.csv": "84e71dbca163e9562d3704d715de9dc04bdd4431d23067865ae2d8cd2bf40378",
+    "tables/Table3_Deletion_Methodological_Evaluation_v4_16.csv": "300d839c529d624f9d7a6238b336a8e0e3624c35f9be626ac723b5e9ebdfc58c",
+    "tables/TableS10_Henderson2010_ABD1_9D58_Validation_v4_16.csv": "2a0f29399e44a13c83a5d7933b50bd573dbb0602a1b350d987ff2a451754d5cb",
+    "tables/TableS11_Protocol_Deviations_and_Timestamps_v4_16.csv": "71567bfa390f191cc37ac3c139b9ef1866949c0465a7bbe0cb47f421824db51c",
+    "tables/TableS12_Clinical_20Junctions_v4_16.csv": "d6243e8f26df27a5dcaaf8dd3bc59390897417c3848b0f55dd992b5740a26c8d",
+    "tables/TableS13_Literature_60Junctions_Presence_v4_16.csv": "b7e8f0c6d1593f57e5133983cf94f420f0c4263dd740e48d9d0ba325c445e3e3",
+    "tables/TableS14_Biopsy_WesternBlot_Evaluation_v4_16.csv": "2a90c18c66956898e88e7d288238cb38dddcb79a14a2d8d4cae5465363e4bbca",
+    "tables/TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv": "fe78ac645c0b9c50951588fb519efdbec5772748dc12708d39ada9dc151bff03",
+    "tables/TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": "ed9922c71c9a315addde3e19778e0c3bfc4f4e520dac94daa51f8fedf7d64613",
+    "tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv": "fe794abd8f8280f966341ca8461e01ec6f64a97d8202f2fb30232f8a8d7e697f",
+    "tables/TableS1_Original_77_ClinVar_Missense_v4_16.csv": "6297770cd5f0f6af474b6d45ffafe289671829386bff39d9f9a268d24c8a4c33",
+    "tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv": "f4c7c3a3f1edef1d12bcb87e30b9980ae26b544c85536e0626dadb82edc6d68f",
+    "tables/TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": "35857648707343f3674fb1c45b9ca0da1770a8d83017c2e546e6b31282019736",
+    "tables/TableS4_Missense_Sensitivity_Cohorts_v4_16.csv": "d6ed56cf3a7589a31a83e22a83b1a8a1d4f9af74dbc7237a2cb778c2bb6ba46f",
+    "tables/TableS5_Strict62_11Control_LOO_Diagnostic_v4_16.csv": "8feab9914d47839ab333d97ec22e7f62dcf9a9aad1bde44c547c2bf76bd1bd46",
+    "tables/TableS6_External_Experimental_RNA_CrossModel_v4_16.csv": "250b4200b32ef1f7d43703517710cb43c57ef0b610c0becfe5a2cc620903023b",
+    "tables/TableS7_FullLocus_Saturation_Summary_and_ClinVar_v4_16.csv": "fbbb96e2552b69cd40993f14038edcb4e6928a970d5eaca4d249a8ccf88be398",
+    "tables/TableS8_AlphaMissense_Isoform_Anchoring_76Alleles_v4_16.csv": "c410163e51a34eb048b269a576ab4a8cbe512ad12c2298d54ab7feee1979684a",
+    "tables/TableS9_DeepIntronic_ClinVar_and_Candidates_v4_16.csv": "6c3e39d21c4bcb105228c2bfc33241d401719f6596d37fec99ce72f74fe324e3",
+    "ucsc_v4_16/genomes.txt": "6fd8e4783f0b42d6d47abb68cf14af911f57b3431fb09ab293ffd11d831f49dc",
+    "ucsc_v4_16/hg38/dmd_v4_16_coding_33174_saturation.as": "f0d2db6e5120e7bf03940362bdad96dc9e5f56847c514a470dd7313116ff9a94",
+    "ucsc_v4_16/hg38/dmd_v4_16_coding_33174_saturation.bb": "13b2a72ba9dd0edb25cc70a41eaaf9cada091dc4891e88dd8b07ee618c6c0035",
+    "ucsc_v4_16/hg38/dmd_v4_16_hub.html": "505d3ea9070eb59d72630dfaae9315f994807d85f1c2c9e59ba44a61647ae6c5",
+    "ucsc_v4_16/hg38/dmd_v4_16_thermompnn_pdb_maxddg.bw": "3405bba68d71bd295d5af4a8c3c356a6015fcc3aebca0cfd8772a0e9c34d778f",
+    "ucsc_v4_16/hg38/dmd_v4_high_splice_all_locus.as": "8045b5a4153298eb6dd17d854941ef468857b8dcf05176c2864ebdd18b121b09",
+    "ucsc_v4_16/hg38/dmd_v4_high_splice_all_locus.bb": "5ad17883b249227f73d24dc51463022dd6a42148e8143cbd169aac341409e68a",
+    "ucsc_v4_16/hg38/dmd_v4_openspliceai_altA.bw": "9707def27ce5df87371ef542f15e34703a945f837ef5f34160b44ca55194e411",
+    "ucsc_v4_16/hg38/dmd_v4_openspliceai_altC.bw": "915036b8b1b5bc23db7a7e91d4949bf2f31a9dd3d84527bce65f21013110bcfa",
+    "ucsc_v4_16/hg38/dmd_v4_openspliceai_altG.bw": "e80109b0e0947f385eb11652a27dafcfea6cf49e5ade40ef454332c4189a679b",
+    "ucsc_v4_16/hg38/dmd_v4_openspliceai_altT.bw": "c23d05ecbf7349e29b0625f3528efe87cecb5db8926316559e3d6d5479889fe2",
+    "ucsc_v4_16/hg38/dmd_v4_openspliceai_maxdelta_2p24mb.bw": "ae244c0c717bdecfc4b06c8d7019bd38f91c27e80418ff3bf154681a93e919a2",
+    "ucsc_v4_16/hg38/dmd_v4_phylop100way.bw": "3e504b75b2551090222fb4c7fe260402193bc95c7449c80d842035e1a808d1c1",
+    "ucsc_v4_16/hg38/trackDb.txt": "158e7ad2c8c2ad7354a7da2e4fa3e72f36ad1bcee278b6a8446549fdc643c714",
+    "ucsc_v4_16/hub.txt": "81d4c237ac17ede6b3a68aa6fa1fb99f0edc79db9ba32c249a98ff15a63b4932",
+    "ucsc_v4_16/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58"
+  }
+}

@@ -1,0 +1,26 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC-4.0)
+Applies to Original Derived Saturation-Atlas Outputs, Structured REVEL-Free Web Portal & Open Workbook,
+REVEL-Free UCSC Hub (ucsc_v4_16), Figures, and Manuscript (v4.16)
+
+Copyright (c) 2026 Sebahattin Cirak, MD (ORCID: 0009-0001-1011-2618)
+Ulm University Medical Center, Ulm University & German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Germany.
+Correspondence: sebahattin.cirak@uni-ulm.de
+
+You are free to:
+- Share: copy and redistribute the material in any medium or format
+- Adapt: remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution: You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- NonCommercial: You may not use the material for commercial purposes without explicit written permission from the copyright holder.
+- No additional restrictions: You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Scope and Separation of Upstream Licenses (v4.16; see Table S16):
+- Original coding atlas `repaired_data/cds_33174_original_v4_16_CC_BY_NC.json.gz` contains ONLY original OpenSpliceAI/ThermoMPNN/Zn2+ outputs, CC-BY-4.0 AlphaMissense, ESM1b P11532 LLR (Brandes et al. 2023; repository code MIT, precomputed score license not separately specified upstream), and public-domain ClinVar/phyloP annotations (ZERO gnomAD or REVEL columns).
+- Primary gnomAD v4.1 exome/genome allele frequencies and XY counts (`gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz`, web portal overlay, `ucsc_v4_16/`, and Tables S1, S2, S9, and S15) are distributed under the official Broad Institute CC0 1.0 Public Domain Dedication (`LICENSE_GNOMAD_CC0_1_0.txt`; subject to no-re-identification terms).
+- Bundled 236-variant CLI splicing cache (`repaired_data/spliceai_pangolin_cache_v4_16_NC.json`) contains derived Illumina SpliceAI scores originating from CC BY-NC 4.0 models (source code PolyForm Strict License 1.0.0, not redistributed) and is restricted to academic/non-commercial use.
+- Bulk Leiden LOVD v3 caches (`lovd_pdb_missense_cache.json`) and raw third-party LOVD columns are omitted pending written curator permission; verified `LOVD_DBID` pointers in Table S2 are reproducible via MIT script `fetch_lovd_dmd_pdb_v4_16.py`.
+- REVEL comparator scores are excluded completely from all structured open portal datasets (`index.js`, `cds_33174.json.gz`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook), all six figures, Tables S1 to S16, and all `ucsc_v4_16` Hub binaries; academic reference rows are consolidated in Table S17 (`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, 191 alleles; two single-variant illustrative scores cited in the CC-BY-NC-4.0 manuscript prose cross-reference Table S17) plus the archived 77-allele missense verification CSV, and remain reproducible via MIT script `fetch_revel_enst00000357033_v4_16.py`.
+- All original source code and reproduction scripts are licensed separately under the MIT License (`LICENSE_CODE_MIT.txt`).

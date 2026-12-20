@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DMD Dual-Track Icon">
+  <rect width="512" height="512" rx="96" fill="#00468B"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M84 196 C150 116, 230 116, 296 196 S410 276, 428 196" stroke="#FFFFFF" stroke-width="24"/>
+    <path d="M84 316 C150 236, 230 236, 296 316 S410 396, 428 316" stroke="#8BBCE6" stroke-width="24"/>
+    <line x1="156" y1="154" x2="156" y2="274" stroke="#B8D4EE" stroke-width="9" opacity="0.78"/>
+    <line x1="256" y1="168" x2="256" y2="288" stroke="#B8D4EE" stroke-width="9" opacity="0.78"/>
+    <line x1="356" y1="216" x2="356" y2="336" stroke="#B8D4EE" stroke-width="9" opacity="0.78"/>
+  </g>
+  <circle cx="156" cy="154" r="14" fill="#E0A04B"/>
+  <circle cx="356" cy="336" r="14" fill="#E57A6B"/>
+  <text x="256" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" letter-spacing="4">DMD</text>
+</svg>

@@ -1,0 +1,78 @@
+blinded_allele_id,local_3d_module,aa_pos_dp427m,mutation_label_1letter,structure_source,thermompnn_ddg_kcal_mol,thermompnn_9ec1_inv_q2937_to_r2937_kcal_mol,n_zn_cys_ligands_present,n_zn_ligands_le_2p7A,zn_sg_3313_A,zn_sg_3316_A,zn_sg_3337_A,zn_sg_3340_A,mean_zn_sg_dist_A,max_zn_sg_dist_A,sg_zn_sg_angles_deg,sg_zn_sg_tetrahedral_rmsd_deg,zn_coordination_geometry_note,missing_reason
+DMD_MS_001,M_R16_17_nNOS (AA 1992-2208),2196,C2196F,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2196
+DMD_MS_002,M_R16_17_nNOS (AA 1992-2208),2115,I2115M,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2115
+DMD_MS_003,M_R16_17_nNOS (AA 1992-2208),2205,R2205M,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2205
+DMD_MS_004,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",13,R13K,experimental_pdb_9D58_A,0.2583,,,,,,,,,,,,,
+DMD_MS_005,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3137,N3137S,experimental_pdb_1EG4_A,0.763,,,,,,,,,,,,,
+DMD_MS_006,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),3032,E3032K,experimental_pdb_9EC1_A,0.2253,,,,,,,,,,,,,
+DMD_MS_007,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",113,N113S,experimental_pdb_9D58_A,-0.6083,,,,,,,,,,,,,
+DMD_MS_008,M_R16_17_nNOS (AA 1992-2208),2125,Q2125H,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2125
+DMD_MS_009,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),451,D451Y,experimental_pdb_3UUN_A,-0.1198,,,,,,,,,,,,,
+DMD_MS_010,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",48,R48K,experimental_pdb_9D58_A,0.1386,,,,,,,,,,,,,
+DMD_MS_011,M_R16_17_nNOS (AA 1992-2208),2179,S2179N,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2179
+DMD_MS_012,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3134,D3134Y,experimental_pdb_1EG4_A,0.1314,,,,,,,,,,,,,
+DMD_MS_013,M_R16_17_nNOS (AA 1992-2208),2201,D2201G,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2201
+DMD_MS_014,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",140,L140V,experimental_pdb_9D58_A,0.4567,,,,,,,,,,,,,
+DMD_MS_015,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3153,C3153F,experimental_pdb_1EG4_A,0.3809,,,,,,,,,,,,,
+DMD_MS_016,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",171,A171P,experimental_pdb_9D58_A,3.6093,,,,,,,,,,,,,
+DMD_MS_017,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",112,W112L,experimental_pdb_9D58_A,1.2252,,,,,,,,,,,,,
+DMD_MS_018,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),2982,R2982Q,experimental_pdb_9EC1_A,-0.1486,,,,,,,,,,,,,
+DMD_MS_019,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",221,T221N,experimental_pdb_9D58_A,0.1034,,,,,,,,,,,,,
+DMD_MS_020,M_R16_17_nNOS (AA 1992-2208),2155,R2155W,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2155
+DMD_MS_021,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),433,C433Y,experimental_pdb_3UUN_A,0.1246,,,,,,,,,,,,,
+DMD_MS_022,M_R16_17_nNOS (AA 1992-2208),2097,G2097V,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2097
+DMD_MS_023,M_R16_17_nNOS (AA 1992-2208),2192,W2192C,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2192
+DMD_MS_024,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3144,P3144S,experimental_pdb_1EG4_A,0.1913,,,,,,,,,,,,,
+DMD_MS_025,M_R16_17_nNOS (AA 1992-2208),2191,R2191W,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2191
+DMD_MS_026,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),2942,A2942S,experimental_pdb_9EC1_A,0.7174,,,,,,,,,,,,,
+DMD_MS_027,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3214,K3214N,experimental_pdb_1EG4_A,1.7589,,,,,,,,,,,,,
+DMD_MS_028,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),415,D415N,experimental_pdb_3UUN_A,0.0505,,,,,,,,,,,,,
+DMD_MS_029,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),356,L356F,experimental_pdb_3UUN_A,0.231,,,,,,,,,,,,,
+DMD_MS_030,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3350,H3350Y,experimental_pdb_8YT8_E,-0.4616,,4,4,2.005,1.976,1.949,2.033,1.991,2.033,102.51;111.86;108.4;127.23;102.58;102.95,8.76,tetrahedral_4_cys_site,
+DMD_MS_031,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),3014,L3014F,experimental_pdb_9EC1_A,0.4323,,,,,,,,,,,,,
+DMD_MS_032,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),395,R395Q,experimental_pdb_3UUN_A,0.3039,,,,,,,,,,,,,
+DMD_MS_033,M_R16_17_nNOS (AA 1992-2208),2043,D2043G,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2043
+DMD_MS_034,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",232,I232M,experimental_pdb_9D58_A,1.2079,,,,,,,,,,,,,
+DMD_MS_035,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),341,L341Q,experimental_pdb_3UUN_A,1.2158,,,,,,,,,,,,,
+DMD_MS_036,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",135,N135S,experimental_pdb_9D58_A,0.3203,,,,,,,,,,,,,
+DMD_MS_037,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",242,Q242E,experimental_pdb_9D58_A,-0.1335,,,,,,,,,,,,,
+DMD_MS_038,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),377,D377E,experimental_pdb_3UUN_A,-0.2715,,,,,,,,,,,,,
+DMD_MS_039,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),343,R343H,experimental_pdb_3UUN_A,0.3418,,,,,,,,,,,,,
+DMD_MS_040,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),437,A437G,experimental_pdb_3UUN_A,1.1643,,,,,,,,,,,,,
+DMD_MS_041,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",223,P223S,experimental_pdb_9D58_A,2.6588,,,,,,,,,,,,,
+DMD_MS_042,M_R16_17_nNOS (AA 1992-2208),2068,P2068S,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2068
+DMD_MS_043,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3228,F3228L,experimental_pdb_1EG4_A,-0.1211,,,,,,,,,,,,,
+DMD_MS_044,M_R16_17_nNOS (AA 1992-2208),1995,Y1995D,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA1995
+DMD_MS_045,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",104,H104L,experimental_pdb_9D58_A,0.1913,,,,,,,,,,,,,
+DMD_MS_046,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",145,R145P,experimental_pdb_9D58_A,3.1794,,,,,,,,,,,,,
+DMD_MS_047,M_R16_17_nNOS (AA 1992-2208),2182,Q2182R,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2182
+DMD_MS_048,M_R16_17_nNOS (AA 1992-2208),2179,S2179G,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2179
+DMD_MS_049,M_R16_17_nNOS (AA 1992-2208),2005,T2005S,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2005
+DMD_MS_050,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3320,P3320L,experimental_pdb_8YT8_E,1.0192,,4,4,2.009,1.975,1.948,2.032,1.991,2.032,102.41;111.61;108.18;127.88;102.93;102.45,9.01,tetrahedral_4_cys_site,
+DMD_MS_051,M_R16_17_nNOS (AA 1992-2208),2047,Q2047R,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2047
+DMD_MS_052,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",109,G109A,experimental_pdb_9D58_A,-0.5707,,,,,,,,,,,,,
+DMD_MS_053,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),455,Q455E,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN)_AA455
+DMD_MS_054,M_R16_17_nNOS (AA 1992-2208),2098,R2098Q,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2098
+DMD_MS_055,M_R16_17_nNOS (AA 1992-2208),2048,S2048N,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2048
+DMD_MS_056,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),2986,A2986V,experimental_pdb_9EC1_A,0.3173,,,,,,,,,,,,,
+DMD_MS_057,M_R16_17_nNOS (AA 1992-2208),2108,R2108C,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2108
+DMD_MS_058,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3354,Y3354C,experimental_pdb_8YT8_E,0.1155,,4,4,2.009,1.983,1.958,2.044,1.998,2.044,102.39;113.42;107.95;129.59;100.7;100.6,10.23,tetrahedral_4_cys_site,
+DMD_MS_059,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),418,T418S,experimental_pdb_3UUN_A,0.0562,,,,,,,,,,,,,
+DMD_MS_060,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",227,S227C,experimental_pdb_9D58_A,-0.0709,,,,,,,,,,,,,
+DMD_MS_061,"M_ABD1 (AA 2-246; PDB 9D58, 1DXX)",108,L108P,experimental_pdb_9D58_A,3.2955,,,,,,,,,,,,,
+DMD_MS_062,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),405,K405T,experimental_pdb_3UUN_A,0.1568,,,,,,,,,,,,,
+DMD_MS_063,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),421,Q421E,experimental_pdb_3UUN_A,0.5345,,,,,,,,,,,,,
+DMD_MS_064,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),409,T409S,experimental_pdb_3UUN_A,0.0437,,,,,,,,,,,,,
+DMD_MS_065,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),366,G366V,experimental_pdb_3UUN_A,1.4914,,,,,,,,,,,,,
+DMD_MS_066,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3130,C3130G,experimental_pdb_1EG4_A,1.6243,,,,,,,,,,,,,
+DMD_MS_067,M_R16_17_nNOS (AA 1992-2208),2168,E2168Q,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2168
+DMD_MS_068,M_R16_17_nNOS (AA 1992-2208),1992,E1992D,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA1992
+DMD_MS_069,M_R16_17_nNOS (AA 1992-2208),2067,T2067M,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2067
+DMD_MS_070,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3313,C3313F,experimental_pdb_8YT8_E,-0.3,,3,2,,2.023,1.96,4.696,2.893,4.696,129.64;66.44;63.39,38.22,non_tetrahedral_3_cys_site_ligand_lost,
+DMD_MS_071,M_R16_17_nNOS (AA 1992-2208),2020,A2020P,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2020
+DMD_MS_072,M_R16_17_nNOS (AA 1992-2208),2031,L2031V,AF2_local_module_required,,,,,,,,,,,,,,thermompnn_ddg_kcal_mol:no_experimental_pdb_for_M_R16_17_nNOS (AA 1992-2208)_AA2031
+DMD_MS_073,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),2937,R2937Q,9EC1_dual_state_R2937_ref_and_native_Q2937,0.2658,-0.0091,,,,,,,,,,,,
+DMD_MS_074,M_SR_Junctions_Anchor_SR24 (AA 2933-3045; PDB 9EC1),2991,N2991K,experimental_pdb_9EC1_A,0.1165,,,,,,,,,,,,,
+DMD_MS_075,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3187,D3187G,experimental_pdb_1EG4_A,1.8535,,,,,,,,,,,,,
+DMD_MS_076,M_SR_Junctions_Anchor_SR1 (AA 338-456; PDB 3UUN),447,R447G,experimental_pdb_3UUN_A,0.8642,,,,,,,,,,,,,
+DMD_MS_077,"M_CRD_DGC (AA 3046-3364; PDB 1EG4, 8YT8, 9C3C)",3320,P3320T,experimental_pdb_8YT8_E,1.1061,,4,4,2.008,1.971,1.952,2.034,1.991,2.034,103.38;111.83;108.41;126.5;102.89;102.57,8.41,tetrahedral_4_cys_site,

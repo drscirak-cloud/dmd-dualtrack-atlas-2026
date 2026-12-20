@@ -1,0 +1,16 @@
+node_modules/
+web_portal/node_modules/
+web_portal/dist/
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+.firebase/
+.venv/
+uv.lock

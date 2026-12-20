@@ -1,0 +1,30 @@
+{
+  "name": "DMD Dual-Track Systematics (v4.16)",
+  "short_name": "DMD DualTrack",
+  "description": "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas, 3D PDB Viewer, and REVEL-Free UCSC Track Hub (NM_004006.3 / GRCh38)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#00468B",
+  "icons": [
+    {
+      "src": "./icons/dmd-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

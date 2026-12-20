@@ -1,0 +1,34 @@
+MIT License (Applies to All Original Source Code, Analysis, Figure, Portal, CLI, and Retrieval Scripts)
+
+Copyright (c) 2026 Sebahattin Cirak, MD (Ulm University Medical Center & DZKJ)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Note on Scope (v4.16; see Table S16):
+This MIT License covers all original Python, TypeScript, HTML, CSS, and shell
+scripts in `src/`, `code_reproducibility/`, `web_portal/src/`, `triage_dmd_variant.py`,
+`verify_v4_16_all_claims_offline.py`, `fetch_lovd_dmd_pdb_v4_16.py`, and
+`fetch_revel_enst00000357033_v4_16.py`.
+Original derived scientific datasets, REVEL-free web portal (`web_portal/dist/`),
+19-sheet open workbook, REVEL-free UCSC Track Hub (`ucsc_v4_16/`), figures, and
+manuscript text are licensed under CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
+Primary gnomAD v4.1 exome/genome allele frequencies and third-party component notices
+(including CC0 1.0 gnomAD v4.1, Illumina SpliceAI PolyForm Strict 1.0.0 / CC BY-NC 4.0,
+OpenSpliceAI/Pangolin GPL-3.0 non-redistribution, Leiden LOVD v3, ESM1b, and REVEL)
+are documented in `LICENSE_GNOMAD_CC0_1_0.txt` and Table S16.

@@ -1,0 +1,67 @@
+Third-Party Component License Notices (v4.16) - gnomAD v4.1 (CC0 1.0), Illumina SpliceAI (PolyForm Strict / CC BY-NC 4.0), OpenSpliceAI/Pangolin (GPL-3.0), Leiden LOVD v3, ESM1b & REVEL
+==============================================================================================================================================================================================
+
+1. gnomAD v4.1 Primary Exome & Genome Allele Frequencies and Counts (CC0 1.0)
+-----------------------------------------------------------------------------
+Primary gnomAD v4.1 exome and genome allele frequencies and hemizygote counts distributed in
+`gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz`, `high_splice_ge0p20_v4_16_CC_BY_NC.json.gz`,
+`web_portal/public/web_v4_atlas/cds_33174.json.gz`, `web_portal/public/web_v4_atlas/high_splice_locus.json.gz`,
+`ucsc_v4_16/hg38/dmd_v4_16_coding_33174_saturation.bb`, `ucsc_v4_16/hg38/dmd_v4_high_splice_all_locus.bb`,
+and Tables S1, S2, S9, and S15 derive
+from the Genome Aggregation Database (gnomAD v4.1; 730,947 exomes and 76,215 genomes; Broad Institute).
+
+Verified live against the official current Broad Institute gnomAD Terms of Use
+(https://raw.githubusercontent.com/broadinstitute/gnomad-browser/main/browser/about/policies/terms.md):
+"The primary data from the gnomAD exomes and genomes are available free of restrictions under
+the Creative Commons Zero Public Domain Dedication" (transitioned from legacy ODbL;
+https://creativecommons.org/publicdomain/zero/1.0/), subject to standard ethical data-use terms
+(users must not attempt to re-identify individual participants).
+
+2. Illumina SpliceAI (PolyForm Strict License 1.0.0 Code; CC BY-NC 4.0 Models & Cache)
+--------------------------------------------------------------------------------------
+- Upstream repository: https://github.com/Illumina/SpliceAI (Jaganathan et al., Cell 2019).
+- Source code license: PolyForm Strict License 1.0.0 (upstream code is NOT redistributed here).
+- Trained models and precomputed annotations: Creative Commons Attribution-NonCommercial 4.0
+  International (CC BY-NC 4.0; Academic / Non-Commercial Use Only).
+- The bundled 236-variant CLI lookup cache (`repaired_data/spliceai_pangolin_cache_v4_16_NC.json`)
+  contains derived SpliceAI scores originating from CC BY-NC 4.0 models and is restricted
+  to academic / non-commercial research use unless a commercial license is obtained from Illumina, Inc.
+
+3. OpenSpliceAI MANE-10kb & Pangolin (GPL-3.0 Upstream Software; Not Redistributed)
+-----------------------------------------------------------------------------------
+- OpenSpliceAI MANE-10kb (https://github.com/Kuanhao-Chao/OpenSpliceAI; Chao et al., eLife 2025): GPL-3.0.
+- Pangolin (https://github.com/tkzeng/Pangolin; Zeng & Li, Genome Biol 2022): GPL-3.0.
+No GPL-3.0 source code is redistributed inside this MIT-licensed code repository. Only precomputed
+numerical variant scores are archived under CC-BY-NC-4.0.
+
+4. Leiden LOVD v3 DMD Variant Database (Curator Copyright; Bulk Cache Omitted)
+------------------------------------------------------------------------------
+- Upstream database: https://databases.lovd.nl/shared/genes/DMD (Fokkema et al., Eur J Hum Genet 2021;
+  curators: Prof. Johan T. den Dunnen, Leiden University Medical Center, LUMC).
+- Notice: Copyright (c), the curators of this database; no blanket redistribution license without
+  written curator permission.
+- Compliance action (v4.16): Bulk LOVD caches (`lovd_pdb_missense_cache.json`) and raw third-party
+  LOVD metadata columns are omitted from public redistribution pending written curator permission.
+  Table S2 retains only verified `LOVD_DBID` accession pointers (142 valid DBIDs; placeholder
+  DMD_000000 excluded) and derived study cohort flags; full live LOVD metadata is reproducible on
+  demand via Python-3.9+ MIT script `fetch_lovd_dmd_pdb_v4_16.py`.
+
+5. ESM1b Human Isoform Missense LLR Matrix (Brandes et al. 2023)
+----------------------------------------------------------------
+- Upstream repository: https://github.com/ntranoslab/esm-variants (Brandes et al., Nat Genet 2023).
+- Repository code license: MIT License; precomputed score dataset license is not separately
+  specified in the upstream repository.
+- Used for non-commercial academic research with full citation to Brandes et al. (2023)
+  and archived within the CC-BY-NC-4.0 derived atlas, web portal, and `ucsc_v4_16` coding bigBed.
+
+6. REVEL Comparator Separation (dbNSFP v4.8a; Academic / Non-Commercial Only)
+-----------------------------------------------------------------------------
+REVEL scores (Ioannidis et al., Am J Hum Genet 2016; Liu et al., Genome Med 2020) are excluded
+completely from all structured open portal datasets (`index.js`, `cds_33174.json.gz`,
+`Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook), all six
+figures, Tables S1 to S16, and all UCSC Track Hub binaries (`ucsc_v4_16/`,
+0/33,174 REVEL entries). Academic benchmark reference rows are consolidated in Table S17
+(`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, covering all 191 unique alleles with Pejaver
+et al. 2022 BP4/PP3 tiers; two single-variant illustrative scores cited in CC-BY-NC-4.0 manuscript
+prose cross-reference Table S17) plus the archived 77-allele missense verification CSV, and remain
+reproducible on demand via Python-3.9+ MIT script `fetch_revel_enst00000357033_v4_16.py`.

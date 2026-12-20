@@ -1,0 +1,54 @@
+Dual-Component Repository License Summary (v4.16)
+=================================================
+
+Copyright (c) 2026 Sebahattin Cirak, MD (ORCID: 0009-0001-1011-2618)
+Division of Pediatric Neurology, Metabolics, and Social Pediatrics,
+Department of Pediatrics and Adolescent Medicine,
+Ulm University Medical Center, Ulm University,
+Frauensteige 10, 89075 Ulm, Germany
+German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany
+Email: sebahattin.cirak@uni-ulm.de
+
+This repository separates original software code from original scientific data
+and third-party resources cleanly across component-specific licenses (see Table S16):
+
+1. ORIGINAL SOURCE CODE -> MIT License (see LICENSE_CODE_MIT.txt)
+   Applies to all original Python, TypeScript, HTML, CSS, and shell scripts in
+   `src/`, `code_reproducibility/`, `web_portal/src/`, `triage_dmd_variant.py`,
+   `verify_v4_16_all_claims_offline.py`, `generate_all_figures_v4_16.py`,
+   `fetch_lovd_dmd_pdb_v4_16.py`, and `fetch_revel_enst00000357033_v4_16.py`.
+   Zero GPL-3.0 or PolyForm source code is redistributed in this repository.
+
+2. ORIGINAL DERIVED DATA, ATLAS, PORTAL, UCSC HUB, FIGURES & MANUSCRIPT -> CC-BY-NC-4.0
+   (see LICENSE_DATA_CC_BY_NC_4_0.txt)
+   Applies to original saturation-atlas derived outputs (`cds_33174_original_v4_16_CC_BY_NC.json.gz`,
+   `high_splice_ge0p20_v4_16_CC_BY_NC.json.gz`), the structured REVEL-free web portal (`index.js`,
+   `cds_33174.json.gz`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, open tables & SVGs),
+   the 19-sheet REVEL-free open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`),
+   the rebuilt REVEL-free UCSC Track Hub (`ucsc_v4_16/`, 0/33,174 REVEL entries), 450-DPI publication
+   figures, manuscript text, and repository documentation.
+
+3. THIRD-PARTY RESOURCES & PUBLIC DOMAIN OVERLAYS -> Component Terms
+   (see LICENSE_GNOMAD_CC0_1_0.txt and Table S16)
+   - gnomAD v4.1 primary exome/genome allele frequencies and XY counts: CC0 1.0
+     Public Domain Dedication (verified live against broadinstitute/gnomad-browser terms.md;
+     subject to no-re-identification terms).
+   - Illumina SpliceAI: source code PolyForm Strict License 1.0.0 (not redistributed);
+     trained models and bundled 236-variant CLI cache (`spliceai_pangolin_cache_v4_16_NC.json`)
+     under CC BY-NC 4.0 (academic/non-commercial use only).
+   - OpenSpliceAI MANE-10kb and Pangolin: upstream repositories under GPL-3.0 (not redistributed).
+   - Leiden LOVD v3 DMD: curator copyright (Prof. Johan T. den Dunnen, LUMC); bulk cache
+     and raw third-party metadata columns omitted pending written curator permission;
+     verified `LOVD_DBID` pointers retained in Table S2 and reproducible live via MIT script
+     `fetch_lovd_dmd_pdb_v4_16.py` (142 valid DBIDs).
+   - ESM1b (Brandes et al. 2023): repository code MIT; precomputed score license not
+     separately specified upstream (used for non-commercial academic research with attribution).
+   - REVEL (dbNSFP v4.8a): Academic / Non-Commercial Use Only; per-variant REVEL scores are
+     excluded completely from all structured open portal datasets (`index.js`, `cds_33174.json.gz`,
+     `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook),
+     all seven figures (Figs. 1 to 6 and Fig. S1), Tables S1 to S16, and all `ucsc_v4_16` Hub binaries
+     (aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7);
+     isolated in consolidated Table S17 (`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, 191 alleles;
+     two single-variant illustrative scores cited in the CC-BY-NC-4.0 manuscript prose cross-reference
+     Table S17), and reproducible via MIT script `fetch_revel_enst00000357033_v4_16.py`.
+   - AlphaMissense: CC-BY-4.0; ClinVar, phyloP100way, RCSB PDB: Public Domain / CC0 1.0.

@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmd-dualtrack-atlas"
+version = "4.16.0"
+description = "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas"
+readme = "README.md"
+license = { text = "MIT (source code); CC-BY-NC-4.0 (derived atlas/data); CC0-1.0 (gnomAD overlay)" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Sebahattin Cirak, MD", email = "sebahattin.cirak@uni-ulm.de" },
+  { name = "Uğur Akpulat, PhD" },
+  { name = "Özkan Özdemir, PhD" },
+  { name = "Daniel Bamborschke, MD" },
+  { name = "Uluç Yiş, MD" },
+  { name = "Slavica Ostojić, MD, PhD" },
+  { name = "Holger Thiele, MD" },
+  { name = "Susanne Motameny, PhD" },
+]
+keywords = [
+  "Duchenne muscular dystrophy",
+  "DMD",
+  "variant interpretation",
+  "ThermoMPNN",
+  "OpenSpliceAI",
+  "saturation mutagenesis",
+  "bioinformatics",
+]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# Core CLI (triage_dmd_variant.py) and LOVD/REVEL fetchers require zero third-party dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+verify = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scipy>=1.13",
+]
+track3 = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "scikit-learn>=1.5",
+  "openpyxl>=3.1",
+]
+figures = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "matplotlib>=3.9",
+  "python-pptx>=1.0",
+  "python-docx>=1.1",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026"
+Homepage = "https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "B", "I", "UP", "BLE", "PLW", "RUF", "S", "EXE"]
+ignore = [
+  "E501",    # long scientific table/HTML/CLI strings
+  "E712",    # explicit pandas boolean Series comparisons (df['flag'] == True)
+  "S101",    # assert statements used in offline verification and pytest suites
+  "S310",    # curated HTTPS endpoints (LOVD v3 REST / myvariant.info)
+  "S603",    # controlled subprocess invocations of local project scripts
+  "S607",    # standard system executables (git, shasum, npm, uv)
+  "RUF001",  # intentional Unicode math/typography checks (en/em dash audit, Delta, rho)
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["EXE001"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

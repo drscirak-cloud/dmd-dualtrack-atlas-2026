@@ -1,0 +1,12 @@
+hubCheck_utc: 2026-12-06T12:38:19Z
+hubCheck_local: 2026-12-06T13:38:19+01:00 (MEZ)
+native_hubCheck_command: hubCheck ucsc_v4_16/hub.txt
+native_hubCheck_exit_code: 0
+native_hubCheck_stdout: (clean - 0 errors)
+native_hubCheck_stderr: (clean - 0 warnings)
+bigBed_embedded_autoSql_verified: BOTH dmd_v4_16_coding_33174_saturation.bb (dmdV416Coding33174Saturation) AND dmd_v4_high_splice_all_locus.bb (dmdV416HighSpliceAllLocus) recompiled via native bedToBigBed and verified 1:1 against external .as via binary header asOffset
+trackDb_spec_source: https://genome.ucsc.edu/goldenPath/help/trackDb/trackDbHub.html
+trackDb_spec_bytes: 530812
+trackDb_spec_sha256: cda834e59e65a93a6b3e53ec43c636b782998886550fe8c1346b9eedaecfa059
+trackDb_keys_verified (17/17 present in official spec): altColor, autoScale, bigDataUrl, color, compositeTrack, html, itemRgb, longLabel, maxHeightPixels, parent, priority, shortLabel, superTrack, track, type, viewLimits, visibility
+note: Native hubCheck verified hub structure, genomes.txt, trackDb.txt, HTML, and all 9 bigBed/bigWig binaries with exit 0 and zero stderr; every trackDb setting key was additionally verified against the live official UCSC trackDbHub.html specification.

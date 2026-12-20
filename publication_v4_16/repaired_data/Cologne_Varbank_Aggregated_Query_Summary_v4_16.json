@@ -1,0 +1,43 @@
+{
+  "schema": "Cologne_Varbank2_Aggregated_Screening_Log_v4_16",
+  "query_snapshot_date": "2026-12-01",
+  "ethics_approvals": [
+    "University of Cologne Medical Faculty Ethics Committee approval 19-1269 (biobank storage and genetic research)"
+  ],
+  "reference_assembly": "GRCh38 / hg38 (DMD locus chrX:31,097,677-33,339,609; MANE Select NM_004006.3)",
+  "total_screened_datasets": 792,
+  "modality_breakdown": {
+    "WES": 485,
+    "Targeted_Exome_Mendeliome": 159,
+    "WGS": 148
+  },
+  "role_breakdown": {
+    "affected_probands": 577,
+    "parents": 172,
+    "other_relatives": 43
+  },
+  "assigned_family_ids": 404,
+  "excluded_external_ethics_datasets": "46 diagnostic WGS datasets outside Ethics 19-1269 excluded cleanly to preserve single-ethics cohort scope",
+  "dmd_locus_hemizygous_families_identified": 8,
+  "excluded_families": [
+    {
+      "count": 1,
+      "reason": "Multi-gene Xp21 contiguous-deletion project spanning two genome builds"
+    },
+    {
+      "count": 1,
+      "reason": "Unlocalized Mendeliome copy-number variant call without exon-level confirmation"
+    }
+  ],
+  "included_families": 6,
+  "included_affected_males": 7,
+  "study_ids": [
+    "VAL_01",
+    "VAL_02",
+    "VAL_03",
+    "VAL_04",
+    "VAL_05",
+    "VAL_06"
+  ],
+  "privacy_and_scope_note": "Retrospective de-identified case illustration (not a prospective diagnostic accuracy study). Quasi-identifiers are coarsened to age brackets and rounded CK ranges; zero internal Varbank sample IDs are stored in any public artifact. VAL_01 (p.His3309Arg) overlaps Broad-133 in Table S2 (LOVD functionProbablyAffected); VAL_03 (p.Lys874Arg) represents a cross-model splicing prediction discordance without patient RNA confirmation."
+}

@@ -1,0 +1,111 @@
+track dmdSatV416Super
+superTrack on show
+shortLabel DMD Saturation v4.16
+longLabel DMD Full-Locus Saturation Atlas v4.16 (construct-masked, REVEL-free) (6,725,799 SNVs, GRCh38, NM_004006.3)
+html dmd_v4_16_hub
+
+    track dmdSatV416MaxDelta
+    parent dmdSatV416Super
+    shortLabel OpenSpliceAI maxDelta
+    longLabel OpenSpliceAI MANE 10kb maxDelta over all 3 alternative bases (values below 0.005 omitted)
+    bigDataUrl dmd_v4_openspliceai_maxdelta_2p24mb.bw
+    type bigWig 0 1
+    autoScale off
+    viewLimits 0:1
+    maxHeightPixels 64:40:20
+    color 190,24,93
+    visibility full
+    priority 1
+    html dmd_v4_16_hub
+
+    track dmdSatV416AltBases
+    parent dmdSatV416Super
+    compositeTrack on
+    shortLabel OpenSpliceAI per alt base
+    longLabel OpenSpliceAI MANE 10kb maxDelta per alternative plus-strand base A, C, G, T (values below 0.005 omitted)
+    type bigWig 0 1
+    autoScale off
+    viewLimits 0:1
+    maxHeightPixels 48:30:16
+    visibility hide
+    priority 2
+    html dmd_v4_16_hub
+
+        track dmdSatV416AltA
+        parent dmdSatV416AltBases on
+        shortLabel alt A
+        longLabel OpenSpliceAI maxDelta for substitution to A (plus strand)
+        bigDataUrl dmd_v4_openspliceai_altA.bw
+        type bigWig 0 1
+        color 0,128,0
+
+        track dmdSatV416AltC
+        parent dmdSatV416AltBases on
+        shortLabel alt C
+        longLabel OpenSpliceAI maxDelta for substitution to C (plus strand)
+        bigDataUrl dmd_v4_openspliceai_altC.bw
+        type bigWig 0 1
+        color 0,0,200
+
+        track dmdSatV416AltG
+        parent dmdSatV416AltBases on
+        shortLabel alt G
+        longLabel OpenSpliceAI maxDelta for substitution to G (plus strand)
+        bigDataUrl dmd_v4_openspliceai_altG.bw
+        type bigWig 0 1
+        color 209,113,5
+
+        track dmdSatV416AltT
+        parent dmdSatV416AltBases on
+        shortLabel alt T
+        longLabel OpenSpliceAI maxDelta for substitution to T (plus strand)
+        bigDataUrl dmd_v4_openspliceai_altT.bw
+        type bigWig 0 1
+        color 200,0,0
+
+    track dmdSatV416HighSplice
+    parent dmdSatV416Super
+    shortLabel Splice hits >=0.20
+    longLabel 6,228 SNVs with OpenSpliceAI maxDelta >= 0.20 (6.73M screened +/-50 bp; 78,530 rescored +/-500 bp; 2,484 >= 0.50)
+    bigDataUrl dmd_v4_high_splice_all_locus.bb
+    type bigBed 9 + 12
+    itemRgb on
+    visibility pack
+    priority 3
+    html dmd_v4_16_hub
+
+    track dmdSatV416Coding
+    parent dmdSatV416Super
+    shortLabel Coding saturation
+    longLabel All 33,174 CDS SNVs (OpenSpliceAI, canonical AlphaMissense, ESM1b, construct-masked ThermoMPNN across 6 PDBs / 782 human residues, gnomAD v4.1 CC0, ClinVar; REVEL excluded)
+    bigDataUrl dmd_v4_16_coding_33174_saturation.bb
+    type bigBed 9 + 12
+    itemRgb on
+    visibility dense
+    priority 4
+    html dmd_v4_16_hub
+
+    track dmdSatV416ThermoMPNN
+    parent dmdSatV416Super
+    shortLabel ThermoMPNN max ddG
+    longLabel Construct-masked experimental-PDB ThermoMPNN maximum ddG across 6 PDBs / 782 human residues (Cys10, Cys188, Arg2937 masked; 9D58, 1DXX, 3UUN, 9EC1, 1EG4, 8YT8)
+    bigDataUrl dmd_v4_16_thermompnn_pdb_maxddg.bw
+    type bigWig 0 5
+    autoScale off
+    viewLimits 0:4
+    color 15,118,110
+    visibility full
+    priority 5
+    html dmd_v4_16_hub
+
+    track dmdSatV416PhyloP
+    parent dmdSatV416Super
+    shortLabel phyloP100way
+    longLabel UCSC vertebrate phyloP100way conservation across the DMD locus
+    bigDataUrl dmd_v4_phylop100way.bw
+    type bigWig -8 10.1
+    color 55,48,163
+    altColor 128,128,128
+    visibility dense
+    priority 6
+    html dmd_v4_16_hub

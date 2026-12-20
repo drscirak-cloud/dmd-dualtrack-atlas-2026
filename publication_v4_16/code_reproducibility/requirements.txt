@@ -1,0 +1,14 @@
+# Python 3.9-3.12 dependencies for reproducing the DMD Variant Triage Protocol (v4.16):
+# deletion evaluation, automated offline verification, triage CLI, tables, and 450-DPI figures.
+# Upstream external tool versions used during atlas/model generation:
+#   OpenSpliceAI MANE-10kb (Chao et al. 2025, SHA-256 pinned weights),
+#   ThermoMPNN v1.0, ColabFold 1.6.3 (commit eb061aa, alphafold2_ptm),
+#   OpenMM 8.6.1 (amber14-all.xml + implicit/gbn2.xml), FreeSASA 2.1.x,
+#   UCSC kent utilities (bedToBigBed / hubCheck arm64).
+numpy>=1.26,<2.2
+pandas>=2.2,<2.3
+scipy>=1.13,<1.15
+scikit-learn>=1.5,<1.7
+openpyxl>=3.1,<3.2
+matplotlib>=3.9,<3.11
+python-pptx>=1.0,<1.1

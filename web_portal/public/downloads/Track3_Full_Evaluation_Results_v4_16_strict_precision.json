@@ -1,0 +1,4721 @@
+{
+  "protocol_version": "v3.2.5_corrected_track3_evaluation",
+  "supersedes": "v3.2.4_optionB_track3_unblinded_evaluation (preserved untouched in tables/track3_evaluation/)",
+  "correction_summary": "Fixed 1-line string comparison in build_design_matrix() from 'Derived_94_124aa_HybridLike' to 'Length_InRange_94_124AA'; added exact two-sided Spearman permutation p-values, same-10 Option-B check, paired Missense Delta-AUC 95% CIs, c.1310C>G exclusion sensitivity, and explicit ZZ-module rows.",
+  "modeling_parameters_verified": {
+    "inner_lojo_c_grid": [
+      0.05,
+      0.2,
+      1.0,
+      5.0
+    ],
+    "brier_cluster_bootstrap_draws": 10000,
+    "auc_stratified_bootstrap_draws": 10000,
+    "bootstrap_seed": 2026
+  },
+  "evaluated_at_utc": "2026-11-22T20:30:25Z",
+  "evaluated_at_local": "2026-11-22T21:30:25+01:00 (MEZ)",
+  "verified_frozen_input_sha256": {
+    "track1_sr_junctions_3d_features_v3_2_3.csv": "27acbba9918a428f7aa522f18874053b936565c5ea72db1db81028377b00228f",
+    "track1_sr_junctions_sensitivity_wt65_v3_2_4.csv": "ba3c878eef5b653c215e8859b83cf036d2616d2db5cb9817a47a2a5d6f239c0c",
+    "track1_sr_junctions_per_seed_v3_2_3.csv": "816a2c0938fe74d9762f7dc67cec508c6dcf005f99fbb229ec63e0586ac6da75",
+    "track1_missense_77_3d_features_v3_2_3.csv": "335ee7e6fd02ecd2848e704f265fd5c13d5b977e7969bc226229ce91ba596863",
+    "track2_deletions_modelA_B_and_derivability_v3_2_3.csv": "503b1879ecd5b36e5781adbd67f3cef6140dbabf9b234ea99f73f675f933b7f6",
+    "track2_missense_77_splicing_am_revel_v3_2_3.csv": "ad6d9f922000d05c4cb9d00ce0c44c97c24888d3e0a4af37184797557b2ed2a9",
+    "Table1A_Biopsy_PatientLevel_RNA_WB_IHC_Audit_v3_2_1.csv": "4e52afb394f754cde3f78df7a4724e7e55a7bedd3cd4be0024e9a06a4e0db33c",
+    "Table2_InvestigationII_Master_Cleaned_v3_2_1.csv": "e211b295fca176704a510162a862a501587a400248522899aa01eeb1f8fd2535",
+    "Table3C_77_Benchmark_Missense_Alleles_v3_2_1.csv": "e591c5660c1e11e4b1ad1c6366e7ca3228ee578ed7a3051634f487a87605c9fd",
+    "track3_missense_blinding_key_v3_2_1.csv": "8946fdb91394093a2032472b4b03d67a938ad98bf1cde47bd0eb43e9485f8358"
+  },
+  "investigation_i_biochemical_gherardi": {
+    "primary_strict_v3_2_3_n4": {
+      "regime": "primary_strict_v3_2_3_n4",
+      "n_junctions": 4,
+      "junctions": [
+        "delEx17-44",
+        "delEx32-44",
+        "delEx13-34",
+        "delEx41-48"
+      ],
+      "median_wb_pct": 61.05,
+      "spearman_rho_dsasa_vs_wb": -0.4,
+      "spearman_p_exact_two_sided": 0.75,
+      "spearman_p_asymptotic_two_sided": 0.6,
+      "pearson_r_dsasa_vs_wb": 0.248,
+      "pearson_p_two_sided": 0.752,
+      "lojo_mae_pct_points": {
+        "Null_mean": 26.5,
+        "Model_A_eDystrophin_len": 28.18,
+        "Model_B_plus_1D_kd": 32.13,
+        "Model_C_plus_3D_dSASA": 30.84,
+        "Univariate_3D_dSASA_only": 32.81,
+        "delta_MAE_B_minus_C_positive_favors_C": 1.29,
+        "delta_MAE_A_minus_C_positive_favors_C": -2.66
+      },
+      "leave_one_junction_out_influence": [
+        {
+          "omitted_junction": "delEx17-44",
+          "omitted_patient": "Patient 5727 (Model 34) (11y / biopsy 11y)",
+          "spearman_rho": -0.5,
+          "spearman_p_exact_two_sided": 1.0,
+          "pearson_r": 0.1791
+        },
+        {
+          "omitted_junction": "delEx32-44",
+          "omitted_patient": "Patient 5348 (Model 34) (41y / biopsy 23y)",
+          "spearman_rho": -0.5,
+          "spearman_p_exact_two_sided": 1.0,
+          "pearson_r": 0.2435
+        },
+        {
+          "omitted_junction": "delEx13-34",
+          "omitted_patient": "Patient 3239 (Model 34) (6y / biopsy 6y)",
+          "spearman_rho": 0.5,
+          "spearman_p_exact_two_sided": 1.0,
+          "pearson_r": 0.8064
+        },
+        {
+          "omitted_junction": "delEx41-48",
+          "omitted_patient": "Patient 3377 (Model 45) (11y / biopsy 11y)",
+          "spearman_rho": -1.0,
+          "spearman_p_exact_two_sided": 0.3333,
+          "pearson_r": -0.9677
+        }
+      ]
+    },
+    "sensitivity_b_wt65_v3_2_4_n5": {
+      "regime": "sensitivity_b_wt65_v3_2_4_n5",
+      "n_junctions": 5,
+      "junctions": [
+        "delEx17-44",
+        "delEx32-44",
+        "delEx13-34",
+        "delEx41-48",
+        "delEx45-48"
+      ],
+      "median_wb_pct": 56.6,
+      "spearman_rho_dsasa_vs_wb": 0.1,
+      "spearman_p_exact_two_sided": 0.95,
+      "spearman_p_asymptotic_two_sided": 0.8729,
+      "pearson_r_dsasa_vs_wb": 0.3771,
+      "pearson_p_two_sided": 0.5314,
+      "lojo_mae_pct_points": {
+        "Null_mean": 26.43,
+        "Model_A_eDystrophin_len": 21.26,
+        "Model_B_plus_1D_kd": 22.16,
+        "Model_C_plus_3D_dSASA": 19.82,
+        "Univariate_3D_dSASA_only": 26.81,
+        "delta_MAE_B_minus_C_positive_favors_C": 2.34,
+        "delta_MAE_A_minus_C_positive_favors_C": 1.44
+      },
+      "leave_one_junction_out_influence": [
+        {
+          "omitted_junction": "delEx17-44",
+          "omitted_patient": "Patient 5727 (Model 34) (11y / biopsy 11y)",
+          "spearman_rho": 0.0,
+          "spearman_p_exact_two_sided": 1.0,
+          "pearson_r": 0.2836
+        },
+        {
+          "omitted_junction": "delEx32-44",
+          "omitted_patient": "Patient 5348 (Model 34) (41y / biopsy 23y)",
+          "spearman_rho": 0.0,
+          "spearman_p_exact_two_sided": 1.0,
+          "pearson_r": 0.3603
+        },
+        {
+          "omitted_junction": "delEx13-34",
+          "omitted_patient": "Patient 3239 (Model 34) (6y / biopsy 6y)",
+          "spearman_rho": 0.6,
+          "spearman_p_exact_two_sided": 0.4167,
+          "pearson_r": 0.7872
+        },
+        {
+          "omitted_junction": "delEx41-48",
+          "omitted_patient": "Patient 3377 (Model 45) (11y / biopsy 11y)",
+          "spearman_rho": 0.2,
+          "spearman_p_exact_two_sided": 0.9167,
+          "pearson_r": 0.2727
+        },
+        {
+          "omitted_junction": "delEx45-48",
+          "omitted_patient": "Patient 5993 (Model 45) (13y / biopsy 13y)",
+          "spearman_rho": -0.4,
+          "spearman_p_exact_two_sided": 0.75,
+          "pearson_r": 0.248
+        }
+      ]
+    },
+    "exploratory_all8_raw_5seed_mean_DIAGNOSTIC_ONLY": {
+      "regime": "exploratory_all8_raw_5seed_mean_DIAGNOSTIC_ONLY",
+      "n_junctions": 8,
+      "junctions": [
+        "delEx17-44",
+        "delEx32-44",
+        "delEx13-34",
+        "delEx41-48",
+        "delEx45-48",
+        "delEx45-47",
+        "delEx14-53",
+        "delEx14-18"
+      ],
+      "median_wb_pct": 27.6,
+      "spearman_rho_dsasa_vs_wb": -0.2619,
+      "spearman_p_exact_two_sided": 0.5364,
+      "spearman_p_asymptotic_two_sided": 0.5309,
+      "pearson_r_dsasa_vs_wb": -0.2678,
+      "pearson_p_two_sided": 0.5213,
+      "lojo_mae_pct_points": {
+        "Null_mean": 23.52,
+        "Model_A_eDystrophin_len": 27.4,
+        "Model_B_plus_1D_kd": 33.31,
+        "Model_C_plus_3D_dSASA": 29.92,
+        "Univariate_3D_dSASA_only": 24.21,
+        "delta_MAE_B_minus_C_positive_favors_C": 3.39,
+        "delta_MAE_A_minus_C_positive_favors_C": -2.52
+      },
+      "leave_one_junction_out_influence": [
+        {
+          "omitted_junction": "delEx17-44",
+          "omitted_patient": "Patient 5727 (Model 34) (11y / biopsy 11y)",
+          "spearman_rho": -0.3571,
+          "spearman_p_exact_two_sided": 0.4444,
+          "pearson_r": -0.2629
+        },
+        {
+          "omitted_junction": "delEx32-44",
+          "omitted_patient": "Patient 5348 (Model 34) (41y / biopsy 23y)",
+          "spearman_rho": -0.3571,
+          "spearman_p_exact_two_sided": 0.4444,
+          "pearson_r": -0.2972
+        },
+        {
+          "omitted_junction": "delEx13-34",
+          "omitted_patient": "Patient 3239 (Model 34) (6y / biopsy 6y)",
+          "spearman_rho": -0.1429,
+          "spearman_p_exact_two_sided": 0.7825,
+          "pearson_r": -0.1563
+        },
+        {
+          "omitted_junction": "delEx41-48",
+          "omitted_patient": "Patient 3377 (Model 45) (11y / biopsy 11y)",
+          "spearman_rho": -0.3929,
+          "spearman_p_exact_two_sided": 0.3956,
+          "pearson_r": -0.4108
+        },
+        {
+          "omitted_junction": "delEx45-48",
+          "omitted_patient": "Patient 5993 (Model 45) (13y / biopsy 13y)",
+          "spearman_rho": -0.3214,
+          "spearman_p_exact_two_sided": 0.4976,
+          "pearson_r": -0.314
+        },
+        {
+          "omitted_junction": "delEx45-47",
+          "omitted_patient": "Patient 9108 (Model 45) (39y / biopsy 36y)",
+          "spearman_rho": -0.0714,
+          "spearman_p_exact_two_sided": 0.9063,
+          "pearson_r": -0.2012
+        },
+        {
+          "omitted_junction": "delEx14-53",
+          "omitted_patient": "Patient 5648 (Model 34-45, n=1) (18y / biopsy 5y)",
+          "spearman_rho": -0.0714,
+          "spearman_p_exact_two_sided": 0.9063,
+          "pearson_r": -0.0636
+        },
+        {
+          "omitted_junction": "delEx14-18",
+          "omitted_patient": "Patient 10613 (Control Becker) (29y / biopsy 28y)",
+          "spearman_rho": -0.3214,
+          "spearman_p_exact_two_sided": 0.4976,
+          "pearson_r": -0.3615
+        }
+      ]
+    },
+    "exploratory_all7_raw_excl_pat5648_DIAGNOSTIC_ONLY": {
+      "regime": "exploratory_all7_raw_excl_pat5648_DIAGNOSTIC_ONLY",
+      "n_junctions": 7,
+      "junctions": [
+        "delEx17-44",
+        "delEx32-44",
+        "delEx13-34",
+        "delEx41-48",
+        "delEx45-48",
+        "delEx45-47",
+        "delEx14-18"
+      ],
+      "median_wb_pct": 29.2,
+      "spearman_rho_dsasa_vs_wb": -0.0714,
+      "spearman_p_exact_two_sided": 0.9063,
+      "spearman_p_asymptotic_two_sided": 0.879,
+      "pearson_r_dsasa_vs_wb": -0.0636,
+      "pearson_p_two_sided": 0.8923,
+      "lojo_mae_pct_points": {
+        "Null_mean": 25.17,
+        "Model_A_eDystrophin_len": 14.35,
+        "Model_B_plus_1D_kd": 17.43,
+        "Model_C_plus_3D_dSASA": 26.1,
+        "Univariate_3D_dSASA_only": 31.81,
+        "delta_MAE_B_minus_C_positive_favors_C": -8.67,
+        "delta_MAE_A_minus_C_positive_favors_C": -11.75
+      },
+      "leave_one_junction_out_influence": [
+        {
+          "omitted_junction": "delEx17-44",
+          "omitted_patient": "Patient 5727 (Model 34) (11y / biopsy 11y)",
+          "spearman_rho": -0.2,
+          "spearman_p_exact_two_sided": 0.7139,
+          "pearson_r": -0.1274
+        },
+        {
+          "omitted_junction": "delEx32-44",
+          "omitted_patient": "Patient 5348 (Model 34) (41y / biopsy 23y)",
+          "spearman_rho": -0.2,
+          "spearman_p_exact_two_sided": 0.7139,
+          "pearson_r": -0.1963
+        },
+        {
+          "omitted_junction": "delEx13-34",
+          "omitted_patient": "Patient 3239 (Model 34) (6y / biopsy 6y)",
+          "spearman_rho": 0.0857,
+          "spearman_p_exact_two_sided": 0.9194,
+          "pearson_r": 0.1119
+        },
+        {
+          "omitted_junction": "delEx41-48",
+          "omitted_patient": "Patient 3377 (Model 45) (11y / biopsy 11y)",
+          "spearman_rho": -0.0857,
+          "spearman_p_exact_two_sided": 0.9194,
+          "pearson_r": -0.1871
+        },
+        {
+          "omitted_junction": "delEx45-48",
+          "omitted_patient": "Patient 5993 (Model 45) (13y / biopsy 13y)",
+          "spearman_rho": -0.2,
+          "spearman_p_exact_two_sided": 0.7139,
+          "pearson_r": -0.1199
+        },
+        {
+          "omitted_junction": "delEx45-47",
+          "omitted_patient": "Patient 9108 (Model 45) (39y / biopsy 36y)",
+          "spearman_rho": 0.3143,
+          "spearman_p_exact_two_sided": 0.5639,
+          "pearson_r": 0.4897
+        },
+        {
+          "omitted_junction": "delEx14-18",
+          "omitted_patient": "Patient 10613 (Control Becker) (29y / biopsy 28y)",
+          "spearman_rho": -0.2,
+          "spearman_p_exact_two_sided": 0.7139,
+          "pearson_r": -0.2108
+        }
+      ]
+    },
+    "strict_qc_dystrophin_distribution_audit": {
+      "median_wb_strict_included_n4_pct": 61.05,
+      "median_wb_strict_excluded_n4_pct": 23.5
+    },
+    "fiorillo_2015_within_junction_context": "10 delEx45-47 biopsies span 8% to 63% dystrophin at identical fusion Ex44|Ex48 (55 percentage-point biological spread at fixed genotype)."
+  },
+  "investigation_ii_clinical_nested": {
+    "primary_v3_2_3_10of20_equal_junction_LOJO": {
+      "n_junctions": 10,
+      "n_patients": 33,
+      "n_dmd": 10,
+      "n_bmd": 23,
+      "n_dmd_junctions": 6,
+      "n_length_in_range_94_124aa": 7,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.28708,
+          "log_loss": 0.77017,
+          "roc_auc": null,
+          "mean_pred_prob": 0.4242,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.37816,
+          "log_loss": 1.04987,
+          "roc_auc": 0.1088,
+          "mean_pred_prob": 0.4824
+        },
+        "B": {
+          "brier": 0.37811,
+          "log_loss": 0.99008,
+          "roc_auc": 0.0853,
+          "mean_pred_prob": 0.4789
+        },
+        "C1": {
+          "brier": 0.38683,
+          "log_loss": 1.0602,
+          "roc_auc": 0.0935,
+          "mean_pred_prob": 0.483
+        },
+        "C_full": {
+          "brier": 0.37382,
+          "log_loss": 1.01033,
+          "roc_auc": 0.0727,
+          "mean_pred_prob": 0.4744
+        },
+        "A_plus_3D1": {
+          "brier": 0.32367,
+          "log_loss": 0.84979,
+          "roc_auc": 0.147,
+          "mean_pred_prob": 0.4458
+        },
+        "3D_only_dSASA": {
+          "brier": 0.31895,
+          "log_loss": 0.84649,
+          "roc_auc": 0.0583,
+          "mean_pred_prob": 0.456
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.00873,
+          "ci95_lo": -0.04436,
+          "ci95_hi": 0.02527,
+          "p_perm_two_sided": 0.5508,
+          "junctions_improved": 4,
+          "junctions_worsened": 6,
+          "total_junctions": 10
+        },
+        "B_minus_C_full": {
+          "delta_brier": 0.00429,
+          "ci95_lo": -0.02799,
+          "ci95_hi": 0.04374,
+          "p_perm_two_sided": 0.7871,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.00868,
+          "ci95_lo": -0.19051,
+          "ci95_hi": 0.17648,
+          "p_perm_two_sided": 0.7988,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.00434,
+          "ci95_lo": -0.17069,
+          "ci95_hi": 0.18849,
+          "p_perm_two_sided": 0.8945,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_B": {
+          "delta_brier": 5e-05,
+          "ci95_lo": -0.15665,
+          "ci95_hi": 0.17543,
+          "p_perm_two_sided": 0.998,
+          "junctions_improved": 7,
+          "junctions_worsened": 3,
+          "total_junctions": 10
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": 0.05449,
+          "ci95_lo": -0.01461,
+          "ci95_hi": 0.17881,
+          "p_perm_two_sided": 0.7285,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.03187,
+          "ci95_lo": -0.09657,
+          "ci95_hi": 0.00264,
+          "p_perm_two_sided": 0.4688,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.09108,
+          "ci95_lo": -0.23067,
+          "ci95_hi": -0.00617,
+          "p_perm_two_sided": 0.0547,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.09103,
+          "ci95_lo": -0.20431,
+          "ci95_hi": -0.00953,
+          "p_perm_two_sided": 0.0742,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.09976,
+          "ci95_lo": -0.23701,
+          "ci95_hi": -0.01151,
+          "p_perm_two_sided": 0.0508,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.4713,
+          0.4713,
+          0.36019,
+          0.36019,
+          0.4713,
+          0.4713,
+          0.42963,
+          0.44907,
+          0.36019,
+          0.39722
+        ],
+        "A": [
+          0.51641,
+          0.94489,
+          0.25142,
+          0.3636,
+          0.47208,
+          0.4672,
+          0.55793,
+          0.50325,
+          0.38077,
+          0.36651
+        ],
+        "B": [
+          0.8647,
+          0.49946,
+          0.28404,
+          0.28775,
+          0.43026,
+          0.6518,
+          0.5436,
+          0.45138,
+          0.39776,
+          0.3783
+        ],
+        "C1": [
+          0.93924,
+          0.50487,
+          0.27799,
+          0.28494,
+          0.42411,
+          0.56843,
+          0.53351,
+          0.52657,
+          0.40057,
+          0.37006
+        ],
+        "C_full": [
+          0.91689,
+          0.49876,
+          0.28103,
+          0.29201,
+          0.42314,
+          0.52661,
+          0.50223,
+          0.51252,
+          0.38851,
+          0.40233
+        ],
+        "A_plus_3D1": [
+          0.51217,
+          0.54532,
+          0.24525,
+          0.36063,
+          0.46629,
+          0.46153,
+          0.54837,
+          0.57953,
+          0.38228,
+          0.35708
+        ],
+        "3D_only_dSASA": [
+          0.46925,
+          0.473,
+          0.35187,
+          0.35821,
+          0.46277,
+          0.4627,
+          0.42093,
+          0.81604,
+          0.362,
+          0.38361
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-51",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "primary_v3_2_3_10of20_patient_weighted_LOJO": {
+      "n_junctions": 10,
+      "n_patients": 33,
+      "n_dmd": 10,
+      "n_bmd": 23,
+      "n_dmd_junctions": 6,
+      "n_length_in_range_94_124aa": 7,
+      "weighting": "patient_weighted",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.24447,
+          "log_loss": 0.68868,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3256,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.28143,
+          "log_loss": 0.78458,
+          "roc_auc": 0.337,
+          "mean_pred_prob": 0.4003
+        },
+        "B": {
+          "brier": 0.26398,
+          "log_loss": 0.74835,
+          "roc_auc": 0.3761,
+          "mean_pred_prob": 0.3912
+        },
+        "C1": {
+          "brier": 0.27666,
+          "log_loss": 0.78374,
+          "roc_auc": 0.3587,
+          "mean_pred_prob": 0.4115
+        },
+        "C_full": {
+          "brier": 0.28465,
+          "log_loss": 0.79614,
+          "roc_auc": 0.4457,
+          "mean_pred_prob": 0.4332
+        },
+        "A_plus_3D1": {
+          "brier": 0.27588,
+          "log_loss": 0.76098,
+          "roc_auc": 0.35,
+          "mean_pred_prob": 0.4097
+        },
+        "3D_only_dSASA": {
+          "brier": 0.32743,
+          "log_loss": 0.96195,
+          "roc_auc": 0.2022,
+          "mean_pred_prob": 0.4173
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.01268,
+          "ci95_lo": -0.04228,
+          "ci95_hi": 0.00296,
+          "p_perm_two_sided": 0.4297,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.02067,
+          "ci95_lo": -0.06191,
+          "ci95_hi": 0.01784,
+          "p_perm_two_sided": 0.4824,
+          "junctions_improved": 4,
+          "junctions_worsened": 6,
+          "total_junctions": 10
+        },
+        "A_minus_C1": {
+          "delta_brier": 0.00477,
+          "ci95_lo": -0.07544,
+          "ci95_hi": 0.0843,
+          "p_perm_two_sided": 0.8906,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_C_full": {
+          "delta_brier": -0.00322,
+          "ci95_lo": -0.08489,
+          "ci95_hi": 0.08237,
+          "p_perm_two_sided": 0.957,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_B": {
+          "delta_brier": 0.01745,
+          "ci95_lo": -0.04731,
+          "ci95_hi": 0.09562,
+          "p_perm_two_sided": 0.5898,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": 0.00555,
+          "ci95_lo": -0.03805,
+          "ci95_hi": 0.08109,
+          "p_perm_two_sided": 0.8418,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.08295,
+          "ci95_lo": -0.26027,
+          "ci95_hi": 0.00162,
+          "p_perm_two_sided": 0.2383,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.03695,
+          "ci95_lo": -0.11665,
+          "ci95_hi": 0.00133,
+          "p_perm_two_sided": 0.1211,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.0195,
+          "ci95_lo": -0.08953,
+          "ci95_hi": 0.02906,
+          "p_perm_two_sided": 0.4316,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.03219,
+          "ci95_lo": -0.12426,
+          "ci95_hi": 0.02369,
+          "p_perm_two_sided": 0.3086,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.3125,
+          0.3125,
+          0.28125,
+          0.28125,
+          0.32258,
+          0.41667,
+          0.28,
+          0.32143,
+          0.25806,
+          0.26667
+        ],
+        "A": [
+          0.40694,
+          0.90423,
+          0.16395,
+          0.30961,
+          0.17018,
+          0.44225,
+          0.5025,
+          0.38409,
+          0.29998,
+          0.1875
+        ],
+        "B": [
+          0.77061,
+          0.37863,
+          0.24833,
+          0.06899,
+          0.23257,
+          0.44372,
+          0.4804,
+          0.30646,
+          0.42579,
+          0.25216
+        ],
+        "C1": [
+          0.88904,
+          0.38668,
+          0.24461,
+          0.07352,
+          0.22674,
+          0.4409,
+          0.45848,
+          0.45907,
+          0.43426,
+          0.2442
+        ],
+        "C_full": [
+          0.86216,
+          0.36779,
+          0.24047,
+          0.09145,
+          0.21871,
+          0.39853,
+          0.67834,
+          0.37414,
+          0.41071,
+          0.19646
+        ],
+        "A_plus_3D1": [
+          0.40167,
+          0.37482,
+          0.16081,
+          0.30323,
+          0.25009,
+          0.44171,
+          0.48812,
+          0.54937,
+          0.30329,
+          0.18149
+        ],
+        "3D_only_dSASA": [
+          0.31422,
+          0.31939,
+          0.27678,
+          0.29517,
+          0.31285,
+          0.42007,
+          0.26915,
+          0.94428,
+          0.26301,
+          0.25306
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-51",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "sensitivityB_v3_2_4_14of20_equal_junction_LOJO": {
+      "n_junctions": 14,
+      "n_patients": 59,
+      "n_dmd": 11,
+      "n_bmd": 48,
+      "n_dmd_junctions": 7,
+      "n_length_in_range_94_124aa": 10,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.24062,
+          "log_loss": 0.683,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3119,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.32011,
+          "log_loss": 0.94913,
+          "roc_auc": 0.1387,
+          "mean_pred_prob": 0.3668
+        },
+        "B": {
+          "brier": 0.2989,
+          "log_loss": 0.84356,
+          "roc_auc": 0.5499,
+          "mean_pred_prob": 0.2855
+        },
+        "C1": {
+          "brier": 0.2934,
+          "log_loss": 0.82953,
+          "roc_auc": 0.5786,
+          "mean_pred_prob": 0.2745
+        },
+        "C_full": {
+          "brier": 0.28786,
+          "log_loss": 0.80809,
+          "roc_auc": 0.6014,
+          "mean_pred_prob": 0.3037
+        },
+        "A_plus_3D1": {
+          "brier": 0.34035,
+          "log_loss": 1.0988,
+          "roc_auc": 0.1357,
+          "mean_pred_prob": 0.3587
+        },
+        "3D_only_dSASA": {
+          "brier": 0.24309,
+          "log_loss": 0.68886,
+          "roc_auc": 0.0755,
+          "mean_pred_prob": 0.3139
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": 0.00551,
+          "ci95_lo": -0.01348,
+          "ci95_hi": 0.02457,
+          "p_perm_two_sided": 0.5952,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "B_minus_C_full": {
+          "delta_brier": 0.01104,
+          "ci95_lo": -0.01086,
+          "ci95_hi": 0.03708,
+          "p_perm_two_sided": 0.4077,
+          "junctions_improved": 10,
+          "junctions_worsened": 4,
+          "total_junctions": 14
+        },
+        "A_minus_C1": {
+          "delta_brier": 0.02671,
+          "ci95_lo": -0.13324,
+          "ci95_hi": 0.20791,
+          "p_perm_two_sided": 0.6838,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.03224,
+          "ci95_lo": -0.11885,
+          "ci95_hi": 0.19986,
+          "p_perm_two_sided": 0.6304,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "A_minus_B": {
+          "delta_brier": 0.0212,
+          "ci95_lo": -0.13195,
+          "ci95_hi": 0.19496,
+          "p_perm_two_sided": 0.7317,
+          "junctions_improved": 10,
+          "junctions_worsened": 4,
+          "total_junctions": 14
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.02024,
+          "ci95_lo": -0.05909,
+          "ci95_hi": 0.00142,
+          "p_perm_two_sided": 0.2872,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.00247,
+          "ci95_lo": -0.00748,
+          "ci95_hi": 0.00136,
+          "p_perm_two_sided": 0.3676,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.07948,
+          "ci95_lo": -0.20703,
+          "ci95_hi": -0.00074,
+          "p_perm_two_sided": 0.1353,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.05828,
+          "ci95_lo": -0.18236,
+          "ci95_hi": 0.03623,
+          "p_perm_two_sided": 0.3903,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.05277,
+          "ci95_lo": -0.18443,
+          "ci95_hi": 0.04836,
+          "p_perm_two_sided": 0.4907,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.3359,
+          0.3359,
+          0.25897,
+          0.25897,
+          0.3359,
+          0.3359,
+          0.32628,
+          0.3359,
+          0.3359,
+          0.3359,
+          0.30705,
+          0.32051,
+          0.25897,
+          0.28462
+        ],
+        "A": [
+          0.3838,
+          0.50862,
+          0.1606,
+          0.23998,
+          0.96586,
+          0.27599,
+          0.37524,
+          0.31047,
+          0.31082,
+          0.32257,
+          0.39113,
+          0.34708,
+          0.28697,
+          0.25647
+        ],
+        "B": [
+          0.9006,
+          0.46567,
+          0.17422,
+          0.12337,
+          0.26024,
+          0.00336,
+          0.35015,
+          0.01459,
+          0.14147,
+          0.10166,
+          0.81954,
+          0.03068,
+          0.31719,
+          0.29405
+        ],
+        "C1": [
+          0.91369,
+          0.47107,
+          0.12874,
+          0.11995,
+          0.14292,
+          0.00194,
+          0.39534,
+          0.00656,
+          0.05815,
+          0.06981,
+          0.74847,
+          0.05651,
+          0.31839,
+          0.41215
+        ],
+        "C_full": [
+          0.88943,
+          0.46184,
+          0.1361,
+          0.12678,
+          0.28649,
+          0.00139,
+          0.39607,
+          0.0042,
+          0.07169,
+          0.05978,
+          0.70575,
+          0.04725,
+          0.3037,
+          0.76173
+        ],
+        "A_plus_3D1": [
+          0.38068,
+          0.51243,
+          0.01801,
+          0.23703,
+          0.95948,
+          0.27349,
+          0.425,
+          0.30577,
+          0.30868,
+          0.31747,
+          0.3808,
+          0.3661,
+          0.28705,
+          0.24937
+        ],
+        "3D_only_dSASA": [
+          0.33411,
+          0.33668,
+          0.253,
+          0.2567,
+          0.32903,
+          0.3328,
+          0.38784,
+          0.32855,
+          0.33117,
+          0.3281,
+          0.29977,
+          0.34292,
+          0.25982,
+          0.27355
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-46",
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "sensitivityB_v3_2_4_14of20_patient_weighted_LOJO": {
+      "n_junctions": 14,
+      "n_patients": 59,
+      "n_dmd": 11,
+      "n_bmd": 48,
+      "n_dmd_junctions": 7,
+      "n_length_in_range_94_124aa": 10,
+      "weighting": "patient_weighted",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.16468,
+          "log_loss": 0.52293,
+          "roc_auc": null,
+          "mean_pred_prob": 0.1989,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.15746,
+          "log_loss": 0.48156,
+          "roc_auc": 0.7083,
+          "mean_pred_prob": 0.2559
+        },
+        "B": {
+          "brier": 0.1713,
+          "log_loss": 0.52012,
+          "roc_auc": 0.7765,
+          "mean_pred_prob": 0.2495
+        },
+        "C1": {
+          "brier": 0.16226,
+          "log_loss": 0.48096,
+          "roc_auc": 0.7576,
+          "mean_pred_prob": 0.2374
+        },
+        "C_full": {
+          "brier": 0.14419,
+          "log_loss": 0.43605,
+          "roc_auc": 0.7803,
+          "mean_pred_prob": 0.1595
+        },
+        "A_plus_3D1": {
+          "brier": 0.15731,
+          "log_loss": 0.47129,
+          "roc_auc": 0.7045,
+          "mean_pred_prob": 0.2435
+        },
+        "3D_only_dSASA": {
+          "brier": 0.16764,
+          "log_loss": 0.53232,
+          "roc_auc": 0.1894,
+          "mean_pred_prob": 0.2071
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": 0.00904,
+          "ci95_lo": -0.00607,
+          "ci95_hi": 0.03294,
+          "p_perm_two_sided": 0.8162,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "B_minus_C_full": {
+          "delta_brier": 0.02711,
+          "ci95_lo": -0.02259,
+          "ci95_hi": 0.1024,
+          "p_perm_two_sided": 0.9165,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.0048,
+          "ci95_lo": -0.03437,
+          "ci95_hi": 0.01809,
+          "p_perm_two_sided": 0.7073,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.01327,
+          "ci95_lo": -0.037,
+          "ci95_hi": 0.05803,
+          "p_perm_two_sided": 0.6239,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "A_minus_B": {
+          "delta_brier": -0.01384,
+          "ci95_lo": -0.05835,
+          "ci95_hi": 0.02057,
+          "p_perm_two_sided": 0.573,
+          "junctions_improved": 10,
+          "junctions_worsened": 4,
+          "total_junctions": 14
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": 0.00016,
+          "ci95_lo": -0.02343,
+          "ci95_hi": 0.01685,
+          "p_perm_two_sided": 0.9788,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.00296,
+          "ci95_lo": -0.00698,
+          "ci95_hi": -6e-05,
+          "p_perm_two_sided": 0.1342,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        },
+        "Null_minus_A": {
+          "delta_brier": 0.00722,
+          "ci95_lo": -0.04465,
+          "ci95_hi": 0.05785,
+          "p_perm_two_sided": 0.8156,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.00662,
+          "ci95_lo": -0.08817,
+          "ci95_hi": 0.0567,
+          "p_perm_two_sided": 0.8926,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        },
+        "Null_minus_C1": {
+          "delta_brier": 0.00242,
+          "ci95_lo": -0.06094,
+          "ci95_hi": 0.05584,
+          "p_perm_two_sided": 0.9377,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.18966,
+          0.18966,
+          0.17241,
+          0.17241,
+          0.18966,
+          0.23913,
+          0.19608,
+          0.19298,
+          0.2,
+          0.22,
+          0.15686,
+          0.18519,
+          0.15789,
+          0.16071
+        ],
+        "A": [
+          0.24568,
+          0.59881,
+          0.0783,
+          0.18386,
+          0.39563,
+          0.06567,
+          0.25194,
+          0.117,
+          0.11092,
+          0.14597,
+          0.75422,
+          0.26085,
+          0.5071,
+          0.12681
+        ],
+        "B": [
+          0.7247,
+          0.45248,
+          0.19246,
+          0.05913,
+          0.22162,
+          0.02904,
+          0.20659,
+          0.06712,
+          0.1084,
+          0.12049,
+          0.88769,
+          0.14627,
+          0.4553,
+          0.21498
+        ],
+        "C1": [
+          0.72168,
+          0.46183,
+          0.14988,
+          0.06573,
+          0.19293,
+          0.02592,
+          0.25387,
+          0.0585,
+          0.10446,
+          0.10984,
+          0.80001,
+          0.11472,
+          0.45802,
+          0.21197
+        ],
+        "C_full": [
+          0.84352,
+          0.42958,
+          0.17374,
+          0.06991,
+          0.19126,
+          0.00384,
+          0.25368,
+          0.0104,
+          0.10715,
+          0.04411,
+          0.40801,
+          0.04761,
+          0.42715,
+          0.13979
+        ],
+        "A_plus_3D1": [
+          0.23617,
+          0.85195,
+          0.07058,
+          0.17845,
+          0.37709,
+          0.0139,
+          0.29784,
+          0.11354,
+          0.06696,
+          0.14219,
+          0.68834,
+          0.27537,
+          0.51422,
+          0.13474
+        ],
+        "3D_only_dSASA": [
+          0.1885,
+          0.19006,
+          0.16855,
+          0.17188,
+          0.18493,
+          0.23837,
+          0.26398,
+          0.18836,
+          0.19734,
+          0.22221,
+          0.14836,
+          0.19722,
+          0.15841,
+          0.15047
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-46",
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "sensitivityB_v3_2_4_14of20_equal_junction_GroupKFold10": {
+      "n_junctions": 14,
+      "n_patients": 59,
+      "n_dmd": 11,
+      "n_bmd": 48,
+      "n_dmd_junctions": 7,
+      "n_length_in_range_94_124aa": 10,
+      "weighting": "equal_junction",
+      "cv_mode": "GroupKFold10",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.24439,
+          "log_loss": 0.691,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3204,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.31408,
+          "log_loss": 0.91949,
+          "roc_auc": 0.2258,
+          "mean_pred_prob": 0.35
+        },
+        "B": {
+          "brier": 0.30355,
+          "log_loss": 0.8573,
+          "roc_auc": 0.5055,
+          "mean_pred_prob": 0.297
+        },
+        "C1": {
+          "brier": 0.3083,
+          "log_loss": 0.87373,
+          "roc_auc": 0.5103,
+          "mean_pred_prob": 0.2884
+        },
+        "C_full": {
+          "brier": 0.31055,
+          "log_loss": 0.87348,
+          "roc_auc": 0.4184,
+          "mean_pred_prob": 0.298
+        },
+        "A_plus_3D1": {
+          "brier": 0.3348,
+          "log_loss": 1.07126,
+          "roc_auc": 0.1991,
+          "mean_pred_prob": 0.3417
+        },
+        "3D_only_dSASA": {
+          "brier": 0.24728,
+          "log_loss": 0.6981,
+          "roc_auc": 0.0624,
+          "mean_pred_prob": 0.322
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.00475,
+          "ci95_lo": -0.01923,
+          "ci95_hi": 0.00716,
+          "p_perm_two_sided": 0.5787,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.007,
+          "ci95_lo": -0.02232,
+          "ci95_hi": 0.00842,
+          "p_perm_two_sided": 0.4069,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "A_minus_C1": {
+          "delta_brier": 0.00578,
+          "ci95_lo": -0.15015,
+          "ci95_hi": 0.18911,
+          "p_perm_two_sided": 0.916,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.00354,
+          "ci95_lo": -0.1402,
+          "ci95_hi": 0.1731,
+          "p_perm_two_sided": 0.942,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        },
+        "A_minus_B": {
+          "delta_brier": 0.01054,
+          "ci95_lo": -0.1416,
+          "ci95_hi": 0.18812,
+          "p_perm_two_sided": 0.8566,
+          "junctions_improved": 9,
+          "junctions_worsened": 5,
+          "total_junctions": 14
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.02072,
+          "ci95_lo": -0.0595,
+          "ci95_hi": 0.00123,
+          "p_perm_two_sided": 0.2328,
+          "junctions_improved": 8,
+          "junctions_worsened": 6,
+          "total_junctions": 14
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.00289,
+          "ci95_lo": -0.00802,
+          "ci95_hi": 0.00126,
+          "p_perm_two_sided": 0.3031,
+          "junctions_improved": 7,
+          "junctions_worsened": 7,
+          "total_junctions": 14
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.06969,
+          "ci95_lo": -0.19685,
+          "ci95_hi": 0.01272,
+          "p_perm_two_sided": 0.2449,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.05916,
+          "ci95_lo": -0.18378,
+          "ci95_hi": 0.0348,
+          "p_perm_two_sided": 0.3778,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.06391,
+          "ci95_lo": -0.19329,
+          "ci95_hi": 0.03495,
+          "p_perm_two_sided": 0.3458,
+          "junctions_improved": 6,
+          "junctions_worsened": 8,
+          "total_junctions": 14
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.3359,
+          0.36389,
+          0.25897,
+          0.25897,
+          0.36389,
+          0.3359,
+          0.29792,
+          0.36389,
+          0.36389,
+          0.33264,
+          0.33264,
+          0.32051,
+          0.25897,
+          0.29792
+        ],
+        "A": [
+          0.3838,
+          0.52779,
+          0.1606,
+          0.23998,
+          0.96055,
+          0.27599,
+          0.35366,
+          0.33353,
+          0.06238,
+          0.31732,
+          0.39119,
+          0.34708,
+          0.28697,
+          0.25939
+        ],
+        "B": [
+          0.9006,
+          0.50034,
+          0.17422,
+          0.12337,
+          0.21553,
+          0.00336,
+          0.33789,
+          0.31612,
+          0.06494,
+          0.10284,
+          0.78352,
+          0.03068,
+          0.31719,
+          0.28775
+        ],
+        "C1": [
+          0.91369,
+          0.50443,
+          0.12874,
+          0.11995,
+          0.13526,
+          0.00194,
+          0.38768,
+          0.31082,
+          0.05495,
+          0.09324,
+          0.73852,
+          0.05651,
+          0.31839,
+          0.27364
+        ],
+        "C_full": [
+          0.88943,
+          0.49553,
+          0.1361,
+          0.12678,
+          0.29953,
+          0.00139,
+          0.39069,
+          0.30897,
+          0.14717,
+          0.08217,
+          0.69913,
+          0.04725,
+          0.3037,
+          0.24381
+        ],
+        "A_plus_3D1": [
+          0.38068,
+          0.53061,
+          0.01801,
+          0.23703,
+          0.95358,
+          0.27349,
+          0.40912,
+          0.3283,
+          0.0615,
+          0.31236,
+          0.38244,
+          0.3661,
+          0.28705,
+          0.2442
+        ],
+        "3D_only_dSASA": [
+          0.33411,
+          0.36392,
+          0.253,
+          0.2567,
+          0.35831,
+          0.3328,
+          0.36377,
+          0.35642,
+          0.35999,
+          0.32437,
+          0.3263,
+          0.34292,
+          0.25982,
+          0.27592
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-46",
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "same10_junctions_under_sensitivityB_qc_equal_junction_LOJO": {
+      "n_junctions": 10,
+      "n_patients": 33,
+      "n_dmd": 10,
+      "n_bmd": 23,
+      "n_dmd_junctions": 6,
+      "n_length_in_range_94_124aa": 7,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.28708,
+          "log_loss": 0.77017,
+          "roc_auc": null,
+          "mean_pred_prob": 0.4242,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.37816,
+          "log_loss": 1.04987,
+          "roc_auc": 0.1088,
+          "mean_pred_prob": 0.4824
+        },
+        "B": {
+          "brier": 0.37811,
+          "log_loss": 0.99008,
+          "roc_auc": 0.0853,
+          "mean_pred_prob": 0.4789
+        },
+        "C1": {
+          "brier": 0.38708,
+          "log_loss": 1.06083,
+          "roc_auc": 0.0935,
+          "mean_pred_prob": 0.4832
+        },
+        "C_full": {
+          "brier": 0.37721,
+          "log_loss": 1.01934,
+          "roc_auc": 0.0727,
+          "mean_pred_prob": 0.4761
+        },
+        "A_plus_3D1": {
+          "brier": 0.32363,
+          "log_loss": 0.8497,
+          "roc_auc": 0.147,
+          "mean_pred_prob": 0.4458
+        },
+        "3D_only_dSASA": {
+          "brier": 0.3185,
+          "log_loss": 0.84496,
+          "roc_auc": 0.0583,
+          "mean_pred_prob": 0.4557
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.00897,
+          "ci95_lo": -0.04449,
+          "ci95_hi": 0.02446,
+          "p_perm_two_sided": 0.5547,
+          "junctions_improved": 4,
+          "junctions_worsened": 6,
+          "total_junctions": 10
+        },
+        "B_minus_C_full": {
+          "delta_brier": 0.0009,
+          "ci95_lo": -0.02988,
+          "ci95_hi": 0.03632,
+          "p_perm_two_sided": 0.9219,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.00892,
+          "ci95_lo": -0.19066,
+          "ci95_hi": 0.17637,
+          "p_perm_two_sided": 0.7949,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.00095,
+          "ci95_lo": -0.17481,
+          "ci95_hi": 0.18448,
+          "p_perm_two_sided": 0.9863,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "A_minus_B": {
+          "delta_brier": 5e-05,
+          "ci95_lo": -0.15665,
+          "ci95_hi": 0.17543,
+          "p_perm_two_sided": 0.998,
+          "junctions_improved": 7,
+          "junctions_worsened": 3,
+          "total_junctions": 10
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": 0.05453,
+          "ci95_lo": -0.01446,
+          "ci95_hi": 0.17876,
+          "p_perm_two_sided": 0.7363,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.03142,
+          "ci95_lo": -0.09517,
+          "ci95_hi": 0.00262,
+          "p_perm_two_sided": 0.4609,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.09108,
+          "ci95_lo": -0.23067,
+          "ci95_hi": -0.00617,
+          "p_perm_two_sided": 0.0547,
+          "junctions_improved": 3,
+          "junctions_worsened": 7,
+          "total_junctions": 10
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.09103,
+          "ci95_lo": -0.20431,
+          "ci95_hi": -0.00953,
+          "p_perm_two_sided": 0.0742,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.1,
+          "ci95_lo": -0.23723,
+          "ci95_hi": -0.01159,
+          "p_perm_two_sided": 0.0508,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.4713,
+          0.4713,
+          0.36019,
+          0.36019,
+          0.4713,
+          0.4713,
+          0.42963,
+          0.44907,
+          0.36019,
+          0.39722
+        ],
+        "A": [
+          0.51641,
+          0.94489,
+          0.25142,
+          0.3636,
+          0.47208,
+          0.4672,
+          0.55793,
+          0.50325,
+          0.38077,
+          0.36651
+        ],
+        "B": [
+          0.8647,
+          0.49946,
+          0.28404,
+          0.28775,
+          0.43026,
+          0.6518,
+          0.5436,
+          0.45138,
+          0.39776,
+          0.3783
+        ],
+        "C1": [
+          0.93936,
+          0.50507,
+          0.27821,
+          0.28495,
+          0.42408,
+          0.57069,
+          0.53373,
+          0.52574,
+          0.40065,
+          0.36939
+        ],
+        "C_full": [
+          0.91937,
+          0.49908,
+          0.28074,
+          0.29124,
+          0.42276,
+          0.5478,
+          0.5052,
+          0.51261,
+          0.38888,
+          0.39372
+        ],
+        "A_plus_3D1": [
+          0.51224,
+          0.54539,
+          0.24547,
+          0.36067,
+          0.46625,
+          0.46162,
+          0.54859,
+          0.57883,
+          0.3824,
+          0.35638
+        ],
+        "3D_only_dSASA": [
+          0.46942,
+          0.47317,
+          0.35221,
+          0.35821,
+          0.4627,
+          0.46276,
+          0.4212,
+          0.81214,
+          0.36211,
+          0.38269
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-51",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "lim2020_cndr_primary_equal_junction_LOJO": {
+      "n_junctions": 10,
+      "n_patients": 26,
+      "n_dmd": 9,
+      "n_bmd": 17,
+      "n_dmd_junctions": 6,
+      "n_length_in_range_94_124aa": 7,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.28433,
+          "log_loss": 0.76479,
+          "roc_auc": null,
+          "mean_pred_prob": 0.4208,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.30843,
+          "log_loss": 0.81794,
+          "roc_auc": 0.1282,
+          "mean_pred_prob": 0.4353
+        },
+        "B": {
+          "brier": 0.31831,
+          "log_loss": 0.83914,
+          "roc_auc": 0.0991,
+          "mean_pred_prob": 0.4284
+        },
+        "C1": {
+          "brier": 0.37112,
+          "log_loss": 1.0259,
+          "roc_auc": 0.147,
+          "mean_pred_prob": 0.466
+        },
+        "C_full": {
+          "brier": 0.35015,
+          "log_loss": 0.9212,
+          "roc_auc": 0.147,
+          "mean_pred_prob": 0.454
+        },
+        "A_plus_3D1": {
+          "brier": 0.30916,
+          "log_loss": 0.82007,
+          "roc_auc": 0.1949,
+          "mean_pred_prob": 0.4379
+        },
+        "3D_only_dSASA": {
+          "brier": 0.30701,
+          "log_loss": 0.81984,
+          "roc_auc": 0.0923,
+          "mean_pred_prob": 0.4509
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.05281,
+          "ci95_lo": -0.15976,
+          "ci95_hi": 0.00394,
+          "p_perm_two_sided": 0.4473,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.03184,
+          "ci95_lo": -0.09963,
+          "ci95_hi": 0.00543,
+          "p_perm_two_sided": 0.6094,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.06269,
+          "ci95_lo": -0.19103,
+          "ci95_hi": 0.0143,
+          "p_perm_two_sided": 0.4277,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "A_minus_C_full": {
+          "delta_brier": -0.04172,
+          "ci95_lo": -0.1307,
+          "ci95_hi": 0.01579,
+          "p_perm_two_sided": 0.4531,
+          "junctions_improved": 5,
+          "junctions_worsened": 5,
+          "total_junctions": 10
+        },
+        "A_minus_B": {
+          "delta_brier": -0.00989,
+          "ci95_lo": -0.04045,
+          "ci95_hi": 0.01718,
+          "p_perm_two_sided": 0.584,
+          "junctions_improved": 7,
+          "junctions_worsened": 3,
+          "total_junctions": 10
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.00073,
+          "ci95_lo": -0.00806,
+          "ci95_hi": 0.00539,
+          "p_perm_two_sided": 0.8613,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.02268,
+          "ci95_lo": -0.06973,
+          "ci95_hi": 0.00653,
+          "p_perm_two_sided": 0.4766,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.0241,
+          "ci95_lo": -0.0571,
+          "ci95_hi": 0.00265,
+          "p_perm_two_sided": 0.1699,
+          "junctions_improved": 4,
+          "junctions_worsened": 6,
+          "total_junctions": 10
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.03398,
+          "ci95_lo": -0.0712,
+          "ci95_hi": 0.00036,
+          "p_perm_two_sided": 0.1348,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.08679,
+          "ci95_lo": -0.2261,
+          "ci95_hi": 0.00032,
+          "p_perm_two_sided": 0.1289,
+          "junctions_improved": 2,
+          "junctions_worsened": 8,
+          "total_junctions": 10
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.46759,
+          0.46759,
+          0.35648,
+          0.35648,
+          0.46759,
+          0.46759,
+          0.42593,
+          0.43056,
+          0.35648,
+          0.41204
+        ],
+        "A": [
+          0.52953,
+          0.524,
+          0.25477,
+          0.3614,
+          0.45214,
+          0.44454,
+          0.55209,
+          0.47894,
+          0.37491,
+          0.38092
+        ],
+        "B": [
+          0.59471,
+          0.48435,
+          0.27778,
+          0.28251,
+          0.40925,
+          0.4916,
+          0.54755,
+          0.43454,
+          0.37576,
+          0.38589
+        ],
+        "C1": [
+          0.93678,
+          0.49203,
+          0.26963,
+          0.2887,
+          0.39962,
+          0.48079,
+          0.53264,
+          0.50516,
+          0.37978,
+          0.37492
+        ],
+        "C_full": [
+          0.82517,
+          0.49003,
+          0.27179,
+          0.29319,
+          0.39914,
+          0.4864,
+          0.50781,
+          0.49467,
+          0.37204,
+          0.39955
+        ],
+        "A_plus_3D1": [
+          0.52284,
+          0.52929,
+          0.24625,
+          0.36852,
+          0.44266,
+          0.43504,
+          0.53753,
+          0.55146,
+          0.37709,
+          0.36842
+        ],
+        "3D_only_dSASA": [
+          0.4646,
+          0.47001,
+          0.32155,
+          0.36633,
+          0.45398,
+          0.45305,
+          0.41386,
+          0.81277,
+          0.35895,
+          0.39419
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-51",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "lim2020_cndr_sensitivityB_equal_junction_LOJO": {
+      "n_junctions": 13,
+      "n_patients": 33,
+      "n_dmd": 10,
+      "n_bmd": 23,
+      "n_dmd_junctions": 7,
+      "n_length_in_range_94_124aa": 9,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.25834,
+          "log_loss": 0.7148,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3622,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.3225,
+          "log_loss": 0.88163,
+          "roc_auc": 0.2791,
+          "mean_pred_prob": 0.418
+        },
+        "B": {
+          "brier": 0.36178,
+          "log_loss": 0.97975,
+          "roc_auc": 0.2865,
+          "mean_pred_prob": 0.4352
+        },
+        "C1": {
+          "brier": 0.34529,
+          "log_loss": 0.93919,
+          "roc_auc": 0.4658,
+          "mean_pred_prob": 0.3699
+        },
+        "C_full": {
+          "brier": 0.33251,
+          "log_loss": 0.89486,
+          "roc_auc": 0.5213,
+          "mean_pred_prob": 0.3456
+        },
+        "A_plus_3D1": {
+          "brier": 0.32649,
+          "log_loss": 0.97174,
+          "roc_auc": 0.4018,
+          "mean_pred_prob": 0.3892
+        },
+        "3D_only_dSASA": {
+          "brier": 0.26082,
+          "log_loss": 0.72481,
+          "roc_auc": 0.3079,
+          "mean_pred_prob": 0.3607
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": 0.01649,
+          "ci95_lo": -0.0156,
+          "ci95_hi": 0.04567,
+          "p_perm_two_sided": 0.3401,
+          "junctions_improved": 10,
+          "junctions_worsened": 3,
+          "total_junctions": 13
+        },
+        "B_minus_C_full": {
+          "delta_brier": 0.02927,
+          "ci95_lo": -0.00322,
+          "ci95_hi": 0.0591,
+          "p_perm_two_sided": 0.1106,
+          "junctions_improved": 9,
+          "junctions_worsened": 4,
+          "total_junctions": 13
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.0228,
+          "ci95_lo": -0.11493,
+          "ci95_hi": 0.04159,
+          "p_perm_two_sided": 0.812,
+          "junctions_improved": 10,
+          "junctions_worsened": 3,
+          "total_junctions": 13
+        },
+        "A_minus_C_full": {
+          "delta_brier": -0.01001,
+          "ci95_lo": -0.09952,
+          "ci95_hi": 0.05424,
+          "p_perm_two_sided": 0.9204,
+          "junctions_improved": 8,
+          "junctions_worsened": 5,
+          "total_junctions": 13
+        },
+        "A_minus_B": {
+          "delta_brier": -0.03928,
+          "ci95_lo": -0.12853,
+          "ci95_hi": 0.01511,
+          "p_perm_two_sided": 0.5447,
+          "junctions_improved": 8,
+          "junctions_worsened": 5,
+          "total_junctions": 13
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.00399,
+          "ci95_lo": -0.04917,
+          "ci95_hi": 0.03569,
+          "p_perm_two_sided": 0.7622,
+          "junctions_improved": 8,
+          "junctions_worsened": 5,
+          "total_junctions": 13
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.00249,
+          "ci95_lo": -0.03183,
+          "ci95_hi": 0.02367,
+          "p_perm_two_sided": 0.873,
+          "junctions_improved": 8,
+          "junctions_worsened": 5,
+          "total_junctions": 13
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.06416,
+          "ci95_lo": -0.16627,
+          "ci95_hi": 0.01184,
+          "p_perm_two_sided": 0.2302,
+          "junctions_improved": 7,
+          "junctions_worsened": 6,
+          "total_junctions": 13
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.10345,
+          "ci95_lo": -0.23196,
+          "ci95_hi": 0.00101,
+          "p_perm_two_sided": 0.127,
+          "junctions_improved": 6,
+          "junctions_worsened": 7,
+          "total_junctions": 13
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.08696,
+          "ci95_lo": -0.22687,
+          "ci95_hi": 0.03242,
+          "p_perm_two_sided": 0.2527,
+          "junctions_improved": 6,
+          "junctions_worsened": 7,
+          "total_junctions": 13
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.39236,
+          0.39236,
+          0.30903,
+          0.30903,
+          0.39236,
+          0.35069,
+          0.39236,
+          0.39236,
+          0.39236,
+          0.36111,
+          0.36458,
+          0.30903,
+          0.35069
+        ],
+        "A": [
+          0.48309,
+          0.85174,
+          0.15495,
+          0.33397,
+          0.34767,
+          0.40715,
+          0.34264,
+          0.33674,
+          0.33192,
+          0.78815,
+          0.41146,
+          0.34189,
+          0.30259
+        ],
+        "B": [
+          0.87277,
+          0.82784,
+          0.17721,
+          0.26516,
+          0.29807,
+          0.38283,
+          0.30198,
+          0.32674,
+          0.36038,
+          0.80649,
+          0.37786,
+          0.34391,
+          0.31692
+        ],
+        "C1": [
+          0.85603,
+          0.84403,
+          0.10189,
+          0.27805,
+          0.02967,
+          0.42525,
+          0.05892,
+          0.32171,
+          0.18557,
+          0.75493,
+          0.30161,
+          0.34574,
+          0.30519
+        ],
+        "C_full": [
+          0.83799,
+          0.8257,
+          0.1108,
+          0.27999,
+          0.02452,
+          0.41943,
+          0.04671,
+          0.1743,
+          0.16608,
+          0.71315,
+          0.28204,
+          0.33888,
+          0.27276
+        ],
+        "A_plus_3D1": [
+          0.47403,
+          0.87341,
+          0.03525,
+          0.3471,
+          0.34013,
+          0.45239,
+          0.332,
+          0.33153,
+          0.3216,
+          0.47369,
+          0.44825,
+          0.34098,
+          0.28916
+        ],
+        "3D_only_dSASA": [
+          0.37656,
+          0.38931,
+          0.22511,
+          0.36586,
+          0.3663,
+          0.52244,
+          0.34072,
+          0.35734,
+          0.33698,
+          0.26659,
+          0.60963,
+          0.30425,
+          0.22803
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "edystrophin_annotated_primary_LOJO": {
+      "n_junctions": 6,
+      "n_patients": 29,
+      "n_dmd": 8,
+      "n_bmd": 21,
+      "n_dmd_junctions": 4,
+      "n_length_in_range_94_124aa": 4,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.29178,
+          "log_loss": 0.7899,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3736,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.27465,
+          "log_loss": 0.75044,
+          "roc_auc": 0.2473,
+          "mean_pred_prob": 0.3887
+        },
+        "B": {
+          "brier": 0.16997,
+          "log_loss": 0.49786,
+          "roc_auc": 0.7933,
+          "mean_pred_prob": 0.3592
+        },
+        "C1": {
+          "brier": 0.30182,
+          "log_loss": 0.80343,
+          "roc_auc": 0.6063,
+          "mean_pred_prob": 0.412
+        },
+        "C_full": {
+          "brier": 0.30195,
+          "log_loss": 0.81688,
+          "roc_auc": 0.6459,
+          "mean_pred_prob": 0.3956
+        },
+        "A_plus_3D1": {
+          "brier": 0.36481,
+          "log_loss": 1.11118,
+          "roc_auc": 0.2107,
+          "mean_pred_prob": 0.4635
+        },
+        "3D_only_dSASA": {
+          "brier": 0.39178,
+          "log_loss": 1.97674,
+          "roc_auc": 0.1217,
+          "mean_pred_prob": 0.4716
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": -0.13184,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.2188,
+          "junctions_improved": 2,
+          "junctions_worsened": 4,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.13198,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.1875,
+          "junctions_improved": 2,
+          "junctions_worsened": 4,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "A_minus_C1": {
+          "delta_brier": -0.02716,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.875,
+          "junctions_improved": 4,
+          "junctions_worsened": 2,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "A_minus_C_full": {
+          "delta_brier": -0.0273,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.8438,
+          "junctions_improved": 3,
+          "junctions_worsened": 3,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "A_minus_B": {
+          "delta_brier": 0.10468,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.125,
+          "junctions_improved": 5,
+          "junctions_worsened": 1,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.09016,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.5312,
+          "junctions_improved": 2,
+          "junctions_worsened": 4,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.1,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.0312,
+          "junctions_improved": 0,
+          "junctions_worsened": 6,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "Null_minus_A": {
+          "delta_brier": 0.01713,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.4062,
+          "junctions_improved": 4,
+          "junctions_worsened": 2,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "Null_minus_B": {
+          "delta_brier": 0.12181,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.1562,
+          "junctions_improved": 5,
+          "junctions_worsened": 1,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "Null_minus_C1": {
+          "delta_brier": -0.01004,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.9688,
+          "junctions_improved": 4,
+          "junctions_worsened": 2,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.44833,
+          0.44833,
+          0.37333,
+          0.40833,
+          0.24833,
+          0.315
+        ],
+        "A": [
+          0.40106,
+          0.37639,
+          0.58248,
+          0.39674,
+          0.29369,
+          0.28173
+        ],
+        "B": [
+          0.1734,
+          0.00645,
+          0.77607,
+          0.14202,
+          0.58759,
+          0.46961
+        ],
+        "C1": [
+          0.16961,
+          0.03036,
+          0.77493,
+          0.84944,
+          0.31187,
+          0.33597
+        ],
+        "C_full": [
+          0.16745,
+          0.12351,
+          0.64805,
+          0.85988,
+          0.30301,
+          0.27166
+        ],
+        "A_plus_3D1": [
+          0.40145,
+          0.37708,
+          0.46445,
+          0.96807,
+          0.26486,
+          0.30535
+        ],
+        "3D_only_dSASA": [
+          0.44864,
+          0.44913,
+          0.37214,
+          0.99993,
+          0.24807,
+          0.31197
+        ]
+      },
+      "junction_ids": [
+        "delEx45-51",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "edystrophin_annotated_sensitivityB_LOJO": {
+      "n_junctions": 9,
+      "n_patients": 54,
+      "n_dmd": 9,
+      "n_bmd": 45,
+      "n_dmd_junctions": 5,
+      "n_length_in_range_94_124aa": 6,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.22387,
+          "log_loss": 0.66036,
+          "roc_auc": null,
+          "mean_pred_prob": 0.263,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.16011,
+          "log_loss": 0.46142,
+          "roc_auc": 0.8227,
+          "mean_pred_prob": 0.2331
+        },
+        "B": {
+          "brier": 0.13603,
+          "log_loss": 0.40849,
+          "roc_auc": 0.8604,
+          "mean_pred_prob": 0.2107
+        },
+        "C1": {
+          "brier": 0.13523,
+          "log_loss": 0.38793,
+          "roc_auc": 0.8843,
+          "mean_pred_prob": 0.2118
+        },
+        "C_full": {
+          "brier": 0.14253,
+          "log_loss": 0.41851,
+          "roc_auc": 0.8546,
+          "mean_pred_prob": 0.2211
+        },
+        "A_plus_3D1": {
+          "brier": 0.18904,
+          "log_loss": 0.51828,
+          "roc_auc": 0.7267,
+          "mean_pred_prob": 0.2558
+        },
+        "3D_only_dSASA": {
+          "brier": 0.22494,
+          "log_loss": 0.66311,
+          "roc_auc": 0.0573,
+          "mean_pred_prob": 0.2649
+        }
+      },
+      "paired_brier_differences": {
+        "B_minus_C1": {
+          "delta_brier": 0.00081,
+          "ci95_lo": -0.00371,
+          "ci95_hi": 0.00456,
+          "p_perm_two_sided": 0.7148,
+          "junctions_improved": 6,
+          "junctions_worsened": 3,
+          "total_junctions": 9
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.0065,
+          "ci95_lo": -0.04874,
+          "ci95_hi": 0.02958,
+          "p_perm_two_sided": 0.7461,
+          "junctions_improved": 6,
+          "junctions_worsened": 3,
+          "total_junctions": 9
+        },
+        "A_minus_C1": {
+          "delta_brier": 0.02488,
+          "ci95_lo": 0.00265,
+          "ci95_hi": 0.05474,
+          "p_perm_two_sided": 0.0234,
+          "junctions_improved": 7,
+          "junctions_worsened": 2,
+          "total_junctions": 9
+        },
+        "A_minus_C_full": {
+          "delta_brier": 0.01758,
+          "ci95_lo": -0.01655,
+          "ci95_hi": 0.05501,
+          "p_perm_two_sided": 0.3047,
+          "junctions_improved": 6,
+          "junctions_worsened": 3,
+          "total_junctions": 9
+        },
+        "A_minus_B": {
+          "delta_brier": 0.02407,
+          "ci95_lo": -0.00032,
+          "ci95_hi": 0.05474,
+          "p_perm_two_sided": 0.207,
+          "junctions_improved": 5,
+          "junctions_worsened": 4,
+          "total_junctions": 9
+        },
+        "A_minus_A_plus_3D1": {
+          "delta_brier": -0.02893,
+          "ci95_lo": -0.06872,
+          "ci95_hi": -0.0034,
+          "p_perm_two_sided": 0.1016,
+          "junctions_improved": 4,
+          "junctions_worsened": 5,
+          "total_junctions": 9
+        },
+        "Null_minus_3D_only_dSASA": {
+          "delta_brier": -0.00107,
+          "ci95_lo": -0.002,
+          "ci95_hi": -0.00037,
+          "p_perm_two_sided": 0.0039,
+          "junctions_improved": 0,
+          "junctions_worsened": 9,
+          "total_junctions": 9
+        },
+        "Null_minus_A": {
+          "delta_brier": 0.06376,
+          "ci95_lo": -0.01222,
+          "ci95_hi": 0.15185,
+          "p_perm_two_sided": 0.1836,
+          "junctions_improved": 7,
+          "junctions_worsened": 2,
+          "total_junctions": 9
+        },
+        "Null_minus_B": {
+          "delta_brier": 0.08784,
+          "ci95_lo": 0.03119,
+          "ci95_hi": 0.16246,
+          "p_perm_two_sided": 0.0195,
+          "junctions_improved": 8,
+          "junctions_worsened": 1,
+          "total_junctions": 9
+        },
+        "Null_minus_C1": {
+          "delta_brier": 0.08864,
+          "ci95_lo": 0.03177,
+          "ci95_hi": 0.16306,
+          "p_perm_two_sided": 0.0234,
+          "junctions_improved": 7,
+          "junctions_worsened": 2,
+          "total_junctions": 9
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.29583,
+          0.28021,
+          0.29583,
+          0.29583,
+          0.29583,
+          0.24896,
+          0.27083,
+          0.17083,
+          0.2125
+        ],
+        "A": [
+          0.02851,
+          0.02432,
+          0.06989,
+          0.04974,
+          0.04812,
+          0.78253,
+          0.3954,
+          0.41005,
+          0.28974
+        ],
+        "B": [
+          0.01364,
+          0.02138,
+          0.0901,
+          0.10241,
+          0.02349,
+          0.57815,
+          0.26398,
+          0.4099,
+          0.39341
+        ],
+        "C1": [
+          0.01281,
+          0.07809,
+          0.03801,
+          0.05273,
+          0.02167,
+          0.57392,
+          0.33216,
+          0.40876,
+          0.38842
+        ],
+        "C_full": [
+          0.01364,
+          0.16226,
+          0.08392,
+          0.09919,
+          0.02141,
+          0.57682,
+          0.34213,
+          0.49492,
+          0.19565
+        ],
+        "A_plus_3D1": [
+          0.02823,
+          0.28461,
+          0.05457,
+          0.04489,
+          0.03371,
+          0.82342,
+          0.47015,
+          0.27525,
+          0.28768
+        ],
+        "3D_only_dSASA": [
+          0.29609,
+          0.29355,
+          0.29766,
+          0.29643,
+          0.29818,
+          0.24865,
+          0.27233,
+          0.17068,
+          0.21053
+        ]
+      },
+      "junction_ids": [
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49-51"
+      ]
+    },
+    "baseline_all_20of20_equal_junction_LOJO": {
+      "n_junctions": 20,
+      "n_patients": 96,
+      "n_dmd": 16,
+      "n_bmd": 80,
+      "n_dmd_junctions": 11,
+      "n_length_in_range_94_124aa": 11,
+      "weighting": "equal_junction",
+      "cv_mode": "LOJO",
+      "metrics_by_model": {
+        "Null": {
+          "brier": 0.2542,
+          "log_loss": 0.70462,
+          "roc_auc": null,
+          "mean_pred_prob": 0.3701,
+          "roc_auc_note": "Omitted (null) for leave-one-junction-out Null prior because holding out a high-prevalence junction lowers the training mean, inducing mechanical anti-correlation."
+        },
+        "A": {
+          "brier": 0.29199,
+          "log_loss": 0.78414,
+          "roc_auc": 0.1514,
+          "mean_pred_prob": 0.3871
+        },
+        "B": {
+          "brier": 0.33289,
+          "log_loss": 1.02328,
+          "roc_auc": 0.509,
+          "mean_pred_prob": 0.3968
+        }
+      },
+      "paired_brier_differences": {
+        "A_minus_B": {
+          "delta_brier": -0.04089,
+          "ci95_lo": -0.1359,
+          "ci95_hi": 0.03775,
+          "p_perm_two_sided": 0.4127,
+          "junctions_improved": 12,
+          "junctions_worsened": 8,
+          "total_junctions": 20
+        },
+        "Null_minus_A": {
+          "delta_brier": -0.03779,
+          "ci95_lo": -0.0741,
+          "ci95_hi": -0.00576,
+          "p_perm_two_sided": 0.0456,
+          "junctions_improved": 6,
+          "junctions_worsened": 14,
+          "total_junctions": 20
+        },
+        "Null_minus_B": {
+          "delta_brier": -0.07869,
+          "ci95_lo": -0.19146,
+          "ci95_hi": 0.01535,
+          "p_perm_two_sided": 0.1694,
+          "junctions_improved": 12,
+          "junctions_worsened": 8,
+          "total_junctions": 20
+        }
+      },
+      "predictions_by_junction": {
+        "Null": [
+          0.38953,
+          0.3369,
+          0.38953,
+          0.3369,
+          0.3369,
+          0.38953,
+          0.38772,
+          0.38953,
+          0.38296,
+          0.38953,
+          0.38953,
+          0.38953,
+          0.3369,
+          0.3369,
+          0.3698,
+          0.37901,
+          0.3369,
+          0.38953,
+          0.35445,
+          0.38953
+        ],
+        "A": [
+          0.58185,
+          0.36297,
+          0.63061,
+          0.28218,
+          0.30721,
+          0.43119,
+          0.41672,
+          0.3558,
+          0.39039,
+          0.32496,
+          0.3173,
+          0.30055,
+          0.35379,
+          0.28072,
+          0.43024,
+          0.40289,
+          0.29497,
+          0.54523,
+          0.28559,
+          0.44603
+        ],
+        "B": [
+          0.98296,
+          0.04552,
+          0.70576,
+          0.35115,
+          0.35118,
+          0.27097,
+          0.34785,
+          0.29913,
+          0.35746,
+          0.33208,
+          0.33729,
+          0.31497,
+          0.51332,
+          0.36123,
+          0.34808,
+          0.01941,
+          0.40213,
+          0.70415,
+          0.28575,
+          0.60513
+        ]
+      },
+      "junction_ids": [
+        "delEx13-44",
+        "delEx13-47",
+        "delEx13-53",
+        "delEx19-51",
+        "delEx43-47",
+        "delEx45-46",
+        "delEx45-47",
+        "delEx45-48",
+        "delEx45-49",
+        "delEx45-51",
+        "delEx45-53",
+        "delEx45-55",
+        "delEx47",
+        "delEx47-48",
+        "delEx48",
+        "delEx48-49",
+        "delEx48-51",
+        "delEx49",
+        "delEx49-51",
+        "delEx50-51"
+      ]
+    },
+    "geographic_transfer_leave_lee_out": {
+      "primary_v3_2_3": {
+        "train_non_korea_junctions": 10,
+        "test_lee_junctions": 2,
+        "test_lee_patients": 5,
+        "test_lee_dmd": 1,
+        "models": {
+          "A": {
+            "brier_equal_junction": 0.24967,
+            "brier_patient_weighted": 0.1758
+          },
+          "B": {
+            "brier_equal_junction": 0.24129,
+            "brier_patient_weighted": 0.17077
+          },
+          "C1": {
+            "brier_equal_junction": 0.24187,
+            "brier_patient_weighted": 0.16739
+          },
+          "C_full": {
+            "brier_equal_junction": 0.23092,
+            "brier_patient_weighted": 0.16458
+          }
+        },
+        "delta_brier_B_minus_C1_equal_j": -0.00058
+      },
+      "sensitivityB_v3_2_4": {
+        "train_non_korea_junctions": 13,
+        "test_lee_junctions": 6,
+        "test_lee_patients": 23,
+        "test_lee_dmd": 1,
+        "models": {
+          "A": {
+            "brier_equal_junction": 0.17252,
+            "brier_patient_weighted": 0.12365
+          },
+          "B": {
+            "brier_equal_junction": 0.09296,
+            "brier_patient_weighted": 0.0571
+          },
+          "C1": {
+            "brier_equal_junction": 0.09547,
+            "brier_patient_weighted": 0.06704
+          },
+          "C_full": {
+            "brier_equal_junction": 0.0878,
+            "brier_patient_weighted": 0.06687
+          }
+        },
+        "delta_brier_B_minus_C1_equal_j": -0.00251
+      }
+    },
+    "descriptive_60junction_presence_rank_check": {
+      "primary_strict": {
+        "n_evaluable_of_60": 42,
+        "n_dmd_imd_reported": 19,
+        "n_bmd_only_reported": 23,
+        "median_dsasa_dmd_imd": 76.15,
+        "median_dsasa_bmd_only": 69.76,
+        "roc_auc": 0.4805,
+        "mwu_p_two_sided": 0.8398
+      },
+      "sensitivityB_wt65": {
+        "n_evaluable_of_60": 47,
+        "n_dmd_imd_reported": 24,
+        "n_bmd_only_reported": 23,
+        "median_dsasa_dmd_imd": 1.74,
+        "median_dsasa_bmd_only": 69.76,
+        "roc_auc": 0.433,
+        "mwu_p_two_sided": 0.4373
+      }
+    }
+  },
+  "strand_2_missense_77": {
+    "counts": {
+      "all_77": {
+        "total": 77,
+        "plp": 13,
+        "blb": 64
+      },
+      "narrow_protein_all": {
+        "total": 73,
+        "plp": 9,
+        "blb": 64
+      },
+      "narrow_protein_exp_pdb_49": {
+        "total": 49,
+        "plp": 9,
+        "blb": 40
+      },
+      "narrow_protein_exp_pdb_excl_c1310cg_48": {
+        "total": 48,
+        "plp": 8,
+        "blb": 40
+      },
+      "all_exp_pdb_51": {
+        "total": 51,
+        "plp": 11,
+        "blb": 40
+      },
+      "zz_zn2_8yt8_5": {
+        "total": 5,
+        "plp": 3,
+        "blb": 2
+      }
+    },
+    "zn_composite_single_allele_attribution": {
+      "additional_concordant_pairs_vs_thermompnn_alone": 37,
+      "sole_contributing_allele": "DMD_MS_070 (VCV000658297, p.Cys3313Phe)",
+      "status_note": "Qualitative Zn2+ ligand loss was pre-specified; numerical +10 additive bonus is an exploratory dimensionless rank score."
+    },
+    "paired_auc_comparisons": {
+      "Narrow_49_Track1Expl_minus_AlphaMissense": {
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "auc_method1": 0.95,
+        "auc_method2": 0.9333,
+        "delta_auc_m1_minus_m2": 0.0167,
+        "ci95_lo": -0.0611,
+        "ci95_hi": 0.1083
+      },
+      "Narrow_49_Track1Expl_minus_REVEL": {
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "auc_method1": 0.95,
+        "auc_method2": 0.9333,
+        "delta_auc_m1_minus_m2": 0.0167,
+        "ci95_lo": -0.0639,
+        "ci95_hi": 0.1167
+      },
+      "Narrow_49_Track1Expl_minus_ThermoMPNN": {
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "auc_method1": 0.95,
+        "auc_method2": 0.8472,
+        "delta_auc_m1_minus_m2": 0.1028,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.3167
+      },
+      "Narrow_48_Excl_c1310CG_Track1Expl_minus_AlphaMissense": {
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "auc_method1": 0.9594,
+        "auc_method2": 0.975,
+        "delta_auc_m1_minus_m2": -0.0156,
+        "ci95_lo": -0.0813,
+        "ci95_hi": 0.0406
+      },
+      "Narrow_48_Excl_c1310CG_Track1Expl_minus_REVEL": {
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "auc_method1": 0.9594,
+        "auc_method2": 0.9781,
+        "delta_auc_m1_minus_m2": -0.0188,
+        "ci95_lo": -0.0813,
+        "ci95_hi": 0.0312
+      }
+    },
+    "splicing_validation_and_high_splice_alleles": [
+      {
+        "blinded_allele_id": "DMD_MS_003",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000650688",
+        "exon_number": 45,
+        "cdna_hgvs_nm004006_3": "c.6614G>T",
+        "protein_hgvs_np003997_2": "p.Arg2205Met",
+        "independent_curated_mechanism_tier": "ExonBoundary_Donor_Minus1G_InSilico_SplicingPrediction_Only",
+        "splice_summary_score": 0.9847,
+        "alphamissense_score": 0.2766,
+        "thermompnn_ddg_kcal_mol": null
+      },
+      {
+        "blinded_allele_id": "DMD_MS_009",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000642449",
+        "exon_number": 12,
+        "cdna_hgvs_nm004006_3": "c.1351G>T",
+        "protein_hgvs_np003997_2": "p.Asp451Tyr",
+        "independent_curated_mechanism_tier": "Experimentally_Validated_Splicing_Defect (Track2_RNA_Case)",
+        "splice_summary_score": 0.8972,
+        "alphamissense_score": 0.1503,
+        "thermompnn_ddg_kcal_mol": -0.1198
+      },
+      {
+        "blinded_allele_id": "DMD_MS_022",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV002169639",
+        "exon_number": 43,
+        "cdna_hgvs_nm004006_3": "c.6290G>T",
+        "protein_hgvs_np003997_2": "p.Gly2097Val",
+        "independent_curated_mechanism_tier": "ExonBoundary_Donor_Minus1G_Preprint_Minigene_Mixed_Transcript",
+        "splice_summary_score": 0.583,
+        "alphamissense_score": 0.1303,
+        "thermompnn_ddg_kcal_mol": null
+      },
+      {
+        "blinded_allele_id": "DMD_MS_040",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000447251",
+        "exon_number": 11,
+        "cdna_hgvs_nm004006_3": "c.1310C>G",
+        "protein_hgvs_np003997_2": "p.Ala437Gly",
+        "independent_curated_mechanism_tier": "Narrow_Protein_Candidate_Clinical_Genetic_Only_No_RNA_Or_Biophysics",
+        "splice_summary_score": 0.7974,
+        "alphamissense_score": 0.1606,
+        "thermompnn_ddg_kcal_mol": 1.1643
+      },
+      {
+        "blinded_allele_id": "DMD_MS_075",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000439608",
+        "exon_number": 65,
+        "cdna_hgvs_nm004006_3": "c.9560A>G",
+        "protein_hgvs_np003997_2": "p.Asp3187Gly",
+        "independent_curated_mechanism_tier": "Experimentally_Validated_Splicing_Defect (Track2_RNA_Case)",
+        "splice_summary_score": 0.9977,
+        "alphamissense_score": 0.9902,
+        "thermompnn_ddg_kcal_mol": 1.8535
+      }
+    ],
+    "zz_zn2_8yt8_5alleles": [
+      {
+        "blinded_allele_id": "DMD_MS_030",
+        "benchmark_group": "B/LB",
+        "vcv_accession": "VCV001426001",
+        "protein_hgvs_np003997_2": "p.His3350Tyr",
+        "thermompnn_ddg_kcal_mol": -0.4616,
+        "n_zn_cys_ligands_present": 4.0,
+        "n_zn_ligands_le_2p7A": 4.0,
+        "mean_zn_sg_dist_A": 1.991,
+        "max_zn_sg_dist_A": 2.033,
+        "sg_zn_sg_tetrahedral_rmsd_deg": 8.76,
+        "alphamissense_score": 0.9428,
+        "splice_summary_score": 0.0009
+      },
+      {
+        "blinded_allele_id": "DMD_MS_050",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000803792",
+        "protein_hgvs_np003997_2": "p.Pro3320Leu",
+        "thermompnn_ddg_kcal_mol": 1.0192,
+        "n_zn_cys_ligands_present": 4.0,
+        "n_zn_ligands_le_2p7A": 4.0,
+        "mean_zn_sg_dist_A": 1.991,
+        "max_zn_sg_dist_A": 2.032,
+        "sg_zn_sg_tetrahedral_rmsd_deg": 9.01,
+        "alphamissense_score": 0.9961,
+        "splice_summary_score": 0.0061
+      },
+      {
+        "blinded_allele_id": "DMD_MS_058",
+        "benchmark_group": "B/LB",
+        "vcv_accession": "VCV002919284",
+        "protein_hgvs_np003997_2": "p.Tyr3354Cys",
+        "thermompnn_ddg_kcal_mol": 0.1155,
+        "n_zn_cys_ligands_present": 4.0,
+        "n_zn_ligands_le_2p7A": 4.0,
+        "mean_zn_sg_dist_A": 1.998,
+        "max_zn_sg_dist_A": 2.044,
+        "sg_zn_sg_tetrahedral_rmsd_deg": 10.23,
+        "alphamissense_score": 0.726,
+        "splice_summary_score": 0.0006
+      },
+      {
+        "blinded_allele_id": "DMD_MS_070",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000658297",
+        "protein_hgvs_np003997_2": "p.Cys3313Phe",
+        "thermompnn_ddg_kcal_mol": -0.3,
+        "n_zn_cys_ligands_present": 3.0,
+        "n_zn_ligands_le_2p7A": 2.0,
+        "mean_zn_sg_dist_A": 2.893,
+        "max_zn_sg_dist_A": 4.696,
+        "sg_zn_sg_tetrahedral_rmsd_deg": 38.22,
+        "alphamissense_score": 0.9998,
+        "splice_summary_score": 0.0009
+      },
+      {
+        "blinded_allele_id": "DMD_MS_077",
+        "benchmark_group": "P/LP",
+        "vcv_accession": "VCV000429926",
+        "protein_hgvs_np003997_2": "p.Pro3320Thr",
+        "thermompnn_ddg_kcal_mol": 1.1061,
+        "n_zn_cys_ligands_present": 4.0,
+        "n_zn_ligands_le_2p7A": 4.0,
+        "mean_zn_sg_dist_A": 1.991,
+        "max_zn_sg_dist_A": 2.034,
+        "sg_zn_sg_tetrahedral_rmsd_deg": 8.41,
+        "alphamissense_score": 0.9962,
+        "splice_summary_score": 0.0016
+      }
+    ],
+    "dual_state_9ec1_r2937q": [
+      {
+        "blinded_allele_id": "DMD_MS_073",
+        "benchmark_group": "B/LB",
+        "vcv_accession": "VCV000166667",
+        "protein_hgvs_np003997_2": "p.Arg2937Gln",
+        "thermompnn_ddg_kcal_mol": 0.2658,
+        "thermompnn_9ec1_inv_q2937_to_r2937_kcal_mol": -0.0091,
+        "alphamissense_score": 0.0584,
+        "splice_summary_score": 0.0102
+      }
+    ],
+    "benchmark_rankings": [
+      {
+        "subset": "Narrow_Protein_ExpPDB_Primary_49",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.8472,
+        "auc_ci95_lo": 0.6333,
+        "auc_ci95_hi": 0.9833,
+        "pr_auc_ap": 0.7294,
+        "mwu_p_one_sided": 0.0006529996757270282,
+        "median_plp": 1.2252,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000653,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.0003385539159323603
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Primary_49",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.95,
+        "auc_ci95_lo": 0.8778,
+        "auc_ci95_hi": 0.9944,
+        "pr_auc_ap": 0.8342,
+        "mwu_p_one_sided": 1.5228749099474995e-05,
+        "median_plp": 2.6588,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 1.5e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 6.863131900564565e-07
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Primary_49",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.9333,
+        "auc_ci95_lo": 0.8277,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.7713,
+        "mwu_p_one_sided": 2.972381289243509e-05,
+        "median_plp": 0.9911,
+        "median_blb": 0.1114,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 3e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 2.717994931400889e-06
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Primary_49",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.9333,
+        "auc_ci95_lo": 0.8222,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.8478,
+        "mwu_p_one_sided": 2.9685108321343995e-05,
+        "median_plp": 0.918,
+        "median_blb": 0.156,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 3e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 2.698525053668791e-06
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Primary_49",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.7986,
+        "auc_ci95_lo": 0.6167,
+        "auc_ci95_hi": 0.9389,
+        "pr_auc_ap": 0.5776,
+        "mwu_p_one_sided": 0.002783762518167179,
+        "median_plp": 0.0022,
+        "median_blb": 0.0006,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.002784,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.002078668884022248
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Excl_c1310CG_48",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "roc_auc": 0.8438,
+        "auc_ci95_lo": 0.6094,
+        "auc_ci95_hi": 0.9906,
+        "pr_auc_ap": 0.7414,
+        "mwu_p_one_sided": 0.001225571336046024,
+        "median_plp": 1.942,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.001226,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.0007065713815047298
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Excl_c1310CG_48",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "roc_auc": 0.9594,
+        "auc_ci95_lo": 0.8906,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.8582,
+        "mwu_p_one_sided": 2.5292187470291015e-05,
+        "median_plp": 2.9191,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 2.5e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 9.195731418857314e-07
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Excl_c1310CG_48",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "roc_auc": 0.975,
+        "auc_ci95_lo": 0.9219,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.8228,
+        "mwu_p_one_sided": 1.7755446831799425e-07,
+        "median_plp": 0.9911,
+        "median_blb": 0.1114,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.0,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 1.7755446831799425e-07
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Excl_c1310CG_48",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "roc_auc": 0.9781,
+        "auc_ci95_lo": 0.9313,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.9106,
+        "mwu_p_one_sided": 1.2262399241820617e-05,
+        "median_plp": 0.923,
+        "median_blb": 0.156,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 1.2e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 1.1925300110910062e-07
+      },
+      {
+        "subset": "Narrow_Protein_ExpPDB_Excl_c1310CG_48",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 48,
+        "n_plp": 8,
+        "n_blb": 40,
+        "roc_auc": 0.7734,
+        "auc_ci95_lo": 0.5813,
+        "auc_ci95_hi": 0.9266,
+        "pr_auc_ap": 0.4834,
+        "mwu_p_one_sided": 0.00785502176819029,
+        "median_plp": 0.0019,
+        "median_blb": 0.0006,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.007855,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.006737511005528214
+      },
+      {
+        "subset": "ZZ_Zn2_8YT8_Module_5",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 5,
+        "n_plp": 3,
+        "n_blb": 2,
+        "roc_auc": 0.8333,
+        "auc_ci95_lo": 0.3333,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.9167,
+        "mwu_p_one_sided": 0.2,
+        "median_plp": 1.0192,
+        "median_blb": -0.1731,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.2,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.2
+      },
+      {
+        "subset": "ZZ_Zn2_8YT8_Module_5",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 5,
+        "n_plp": 3,
+        "n_blb": 2,
+        "roc_auc": 1.0,
+        "auc_ci95_lo": 1.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 1.0,
+        "mwu_p_one_sided": 0.1,
+        "median_plp": 1.1061,
+        "median_blb": -0.1731,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.1,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.1
+      },
+      {
+        "subset": "ZZ_Zn2_8YT8_Module_5",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 5,
+        "n_plp": 3,
+        "n_blb": 2,
+        "roc_auc": 1.0,
+        "auc_ci95_lo": 1.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 1.0,
+        "mwu_p_one_sided": 0.1,
+        "median_plp": 0.9962,
+        "median_blb": 0.8344,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.1,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.1
+      },
+      {
+        "subset": "ZZ_Zn2_8YT8_Module_5",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 5,
+        "n_plp": 3,
+        "n_blb": 2,
+        "roc_auc": 0.6667,
+        "auc_ci95_lo": 0.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.8056,
+        "mwu_p_one_sided": 0.4,
+        "median_plp": 0.856,
+        "median_blb": 0.8625,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.4,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.4
+      },
+      {
+        "subset": "ZZ_Zn2_8YT8_Module_5",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 5,
+        "n_plp": 3,
+        "n_blb": 2,
+        "roc_auc": 0.9167,
+        "auc_ci95_lo": 0.6667,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.9167,
+        "mwu_p_one_sided": 0.11806848511082646,
+        "median_plp": 0.0016,
+        "median_blb": 0.0008,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.118068,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.2
+      },
+      {
+        "subset": "M_ABD1_Narrow_ExpPDB_16",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 16,
+        "n_plp": 5,
+        "n_blb": 11,
+        "roc_auc": 1.0,
+        "auc_ci95_lo": 1.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 1.0,
+        "mwu_p_one_sided": 0.00022893772893772894,
+        "median_plp": 3.1794,
+        "median_blb": 0.1386,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000229,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.00022893772893772894
+      },
+      {
+        "subset": "M_ABD1_Narrow_ExpPDB_16",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 16,
+        "n_plp": 5,
+        "n_blb": 11,
+        "roc_auc": 1.0,
+        "auc_ci95_lo": 1.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 1.0,
+        "mwu_p_one_sided": 0.00022893772893772894,
+        "median_plp": 3.1794,
+        "median_blb": 0.1386,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000229,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.00022893772893772894
+      },
+      {
+        "subset": "M_ABD1_Narrow_ExpPDB_16",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 16,
+        "n_plp": 5,
+        "n_blb": 11,
+        "roc_auc": 1.0,
+        "auc_ci95_lo": 1.0,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 1.0,
+        "mwu_p_one_sided": 0.00022893772893772894,
+        "median_plp": 0.9864,
+        "median_blb": 0.2256,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000229,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.00022893772893772894
+      },
+      {
+        "subset": "M_ABD1_Narrow_ExpPDB_16",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 16,
+        "n_plp": 5,
+        "n_blb": 11,
+        "roc_auc": 0.9818,
+        "auc_ci95_lo": 0.8909,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.9667,
+        "mwu_p_one_sided": 0.0004578754578754579,
+        "median_plp": 0.928,
+        "median_blb": 0.551,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000458,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.0004578754578754579
+      },
+      {
+        "subset": "M_ABD1_Narrow_ExpPDB_16",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 16,
+        "n_plp": 5,
+        "n_blb": 11,
+        "roc_auc": 0.7091,
+        "auc_ci95_lo": 0.3818,
+        "auc_ci95_hi": 0.9636,
+        "pr_auc_ap": 0.6714,
+        "mwu_p_one_sided": 0.11057692307692309,
+        "median_plp": 0.0022,
+        "median_blb": 0.0008,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.110577,
+        "mwu_method_used": "exact",
+        "mwu_p_one_sided_exact_rank_perm": 0.11057692307692307
+      },
+      {
+        "subset": "Narrow_Protein_AllModules_73",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.8472,
+        "auc_ci95_lo": 0.6333,
+        "auc_ci95_hi": 0.9833,
+        "pr_auc_ap": 0.7294,
+        "mwu_p_one_sided": 0.000653,
+        "median_plp": 1.2252,
+        "median_blb": 0.2083
+      },
+      {
+        "subset": "Narrow_Protein_AllModules_73",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 49,
+        "n_plp": 9,
+        "n_blb": 40,
+        "roc_auc": 0.95,
+        "auc_ci95_lo": 0.8778,
+        "auc_ci95_hi": 0.9944,
+        "pr_auc_ap": 0.8342,
+        "mwu_p_one_sided": 1.5e-05,
+        "median_plp": 2.6588,
+        "median_blb": 0.2083
+      },
+      {
+        "subset": "Narrow_Protein_AllModules_73",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 73,
+        "n_plp": 9,
+        "n_blb": 64,
+        "roc_auc": 0.9462,
+        "auc_ci95_lo": 0.8542,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.7626,
+        "mwu_p_one_sided": 8e-06,
+        "median_plp": 0.9911,
+        "median_blb": 0.1036
+      },
+      {
+        "subset": "Narrow_Protein_AllModules_73",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 72,
+        "n_plp": 9,
+        "n_blb": 63,
+        "roc_auc": 0.9541,
+        "auc_ci95_lo": 0.8783,
+        "auc_ci95_hi": 1.0,
+        "pr_auc_ap": 0.8451,
+        "mwu_p_one_sided": 6e-06,
+        "median_plp": 0.918,
+        "median_blb": 0.11
+      },
+      {
+        "subset": "Narrow_Protein_AllModules_73",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 73,
+        "n_plp": 9,
+        "n_blb": 64,
+        "roc_auc": 0.7378,
+        "auc_ci95_lo": 0.5547,
+        "auc_ci95_hi": 0.895,
+        "pr_auc_ap": 0.4252,
+        "mwu_p_one_sided": 0.010873,
+        "median_plp": 0.0022,
+        "median_blb": 0.0007
+      },
+      {
+        "subset": "All_ExpPDB_51",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.8,
+        "auc_ci95_lo": 0.5818,
+        "auc_ci95_hi": 0.9727,
+        "pr_auc_ap": 0.7245,
+        "mwu_p_one_sided": 0.001299,
+        "median_plp": 1.2252,
+        "median_blb": 0.2083
+      },
+      {
+        "subset": "All_ExpPDB_51",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.8841,
+        "auc_ci95_lo": 0.7182,
+        "auc_ci95_hi": 0.9864,
+        "pr_auc_ap": 0.8068,
+        "mwu_p_one_sided": 5.7e-05,
+        "median_plp": 1.8535,
+        "median_blb": 0.2083
+      },
+      {
+        "subset": "All_ExpPDB_51",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.9045,
+        "auc_ci95_lo": 0.7886,
+        "auc_ci95_hi": 0.9955,
+        "pr_auc_ap": 0.7515,
+        "mwu_p_one_sided": 2.4e-05,
+        "median_plp": 0.9902,
+        "median_blb": 0.1114
+      },
+      {
+        "subset": "All_ExpPDB_51",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.9136,
+        "auc_ci95_lo": 0.8045,
+        "auc_ci95_hi": 0.9932,
+        "pr_auc_ap": 0.8329,
+        "mwu_p_one_sided": 1.6e-05,
+        "median_plp": 0.918,
+        "median_blb": 0.156
+      },
+      {
+        "subset": "All_ExpPDB_51",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.8352,
+        "auc_ci95_lo": 0.6818,
+        "auc_ci95_hi": 0.9545,
+        "pr_auc_ap": 0.6973,
+        "mwu_p_one_sided": 0.000367,
+        "median_plp": 0.0061,
+        "median_blb": 0.0006
+      },
+      {
+        "subset": "All_77_ClinVar_Alleles",
+        "method": "Track1_ThermoMPNN_ddG",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.8,
+        "auc_ci95_lo": 0.5818,
+        "auc_ci95_hi": 0.9727,
+        "pr_auc_ap": 0.7245,
+        "mwu_p_one_sided": 0.00129934714424178,
+        "median_plp": 1.2252,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.001299,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 0.0008993019724277817
+      },
+      {
+        "subset": "All_77_ClinVar_Alleles",
+        "method": "Track1_Exploratory_ThermoMPNN_plus_ZnLossFlag",
+        "n_eval": 51,
+        "n_plp": 11,
+        "n_blb": 40,
+        "roc_auc": 0.8841,
+        "auc_ci95_lo": 0.7182,
+        "auc_ci95_hi": 0.9864,
+        "pr_auc_ap": 0.8068,
+        "mwu_p_one_sided": 5.693100735394731e-05,
+        "median_plp": 1.8535,
+        "median_blb": 0.2083,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 5.7e-05,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 1.4570166563311498e-05
+      },
+      {
+        "subset": "All_77_ClinVar_Alleles",
+        "method": "Track2_AlphaMissense_ENST00000357033",
+        "n_eval": 77,
+        "n_plp": 13,
+        "n_blb": 64,
+        "roc_auc": 0.8834,
+        "auc_ci95_lo": 0.7764,
+        "auc_ci95_hi": 0.9663,
+        "pr_auc_ap": 0.6837,
+        "mwu_p_one_sided": 7.42070539644857e-06,
+        "median_plp": 0.9864,
+        "median_blb": 0.1036,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 7e-06,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 1.1194124256373803e-06
+      },
+      {
+        "subset": "All_77_ClinVar_Alleles",
+        "method": "Track2_REVEL_ENST00000357033",
+        "n_eval": 76,
+        "n_plp": 13,
+        "n_blb": 63,
+        "roc_auc": 0.8822,
+        "auc_ci95_lo": 0.7619,
+        "auc_ci95_hi": 0.9707,
+        "pr_auc_ap": 0.7524,
+        "mwu_p_one_sided": 8.125155920306762e-06,
+        "median_plp": 0.898,
+        "median_blb": 0.11,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 8e-06,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 1.2497134070169819e-06
+      },
+      {
+        "subset": "All_77_ClinVar_Alleles",
+        "method": "Track2_OpenSpliceAI_MANE10kb_maxDelta",
+        "n_eval": 77,
+        "n_plp": 13,
+        "n_blb": 64,
+        "roc_auc": 0.8185,
+        "auc_ci95_lo": 0.6659,
+        "auc_ci95_hi": 0.9411,
+        "pr_auc_ap": 0.6645,
+        "mwu_p_one_sided": 0.00015748024183837104,
+        "median_plp": 0.0079,
+        "median_blb": 0.0007,
+        "mwu_p_one_sided_v3_2_5_rounded_legacy": 0.000157,
+        "mwu_method_used": "asymptotic",
+        "mwu_p_one_sided_exact_rank_perm": 7.720428847224258e-05
+      }
+    ]
+  },
+  "output_sha256": {
+    "Track3_InvestigationI_Gherardi_Biopsies_v3_2_5.csv": "8dc00483de3790184382e9492a93bc3716ee848464bffd5e01e1439539be141d",
+    "Track3_InvestigationII_Clinical_20Junctions_Merged_v3_2_5.csv": "951bfbb4b61a4ad519d6f3e57bc93b2e97183666cd056674c50aa0d37d6fe1af",
+    "Track3_InvestigationII_NestedModel_Summary_v3_2_5.csv": "a6aee094ad7d1aeacff6ee65f3cece9e546e940eeae421b47c54d4a975767c51",
+    "Track3_InvestigationII_Descriptive_60Junctions_Presence_v3_2_5.csv": "19d4ce7c6923356bb4e0f3aab4fb934e5443cf663f01b3063811a29235f89fcc",
+    "Track3_Strand2_Missense_77_Unblinded_Merged_v3_2_5.csv": "d3a1e853ff928b4c8287df847807b99e00edd4628299bedaf0e944419a6f9013",
+    "Track3_Strand2_Missense_Benchmark_Summary_v3_2_5.csv": "39feaeb27c3602157f2e53b2b068ed3c264295e188ba5c4733db06aeaa7fdb63",
+    "Track3_Strand2_Missense_PairedAUC_Comparisons_v3_2_5.csv": "e23749529539fc7f5e90e7a11102e978131f7bc6499f1efab3f60e96cc9147eb",
+    "DMD_Track3_v3_2_5_Corrected_Results_Workbook.xlsx": "0a3b36f10220aa9286d56abb7d8549cf90b8b541d017df28b1da4130e046a0f4"
+  },
+  "json_export_version": "v4.16_briefings_in_bioinformatics_release",
+  "precision_update_note": "Preserves all frozen v3.2.5 scientific outputs while replacing NaN with RFC-8259 null and storing full floating-point SciPy-auto MWU p-values (resolving legacy 6-decimal rounding 0.0 -> 1.7755446831799425e-07 at benchmark_rankings[7]), explicit mwu_method_used (10 exact / 15 asymptotic), and exact rank-permutation p-values. Original v3.2.5 archive remains untouched.",
+  "v4_4_updated_utc": "2026-12-01T05:20:29Z",
+  "v4_4_updated_local": "2026-12-01T06:20:29+01:00 (MEZ)",
+  "v4_4_additional_verified_checks": {
+    "parsimonious_clinical_lojo": {
+      "primary_strict_n10_eq": {
+        "regime": "strict10_eq",
+        "brier": {
+          "Null": 0.28708,
+          "3D_only_dSASA": 0.31895,
+          "Parsim2_Seq_Len_mod7": 0.31065,
+          "Parsim3_Seq_plus_dSASA": 0.33088,
+          "Parsim1_LenOnly": 0.3144,
+          "Parsim2_Len_plus_dSASA": 0.36413
+        },
+        "paired": {
+          "Null_minus_3D_only_dSASA": {
+            "delta_brier": -0.03187,
+            "ci95": [
+              -0.09657,
+              0.00264
+            ],
+            "p_exact": 0.4688
+          },
+          "Parsim2Seq_minus_Parsim3_dSASA": {
+            "delta_brier": -0.02024,
+            "ci95": [
+              -0.04525,
+              0.00102
+            ],
+            "p_exact": 0.1504
+          },
+          "Parsim1Len_minus_Parsim2_dSASA": {
+            "delta_brier": -0.04973,
+            "ci95": [
+              -0.07903,
+              -0.0232
+            ],
+            "p_exact": 0.0039
+          }
+        }
+      },
+      "relaxed_flank_n14_eq": {
+        "regime": "optB14_eq",
+        "brier": {
+          "Null": 0.24062,
+          "3D_only_dSASA": 0.24309,
+          "Parsim2_Seq_Len_mod7": 0.20358,
+          "Parsim3_Seq_plus_dSASA": 0.22949,
+          "Parsim1_LenOnly": 0.26447,
+          "Parsim2_Len_plus_dSASA": 0.27793
+        },
+        "paired": {
+          "Null_minus_3D_only_dSASA": {
+            "delta_brier": -0.00247,
+            "ci95": [
+              -0.00748,
+              0.00136
+            ],
+            "p_exact": 0.3676
+          },
+          "Parsim2Seq_minus_Parsim3_dSASA": {
+            "delta_brier": -0.0259,
+            "ci95": [
+              -0.0404,
+              -0.01221
+            ],
+            "p_exact": 0.0029
+          },
+          "Parsim1Len_minus_Parsim2_dSASA": {
+            "delta_brier": -0.01346,
+            "ci95": [
+              -0.04791,
+              0.02335
+            ],
+            "p_exact": 0.4952
+          }
+        }
+      },
+      "relaxed_flank_n14_pat": {
+        "regime": "optB14_pat",
+        "brier": {
+          "Null": 0.16468,
+          "3D_only_dSASA": 0.16764,
+          "Parsim2_Seq_Len_mod7": 0.11862,
+          "Parsim3_Seq_plus_dSASA": 0.12299,
+          "Parsim1_LenOnly": 0.16051,
+          "Parsim2_Len_plus_dSASA": 0.18987
+        },
+        "paired": {
+          "Null_minus_3D_only_dSASA": {
+            "delta_brier": -0.00296,
+            "ci95": [
+              -0.00698,
+              -6e-05
+            ],
+            "p_exact": 0.1342
+          },
+          "Parsim2Seq_minus_Parsim3_dSASA": {
+            "delta_brier": -0.00437,
+            "ci95": [
+              -0.03169,
+              0.02149
+            ],
+            "p_exact": 0.7822
+          },
+          "Parsim1Len_minus_Parsim2_dSASA": {
+            "delta_brier": -0.02936,
+            "ci95": [
+              -0.09169,
+              0.00516
+            ],
+            "p_exact": 0.5813
+          }
+        }
+      }
+    },
+    "chimera_plddt_correlations": {
+      "gherardi_n8_all5_mean_plddt_vs_wb": {
+        "rho": 0.5476,
+        "p_exact": 0.171
+      },
+      "gherardi_n7_no5648_all5_mean_plddt_vs_wb": {
+        "rho": 0.5714,
+        "p_exact": 0.2
+      },
+      "gherardi_n4_strict_rank1_plddt_vs_wb": {
+        "rho": 0.6,
+        "p_exact": 0.4167
+      },
+      "clinical_n20_all5_mean_plddt_vs_dmd_frac": {
+        "rho": -0.352,
+        "p": 0.128
+      },
+      "clinical_n10_strict_rank1_plddt_vs_dmd_frac": {
+        "rho": -0.3168,
+        "p": 0.3725
+      },
+      "clinical_n14_optB_rank1_plddt_vs_dmd_frac": {
+        "rho": -0.2807,
+        "p": 0.331
+      }
+    },
+    "henderson_2010_abd1_9d58_validation": {
+      "henderson_6_mutants_rows": [
+        {
+          "prot": "p.Lys18Asn",
+          "cdna": "c.54G>T",
+          "pos": 33020178,
+          "ref": "C",
+          "alt": "A",
+          "exon": 2,
+          "ddg_9d58": 0.89,
+          "pdb": "9D58",
+          "am": 0.9368,
+          "osai": 0.0013,
+          "clnsig": "Uncertain_significance",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Lys18Asn",
+          "cdna": "c.54G>C",
+          "pos": 33020178,
+          "ref": "C",
+          "alt": "G",
+          "exon": 2,
+          "ddg_9d58": 0.89,
+          "pdb": "9D58",
+          "am": 0.9368,
+          "osai": 0.0012,
+          "clnsig": "",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Leu54Arg",
+          "cdna": "c.161T>G",
+          "pos": 32849753,
+          "ref": "A",
+          "alt": "C",
+          "exon": 3,
+          "ddg_9d58": 2.916,
+          "pdb": "9D58",
+          "am": 0.9841,
+          "osai": 0.0001,
+          "clnsig": "Pathogenic",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Asp165Val",
+          "cdna": "c.494A>T",
+          "pos": 32816504,
+          "ref": "T",
+          "alt": "A",
+          "exon": 6,
+          "ddg_9d58": 1.513,
+          "pdb": "9D58",
+          "am": 0.9096,
+          "osai": 0.0018,
+          "clnsig": "Uncertain_significance",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Ala168Asp",
+          "cdna": "c.503C>A",
+          "pos": 32816495,
+          "ref": "G",
+          "alt": "T",
+          "exon": 6,
+          "ddg_9d58": 2.244,
+          "pdb": "9D58",
+          "am": 0.99,
+          "osai": 0.0005,
+          "clnsig": "Uncertain_significance",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Leu172His",
+          "cdna": "c.515T>A",
+          "pos": 32816483,
+          "ref": "A",
+          "alt": "T",
+          "exon": 6,
+          "ddg_9d58": 2.544,
+          "pdb": "9D58",
+          "am": 0.9814,
+          "osai": 0.0009,
+          "clnsig": "",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        },
+        {
+          "prot": "p.Tyr231Asn",
+          "cdna": "c.691T>A",
+          "pos": 32699252,
+          "ref": "A",
+          "alt": "T",
+          "exon": 8,
+          "ddg_9d58": 3.07,
+          "pdb": "9D58",
+          "am": 0.9384,
+          "osai": 0.0026,
+          "clnsig": "Pathogenic",
+          "gnomad_af": null,
+          "gnomad_hemi": null,
+          "in_77_benchmark": false,
+          "benchmark_group": ""
+        }
+      ],
+      "n_unique_mutants_found": 6,
+      "all_9d58_missense_ddg_median": 0.7165,
+      "all_9d58_missense_ddg_q75": 1.404,
+      "all_9d58_missense_ddg_q90": 2.244,
+      "henderson_ddg_min_max_median": [
+        0.89,
+        3.07,
+        2.394
+      ],
+      "henderson_unique_mutants_n": 6,
+      "henderson_7snv_rows_median": 2.244
+    },
+    "clingen_pejaver2022_and_walker2023_tiers": {
+      "REVEL_Narrow49": {
+        "n_plp": 9,
+        "n_blb": 40,
+        "PP3_Supp_ge_0p644": {
+          "plp": 8,
+          "blb": 9
+        },
+        "PP3_Mod_ge_0p773": {
+          "plp": 8,
+          "blb": 5
+        },
+        "PP3_Str_ge_0p932": {
+          "plp": 3,
+          "blb": 0
+        },
+        "BP4_le_0p290": {
+          "plp": 1,
+          "blb": 26
+        }
+      },
+      "REVEL_Narrow48_excl_c1310CG": {
+        "n_plp": 8,
+        "n_blb": 40,
+        "PP3_Supp_ge_0p644": {
+          "plp": 8,
+          "blb": 9
+        },
+        "PP3_Mod_ge_0p773": {
+          "plp": 8,
+          "blb": 5
+        },
+        "PP3_Str_ge_0p932": {
+          "plp": 3,
+          "blb": 0
+        },
+        "BP4_le_0p290": {
+          "plp": 0,
+          "blb": 26
+        }
+      },
+      "REVEL_Narrow73_allModules": {
+        "n_plp": 9,
+        "n_blb": 63,
+        "PP3_Supp_ge_0p644": {
+          "plp": 8,
+          "blb": 10
+        },
+        "PP3_Mod_ge_0p773": {
+          "plp": 8,
+          "blb": 5
+        },
+        "PP3_Str_ge_0p932": {
+          "plp": 3,
+          "blb": 0
+        },
+        "BP4_le_0p290": {
+          "plp": 1,
+          "blb": 47
+        }
+      },
+      "REVEL_All77": {
+        "n_plp": 13,
+        "n_blb": 63,
+        "PP3_Supp_ge_0p644": {
+          "plp": 9,
+          "blb": 10
+        },
+        "PP3_Mod_ge_0p773": {
+          "plp": 9,
+          "blb": 5
+        },
+        "PP3_Str_ge_0p932": {
+          "plp": 4,
+          "blb": 0
+        },
+        "BP4_le_0p290": {
+          "plp": 2,
+          "blb": 47
+        }
+      },
+      "OpenSpliceAI_All77": {
+        "n_plp": 13,
+        "n_blb": 64,
+        "Walker_PP3_ge_0p20": {
+          "plp": 5,
+          "blb": 0
+        },
+        "Walker_BP4_le_0p10": {
+          "plp": 8,
+          "blb": 64
+        }
+      }
+    },
+    "table_s6_section_c_exact_cis": {
+      "n309_am_score": {
+        "n_plp": 11,
+        "n_blb": 298,
+        "auc": 0.8093,
+        "ci95_lo": 0.7441,
+        "ci95_hi": 0.8667
+      },
+      "n309_osai": {
+        "n_plp": 11,
+        "n_blb": 298,
+        "auc": 0.8642,
+        "ci95_lo": 0.6641,
+        "ci95_hi": 0.9994
+      },
+      "n309_revel_score": {
+        "n_plp": 11,
+        "n_blb": 298,
+        "auc": 0.6455,
+        "ci95_lo": 0.4727,
+        "ci95_hi": 0.8098
+      },
+      "n309_am_or_osai": {
+        "n_plp": 11,
+        "n_blb": 298,
+        "auc": 0.9189,
+        "ci95_lo": 0.8432,
+        "ci95_hi": 0.9713
+      },
+      "deep_multi_osai": {
+        "n_plp": 16,
+        "n_blb": 51,
+        "auc": 0.9614,
+        "ci95_lo": 0.8787,
+        "ci95_hi": 1.0
+      },
+      "deep371_gnomad_filter_counts": {
+        "PASS": 284,
+        "GENOMES_FILTERED": 26,
+        "EXOMES_FILTERED": 3,
+        "BOTH_FILTERED": 1
+      }
+    },
+    "table_s7_reading_frame_and_ptc_summary": {
+      "clinvar_plp_paired": {
+        "total": 20,
+        "frameshift_mod3_ne_0": 13,
+        "in_frame_with_ptc": 7,
+        "in_frame_no_ptc": 0
+      },
+      "unannotated_top25": {
+        "total": 25,
+        "frameshift_mod3_ne_0": 19,
+        "in_frame_with_ptc": 2,
+        "in_frame_no_ptc": 4,
+        "total_truncating_fs_or_ptc": 21
+      }
+    }
+  },
+  "v4_5_updated_utc": "2026-12-01T06:33:54Z",
+  "v4_5_updated_local": "2026-12-01T07:33:54+01:00 (MEZ)",
+  "v4_5_revision_checks": {
+    "qc_selection_bias_fisher": {
+      "primary_pass_dmd_bmd": [
+        10,
+        23
+      ],
+      "primary_pass_dmd_pct": 30.3,
+      "primary_fail_dmd_bmd": [
+        6,
+        57
+      ],
+      "primary_fail_dmd_pct": 9.5,
+      "primary_odds_ratio": 4.13,
+      "primary_fisher_p": 0.0185,
+      "relaxed_pass_dmd_bmd": [
+        11,
+        48
+      ],
+      "relaxed_pass_dmd_pct": 18.6,
+      "relaxed_fail_dmd_bmd": [
+        5,
+        32
+      ],
+      "relaxed_fail_dmd_pct": 13.5,
+      "relaxed_odds_ratio": 1.47,
+      "relaxed_fisher_p": 0.5841
+    },
+    "mde_power_and_brier_floor": {
+      "primary_n10_eq": {
+        "n_junctions": 10,
+        "in_sample_brier_floor": 0.0617,
+        "sd_paired_delta_brier": 0.0575,
+        "mde_80pct_power_two_sided_t": 0.0572,
+        "observed_delta_brier": -0.00872
+      },
+      "relaxed_n14_eq": {
+        "n_junctions": 14,
+        "in_sample_brier_floor": 0.0519,
+        "sd_paired_delta_brier": 0.0374,
+        "mde_80pct_power_two_sided_t": 0.0303,
+        "observed_delta_brier": 0.00551
+      }
+    },
+    "non_pixel_refitted_lojo": {
+      "non_pixel_primary_n6_eq": {
+        "n_junctions": 6,
+        "patients": 29,
+        "dmd": 8,
+        "bmd": 21,
+        "brier": {
+          "Null": 0.29178,
+          "A": 0.27465,
+          "B": 0.16997,
+          "C1": 0.30182,
+          "C_full": 0.30195,
+          "A_plus_3D1": 0.36481,
+          "3D_only_dSASA": 0.39178
+        },
+        "B_minus_C1": {
+          "delta_brier": -0.13184,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.2188,
+          "junctions_improved": 2,
+          "junctions_worsened": 4,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.13198,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "p_perm_two_sided": 0.1875,
+          "junctions_improved": 2,
+          "junctions_worsened": 4,
+          "total_junctions": 6,
+          "ci95_omission_note": "Bootstrap 95% CI omitted for n<=6 junctions (small-sample bootstrap unreliable)."
+        }
+      },
+      "non_pixel_relaxed_n10_eq": {
+        "n_junctions": 10,
+        "patients": 55,
+        "dmd": 9,
+        "bmd": 46,
+        "brier": {
+          "Null": 0.206,
+          "A": 0.14234,
+          "B": 0.10223,
+          "C1": 0.10047,
+          "C_full": 0.12488,
+          "A_plus_3D1": 0.14837,
+          "3D_only_dSASA": 0.2068
+        },
+        "B_minus_C1": {
+          "delta_brier": 0.00176,
+          "ci95_lo": -0.00245,
+          "ci95_hi": 0.00516,
+          "p_perm_two_sided": 0.4277,
+          "junctions_improved": 8,
+          "junctions_worsened": 2,
+          "total_junctions": 10
+        },
+        "B_minus_C_full": {
+          "delta_brier": -0.02265,
+          "ci95_lo": -0.05891,
+          "ci95_hi": 0.0019,
+          "p_perm_two_sided": 0.3574,
+          "junctions_improved": 6,
+          "junctions_worsened": 4,
+          "total_junctions": 10
+        }
+      }
+    },
+    "parsimonious_mod7_and_null_vs_p2": {
+      "primary_n10_eq": {
+        "Null_brier": 0.28708,
+        "mod7_only_brier": 0.26825,
+        "Parsim2_Len_mod7_brier": 0.31065,
+        "Parsim3_plus_dSASA_brier": 0.33088,
+        "Null_minus_Parsim2": {
+          "delta_brier": -0.02357,
+          "ci95": [
+            -0.18974,
+            0.09212
+          ],
+          "p_exact": 0.8887
+        },
+        "Parsim2_minus_Parsim3": {
+          "delta_brier": -0.02024,
+          "ci95": [
+            -0.04525,
+            0.00102
+          ],
+          "p_exact": 0.1504
+        }
+      },
+      "relaxed_n14_eq": {
+        "Null_brier": 0.24062,
+        "mod7_only_brier": 0.18292,
+        "Parsim2_Len_mod7_brier": 0.20358,
+        "Parsim3_plus_dSASA_brier": 0.22949,
+        "Null_minus_Parsim2": {
+          "delta_brier": 0.03704,
+          "ci95": [
+            -0.1153,
+            0.14001
+          ],
+          "p_exact": 0.6753
+        },
+        "Parsim2_minus_Parsim3": {
+          "delta_brier": -0.0259,
+          "ci95": [
+            -0.0404,
+            -0.01221
+          ],
+          "p_exact": 0.0029
+        }
+      },
+      "relaxed_n14_pat": {
+        "Null_brier": 0.16468,
+        "mod7_only_brier": 0.10275,
+        "Parsim2_Len_mod7_brier": 0.11862,
+        "Parsim3_plus_dSASA_brier": 0.12299,
+        "Null_minus_Parsim2": {
+          "delta_brier": 0.04607,
+          "ci95": [
+            -0.00513,
+            0.10623
+          ],
+          "p_exact": 0.0975
+        },
+        "Parsim2_minus_Parsim3": {
+          "delta_brier": -0.00437,
+          "ci95": [
+            -0.03169,
+            0.02149
+          ],
+          "p_exact": 0.7822
+        }
+      }
+    },
+    "missense_n43_excl_no_gnomad": {
+      "n_eval": 43,
+      "n_plp": 9,
+      "n_blb": 34,
+      "excluded_6_controls": [
+        "p.Arg13Lys",
+        "p.Asn113Ser",
+        "p.Thr221Asn",
+        "p.Cys433Tyr",
+        "p.His104Leu",
+        "p.Arg447Gly"
+      ],
+      "ThermoMPNN_ddG": 0.8366,
+      "Structure_plus_Zn": 0.9412,
+      "AlphaMissense": 0.9281,
+      "REVEL_aggregate_pooled_auc": 0.9314
+    },
+    "missense_n28_globular_only": {
+      "n_eval": 28,
+      "n_plp": 8,
+      "n_blb": 20,
+      "ThermoMPNN_ddG": 0.8437,
+      "Structure_plus_Zn": 0.95,
+      "AlphaMissense": 0.95,
+      "REVEL_aggregate_pooled_auc": 0.9562
+    },
+    "abd1_9d58_margin": {
+      "min_plp_variant": "p.Trp112Leu",
+      "min_plp_ddg": 1.2252,
+      "max_blb_variant": "p.Ile232Met",
+      "max_blb_ddg": 1.2079,
+      "ddg_gap_kcal_mol": 0.0173,
+      "am_gap": 0.0682
+    },
+    "abd1_9d58_destabilizing_base_rate": {
+      "n_ddg_gt_0": 1352,
+      "n_total_9d58_missense": 1542,
+      "pct_gt_0": 87.7
+    },
+    "fig3b_exact_mwu": {
+      "U": 12.0,
+      "p_exact_two_sided": 0.3429
+    },
+    "clinvar_review_status_77_summary": {
+      "B/LB | 1* (criteria provided, single submitter)": 52,
+      "P/LP | 1* (criteria provided, single submitter)": 11,
+      "P/LP | 2* (criteria provided, multiple submitters, no conflicts)": 2,
+      "B/LB | 2* (criteria provided, multiple submitters, no conflicts)": 12
+    }
+  },
+  "post_unblinding_audit_sensitivity_checks": {
+    "table1_row18_nonpixel_primary_hybrid_len_count_fixed": {
+      "old": 5,
+      "verified_exact": 4
+    },
+    "table2_rows27_34_full_bootstrap_and_rankperm_added": {
+      "n43_excl_6_nognomad_blb": {
+        "ThermoMPNN ddG (kcal/mol)": {
+          "n": 43,
+          "n_pos": 9,
+          "n_neg": 34,
+          "auc": 0.8366,
+          "ci": "[0.6176, 0.9804]",
+          "ap": 0.7321,
+          "p_exact": 0.000667,
+          "p_mwu": 0.00111,
+          "mwu_method": "asymptotic (SciPy auto; min n > 8)"
+        },
+        "Exploratory Structure+Zn2+ Rank Score": {
+          "n": 43,
+          "n_pos": 9,
+          "n_neg": 34,
+          "auc": 0.9412,
+          "ci": "[0.8529, 0.9902]",
+          "ap": 0.8342,
+          "p_exact": 2.5e-06,
+          "p_mwu": 2.97e-05,
+          "mwu_method": "asymptotic (SciPy auto; min n > 8)"
+        },
+        "AlphaMissense (ENST00000357033)": {
+          "n": 43,
+          "n_pos": 9,
+          "n_neg": 34,
+          "auc": 0.9281,
+          "ci": "[0.8137, 1.0000]",
+          "ap": 0.7748,
+          "p_exact": 6.42e-06,
+          "p_mwu": 4.89e-05,
+          "mwu_method": "asymptotic (SciPy auto; min n > 8)"
+        },
+        "REVEL (dbNSFP 4.8a, ENST00000357033)": {
+          "n": 43,
+          "n_pos": 9,
+          "n_neg": 34,
+          "auc": 0.9314,
+          "ci": "[0.8203, 0.9967]",
+          "ap": 0.8529,
+          "p_exact": 5.07e-06,
+          "p_mwu": 4.31e-05,
+          "mwu_method": "asymptotic (SciPy auto; ties present)"
+        }
+      },
+      "n28_globular_only_excl_c1310CG": {
+        "ThermoMPNN ddG (kcal/mol)": {
+          "n": 28,
+          "n_pos": 8,
+          "n_neg": 20,
+          "auc": 0.8437,
+          "ci": "[0.6250, 0.9875]",
+          "ap": 0.8001,
+          "p_exact": 0.00188,
+          "p_mwu": 0.00279,
+          "mwu_method": "asymptotic (SciPy auto; ties present)"
+        },
+        "Exploratory Structure+Zn2+ Rank Score": {
+          "n": 28,
+          "n_pos": 8,
+          "n_neg": 20,
+          "auc": 0.95,
+          "ci": "[0.8500, 1.0000]",
+          "ap": 0.8972,
+          "p_exact": 2.16e-05,
+          "p_mwu": 0.000138,
+          "mwu_method": "asymptotic (SciPy auto; ties present)"
+        },
+        "AlphaMissense (ENST00000357033)": {
+          "n": 28,
+          "n_pos": 8,
+          "n_neg": 20,
+          "auc": 0.95,
+          "ci": "[0.8500, 1.0000]",
+          "ap": 0.8228,
+          "p_exact": 2.16e-05,
+          "p_mwu": 2.16e-05,
+          "mwu_method": "exact (SciPy auto; no ties, min n <= 8)"
+        },
+        "REVEL (dbNSFP 4.8a, ENST00000357033)": {
+          "n": 28,
+          "n_pos": 8,
+          "n_neg": 20,
+          "auc": 0.9562,
+          "ci": "[0.8688, 1.0000]",
+          "ap": 0.9106,
+          "p_exact": 1.45e-05,
+          "p_mwu": 0.000113,
+          "mwu_method": "asymptotic (SciPy auto; ties present)"
+        }
+      }
+    },
+    "c6290G_T_cross_precision_audit": {
+      "table_s5_track2_cpu_float32": 0.583,
+      "table_s8_and_cds_l4_gpu_float16": 0.584,
+      "max_abs_diff_across_77_alleles": 0.001
+    }
+  },
+  "v4_16_cologne_clinical_series_deidentified": {
+    "n_families": 6,
+    "n_affected_males": 7,
+    "screened_datasets": "792 Varbank 2.0 GRCh38 neuromuscular datasets (485 WES, 159 Mendeliome, 148 WGS; 577 affected probands, 172 parents, 43 other; 404 assigned family IDs)",
+    "ethics_approvals": [
+      "University of Cologne Medical Faculty Ethics Committee approval 19-1269"
+    ],
+    "excluded_families": [
+      "1 Xp21 contiguous multi-gene deletion project (2 WGS builds)",
+      "1 unlocalized Mendeliome CNV"
+    ],
+    "table_file": "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv",
+    "revel_note": "Per-variant REVEL comparator scores are excluded from this open JSON and consolidated in academic-NC Table S17.",
+    "key_frozen_atlas_lookups": {
+      "VAL_01_p_His3309Arg_8YT8": {
+        "grch38": "chrX:31182786 T>C",
+        "clinvar": "Uncertain_significance",
+        "ddg_8yt8": 1.383,
+        "ddg_8yt8_percentile": 90.2,
+        "alphamissense": 0.9996,
+        "esm1b_llr": -12.988,
+        "openspliceai": 0.0008,
+        "benchmark_overlap_note": "Also present in Broad-133; remains VUS"
+      },
+      "VAL_02_p_Leu54del_9D58": {
+        "grch38": "chrX:32849752_32849754del",
+        "scope_status": "ABSTAIN_NON_SNV_SCOPE",
+        "leu54_6snv_ddg_range": [
+          0.845,
+          3.412
+        ],
+        "grch38_hgvs_3prime_normalized": "NC_000023.11:g.32849756_32849758del"
+      },
+      "VAL_03_p_Lys874Arg": {
+        "grch38": "chrX:32491278 T>C",
+        "openspliceai_mane10kb": 0.0311,
+        "illumina_spliceai_m0_pm500_cached_nc": 0.449,
+        "pangolin_m0_pm500_cached": 0.296,
+        "alphamissense": 0.0807,
+        "esm1b_llr": -5.222,
+        "patient_rna_available": false
+      },
+      "VAL_04_p_Arg3370Ter": {
+        "grch38": "chrX:31178784 G>A",
+        "clinvar": "Pathogenic",
+        "consequence": "nonsense",
+        "openspliceai_mane10kb": 0.1458
+      }
+    }
+  },
+  "v4_16_updated_utc": "2026-12-14T18:06:47Z",
+  "v4_16_updated_local": "2026-12-14T19:06:47+01:00 (MEZ)",
+  "v4_16_release_note": "Per-variant REVEL scores excluded (isolated in academic-NC Table S17); verified 6-family / 7-male / 792-dataset clinical series metadata (Ethics 19-1269); n<=6 deletion bootstrap CIs set to null; Henderson 6-unique-mutant median 2.394."
+}

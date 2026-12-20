@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this protocol, triage CLI, saturation atlas, or UCSC Track Hub, please cite this release. Archive data/manuscript/figures are licensed under CC-BY-NC-4.0 (LICENSE_DATA_CC_BY_NC_4_0.txt); original source code and scripts are licensed separately under the MIT License (LICENSE_CODE_MIT.txt); primary gnomAD v4.1 overlays follow CC0-1.0 (LICENSE_GNOMAD_CC0_1_0.txt)."
+title: "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (GRCh38, v4.16)"
+type: software
+version: "4.16.0"
+date-released: "2026-12-20"
+license: MIT
+authors:
+  - family-names: "Cirak"
+    given-names: "Sebahattin"
+    orcid: "https://orcid.org/0009-0001-1011-2618"
+    email: "sebahattin.cirak@uni-ulm.de"
+    affiliation: "Division of Pediatric Neurology, Metabolics, and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University; German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany"
+  - family-names: "Akpulat"
+    given-names: "Uğur"
+    orcid: "https://orcid.org/0000-0001-8126-8209"
+    affiliation: "Department of Medical Biology, Faculty of Medicine, Kastamonu University, Kastamonu, Türkiye"
+  - family-names: "Özdemir"
+    given-names: "Özkan"
+    orcid: "https://orcid.org/0000-0002-2647-6416"
+    affiliation: "Department of Medical Biology, and Department of Translational Medicine, Institute of Health Sciences, Acıbadem Mehmet Ali Aydınlar University, Istanbul, Türkiye; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany"
+  - family-names: "Bamborschke"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0002-9868-0184"
+    affiliation: "Department of Neuropediatrics, University Hospital Bonn, University of Bonn, Bonn, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany"
+  - family-names: "Yiş"
+    given-names: "Uluç"
+    orcid: "https://orcid.org/0000-0001-8355-1411"
+    affiliation: "Division of Pediatric Neurology, Department of Pediatrics, Faculty of Medicine, Dokuz Eylül University, Izmir, Türkiye"
+  - family-names: "Ostojić"
+    given-names: "Slavica"
+    orcid: "https://orcid.org/0000-0002-8979-0445"
+    affiliation: "Department of Neurology, Mother and Child Health Care Institute of Serbia Dr Vukan Čupić; Faculty of Medicine, University of Belgrade, Belgrade, Serbia"
+  - family-names: "Thiele"
+    given-names: "Holger"
+    orcid: "https://orcid.org/0000-0003-4495-4597"
+    affiliation: "Cologne Center for Genomics (CCG), Faculty of Medicine and University Hospital Cologne, University of Cologne; West German Genome Center (WGGC), Faculty of Medicine, University of Cologne, Cologne, Germany"
+  - family-names: "Motameny"
+    given-names: "Susanne"
+    orcid: "https://orcid.org/0000-0003-1186-1108"
+    affiliation: "Cologne Center for Genomics (CCG), Faculty of Medicine and University Hospital Cologne, University of Cologne; West German Genome Center (WGGC), Faculty of Medicine, University of Cologne, Cologne, Germany"
+repository-code: "https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026"
+url: "https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/"
+keywords:
+  - Duchenne muscular dystrophy
+  - DMD
+  - within-template structural concordance
+  - splicing threshold comparison
+  - saturation mutagenesis atlas
+  - OpenSpliceAI
+abstract: "Executable single-variant triage CLI, 6,725,799-SNV GRCh38 saturation atlas, REVEL-free structured web portal and hg38 UCSC Track Hub (ucsc_v4_16), ClinVar+LOVD 5-PDB missense benchmark with all-predictor within-same-PDB concordance decomposition (stratified and residue-clustered 95% CIs, 24-row per-PDB breakdown, 3-globular and 4-PDB macro-averages, exact tie-aware average precision, symmetric Strict-52 with template-collapse disclosure, and 11-control LOO sensitivity), cross-model splicing threshold evaluation, in-frame deletion evaluation with archived 5-seed inter-run reproducibility table, automated raw-data verification, and de-identified clinical case illustration for DMD."

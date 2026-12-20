@@ -1,0 +1,73 @@
+name: Bioinformatics CI (Python 3.9-3.12, Tests, Verification & Web Portal)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests-and-verification:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run stdlib-only CLI demo (zero third-party dependencies)
+        run: |
+          python3 src/phase20_bib_v4_16/triage_dmd_variant.py --demo --table
+          python3 src/phase20_bib_v4_16/fetch_lovd_dmd_pdb_v4_16.py \
+            --table-s2 publication_v4_16/tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
+
+      - name: Install verification and test dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pytest pyyaml numpy pandas scipy
+
+      - name: Run pytest unit and invariant suite
+        run: pytest -v
+
+      - name: Run independent offline claim verification (numpy/pandas/scipy only)
+        run: python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
+
+      - name: Run ruff and mypy static quality checks (Python 3.12)
+        if: matrix.python-version == '3.12'
+        run: |
+          python3 -m pip install ruff mypy
+          ruff check src/phase20_bib_v4_16/ tests/
+          mypy src/phase20_bib_v4_16/triage_dmd_variant.py \
+               src/phase20_bib_v4_16/fetch_lovd_dmd_pdb_v4_16.py \
+               src/phase20_bib_v4_16/fetch_revel_enst00000357033_v4_16.py \
+               src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
+
+  web-portal-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web_portal/package-lock.json
+
+      - name: Install dependencies, strict TypeScript check, and Vite build
+        working-directory: web_portal
+        run: |
+          npm ci
+          npm run build
