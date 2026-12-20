@@ -309,7 +309,7 @@ def build_fig1(master_prs: Presentation) -> None:
         (3.84, 1.32, C_NAVY, "C  Eligible folding core (9D58, 8YT8, 3UUN)",
          "Apo ThermoMPNN ΔΔG >= template P75 (9D58: 0.970; Fig. 2)"),
         (2.19, 1.32, C_OCHRE, "D  Gated / low-n templates (1EG4, 9EC1, 1DXX)",
-         "1EG4 apo 0.481 (3 LOVD P/LP; 10.6-20.2 Å from β-DG); use priors"),
+         "1EG4 apo 0.481 (3 LOVD P/LP; 10.6-22.4 Å from β-DG); use priors"),
         (0.55, 1.32, C_RED, "E  Zn$^{2+}$-binding site (8YT8 ZZ-Cys4)",
          "Categorical Zn$^{2+}$-Cys flag (+5 Strict-98; Broad-133 med +0.44)"),
     ]
@@ -417,7 +417,7 @@ def build_fig1(master_prs: Presentation) -> None:
         [
             ("betaDG", (0.76, 0.09), "β-dystroglycan\npeptide (Chain P)", C_RED, "center"),
             ("Arg3232", (0.04, 0.11), "Arg3232His\n(+0.09; 17.4 Å)", C_OCHRE, "left"),
-            ("Cys3207", (0.04, 0.87), "Cys3207Arg\n(+1.06; 20.2 Å)", C_OCHRE, "left"),
+            ("Cys3207", (0.04, 0.87), "Cys3207Arg\n(+1.06; 22.4 Å)", C_OCHRE, "left"),
             ("Gly3059", (0.98, 0.78), "Gly3059Asp\n(+0.83; 10.6 Å)", C_OCHRE, "right"),
             ("WW", (0.83, 0.93), "WW domain\n(aa 3047-3092)", C_NAVY, "center"),
             ("EF", (0.45, 0.93), "EF1-EF2\n(aa 3093-3306)", C_MUTED, "center"),

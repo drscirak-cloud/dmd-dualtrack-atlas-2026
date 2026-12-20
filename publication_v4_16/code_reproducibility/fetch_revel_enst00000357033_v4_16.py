@@ -4,7 +4,7 @@
 REVEL scores are restricted to academic/non-commercial use and are excluded from the open
 DMD v4.16 coding atlas JSON, structured public web portal bundles, Tables S1-S16, and UCSC
 Track Hub (ucsc_v4_16). This MIT utility retrieves canonical ENST00000357033 REVEL scores
-on demand from myvariant.info (dbNSFP v4.8a) for academic research, strictly rejecting
+on demand from myvariant.info (dbNSFP v4.8a) for academic research, rejecting
 non-canonical isoform fallbacks.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ def parse_variant_arg(raw: str) -> tuple[int, str, str]:
 
 
 def extract_canonical_revel(tx_list: list[str], revel_raw: object) -> tuple[bool, float | None]:
-    """Extract strictly canonical ENST00000357033 REVEL score; never fall back to non-canonical transcripts."""
+    """Extract canonical ENST00000357033 REVEL score exclusively; never fall back to non-canonical transcripts."""
     mane_indices = [i for i, t in enumerate(tx_list) if str(t).startswith("ENST00000357033")]
     has_mane = len(mane_indices) > 0
     if not has_mane:

@@ -23,10 +23,11 @@ SOFTWARE.
 Note on Scope (v4.16; see Table S16):
 This MIT License covers all original Python, TypeScript, HTML, CSS, and shell
 scripts in `src/`, `code_reproducibility/`, `web_portal/src/`, `triage_dmd_variant.py`,
-`verify_v4_16_all_claims_offline.py`, `fetch_lovd_dmd_pdb_v4_16.py`, and
-`fetch_revel_enst00000357033_v4_16.py`.
+`verify_v4_16_all_claims_offline.py`, `recompute_all_bootstraps_and_table3_v4_16.py`,
+`generate_all_figures_v4_16.py`, `run_track3_v3_2_5_corrected_evaluation.py`,
+`fetch_lovd_dmd_pdb_v4_16.py`, and `fetch_revel_enst00000357033_v4_16.py`.
 Original derived scientific datasets, REVEL-free web portal (`web_portal/dist/`),
-19-sheet open workbook, REVEL-free UCSC Track Hub (`ucsc_v4_16/`), figures, and
+19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (`ucsc_v4_16/`), figures, and
 manuscript text are licensed under CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
 Primary gnomAD v4.1 exome/genome allele frequencies and third-party component notices
 (including CC0 1.0 gnomAD v4.1, Illumina SpliceAI PolyForm Strict 1.0.0 / CC BY-NC 4.0,

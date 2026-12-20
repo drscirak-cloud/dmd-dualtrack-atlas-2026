@@ -422,6 +422,8 @@ def main() -> None:
     assert len(v1_s17) == 1 and abs(float(v1_s17.iloc[0]["REVEL_Score_ENST00000357033"]) - 0.865) < 1e-4
     assert v1_s17.iloc[0]["ClinGen_Pejaver2022_REVEL_Tier"] == "PP3_Moderate (0.773-0.931)"
     assert (s17["ClinGen_Pejaver2022_REVEL_Tier"] == "BP4_Moderate (0.017-0.183)").sum() > 0
+    assert len(s17) == 191
+    assert s4["Sensitivity_Cohort"].str.contains("14 carry ClinVar VUS").sum() == 6, "Table S4 Pure LOVD-49 VUS count must be 14"
 
     s1_txt = (tab / "TableS1_Original_77_ClinVar_Missense_v4_16.csv").read_text(encoding="utf-8")
     s15_txt = (tab / "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv").read_text(encoding="utf-8")
@@ -519,11 +521,19 @@ def main() -> None:
     j_st = run_cli("chrX:33211312:T:A")
     assert j_st["routing"] == "STAGE0_START_LOST_INITIATION_REVIEW" and j_st["truncating_pvs1_flag"] is False and "initiation" in j_st["stage0_acmg_note"]
 
-    # Pre-lookup GRCh38 REF mismatch & REF == ALT rejection
+    # Pre-lookup GRCh38 REF mismatch, REF == ALT (single & multi-base), invalid nucleotides, & NC_000023.11 HGVS SNV/indel
     j_refbad = run_cli("chrX:31182786:G:C")
     assert j_refbad["status"] == "GRCH38_REF_MISMATCH" and j_refbad["routing"] == "ABSTAIN_REF_MISMATCH" and j_refbad["expected_grch38_ref"] == "T"
     j_refeq = run_cli("chrX:31182786:T:T")
     assert j_refeq["status"] == "INVALID_REF_EQUALS_ALT" and j_refeq["routing"] == "ABSTAIN_REF_EQUALS_ALT"
+    j_refeq2 = run_cli("chrX:31182786:AT:AT")
+    assert j_refeq2["status"] == "INVALID_REF_EQUALS_ALT" and j_refeq2["routing"] == "ABSTAIN_REF_EQUALS_ALT"
+    j_badnt = run_cli("chrX:31182786:N:C")
+    assert j_badnt["status"] == "INVALID_NUCLEOTIDE_INPUT" and j_badnt["routing"] == "ABSTAIN_INVALID_INPUT"
+    j_nc_snv = run_cli("NC_000023.11:g.31182786T>C")
+    assert j_nc_snv["query"] == "chrX:31182786:T:C" and j_nc_snv["routing"] == "STAGE2_PROTEIN_DESTABILIZATION_PRIORITY"
+    j_nc_del = run_cli("NC_000023.11:g.32849756_32849758del")
+    assert j_nc_del["status"] == "NON_SNV_INDEL_OR_SV" and j_nc_del["routing"] == "ABSTAIN_NON_SNV_SCOPE"
 
     # Non-coding high-splice gnomAD lookup (chrX:31819016:T:C -> AF 0.1288, XY 4165, OSAI 0.9467)
     j_ncgn = run_cli("chrX:31819016:T:C")

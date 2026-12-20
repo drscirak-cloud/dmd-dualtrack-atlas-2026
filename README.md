@@ -35,7 +35,10 @@ python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # uninde
 # 4. Run true independent raw-data recomputation across Tables 1-3, S2-S17, Track3 JSON & CLI
 python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
 
-# 5. Dry-run live Leiden LOVD v3 accession parser (142 valid DMD_/chrX_ IDs; placeholder DMD_000000 filtered)
+# 4b. Recompute all missense bootstrap CIs (Tables 1, S3, S4, S7) and Table 3 deletion sensitivities directly from archived CSVs
+python3 src/phase20_bib_v4_16/recompute_all_bootstraps_and_table3_v4_16.py
+
+# 5. Dry-run live Leiden LOVD v3 accession parser (142 valid DMD_/chrX_ IDs)
 python3 src/phase20_bib_v4_16/fetch_lovd_dmd_pdb_v4_16.py \
   --table-s2 publication_v4_16/tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
 
@@ -86,8 +89,8 @@ cd web_portal && npm ci && npm run build
 ## Component Licensing Architecture (Table S16)
 
 - **Original Source Code & Scripts (`src/`, `code_reproducibility/`, `web_portal/src/`):** MIT License (`LICENSE_CODE_MIT.txt`). Zero GPL-3.0 or PolyForm source code is redistributed.
-- **Original Derived Atlas Outputs, 100%-REVEL-Free Web Portal (`web_portal/dist/`), 19-Sheet Open Workbook, REVEL-Free UCSC Hub (`ucsc_v4_16/`), Figures & Manuscript:** CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
+- **Original Derived Atlas Outputs, 100%-REVEL-Free Web Portal (`web_portal/dist/`), 19-Sheet Open Workbook (Tables 1-3 and S1-S16), REVEL-Free UCSC Hub (`ucsc_v4_16/`), All 7 Figures (Figs. 1-6 and Fig. S1) & Manuscript:** CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
 - **Primary gnomAD v4.1 Allele Frequencies & XY Counts:** CC0 1.0 Public Domain Dedication (`LICENSE_GNOMAD_CC0_1_0.txt`, verified live against Broad Institute `terms.md`, subject to no-re-identification policy).
 - **Illumina SpliceAI:** Upstream code under PolyForm Strict License 1.0.0 (not redistributed); trained models and bundled 236-variant CLI cache (`spliceai_pangolin_cache_v4_16_NC.json`) under CC BY-NC 4.0 (academic/non-commercial use only).
 - **Leiden LOVD v3 DMD:** Curator copyright (Prof. Johan T. den Dunnen, LUMC). Bulk cache and raw third-party columns omitted pending written curator permission; `LOVD_DBID` pointers retained in `Table S2` and reproducible live via `fetch_lovd_dmd_pdb_v4_16.py`.
-- **REVEL (dbNSFP v4.8a):** Academic/non-commercial use only. Excluded completely from all structured open portal datasets (`web_portal/dist/`), all 6 publication figures, the 19-sheet open workbook, `Tables S1` to `S16`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/`. Consolidated in academic-NC `Table S17` (`191` alleles, including `VAL_01` `p.His3309Arg` and full Pejaver 2022 `BP4`/`PP3` tiers) plus legacy frozen Track 2 verification input, and reproducible on demand via `fetch_revel_enst00000357033_v4_16.py`.
+- **REVEL (dbNSFP v4.8a):** Academic/non-commercial use only. Excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 publication figures (Figs. 1-6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), `Tables S1` to `S16`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/`. Consolidated exclusively in academic-NC `Table S17` (`191` alleles, including `VAL_01` `p.His3309Arg` and full Pejaver 2022 `BP4`/`PP3` tiers; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`), and reproducible on demand via `fetch_revel_enst00000357033_v4_16.py`.

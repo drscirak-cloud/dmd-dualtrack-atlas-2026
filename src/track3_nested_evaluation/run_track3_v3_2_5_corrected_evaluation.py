@@ -1,4 +1,4 @@
-"""Track 3 (Protocol v3.2.5 Corrected Release): Unblinded Evaluation Following External Peer Review.
+"""Track 3 (Protocol v3.2.5 Corrected Release): Unblinded Evaluation (Post-Unblinding Audit Release).
 
 VERSIONED CHANGE FROM v3.2.4 (run_track3_v3_2_4_full_unblinded_evaluation.py):
 1. EXACT ONE-LINE CLINICAL FEATURE FIX in build_design_matrix():
@@ -7,7 +7,7 @@ VERSIONED CHANGE FROM v3.2.4 (run_track3_v3_2_4_full_unblinded_evaluation.py):
      7/10 strict primary clinical junctions, and 10/14 Option-B sensitivity clinical junctions).
    - Preserved identical frozen inputs, LOJO/GroupKFold splits, C_GRID = [0.05, 0.2, 1.0, 5.0],
      10,000 junction-cluster bootstrap draws (seed = 2026), and exact sign-flip permutation tests.
-2. ADDED PEER-REVIEWED SENSITIVITY & EXACT-TEST ANALYSES (without altering primary folds):
+2. ADDED POST-UNBLINDING SENSITIVITY & EXACT-TEST ANALYSES (without altering primary folds):
    - Investigation II: Same-10-junction sensitivity under Option-B QC values.
    - Investigation I: Exact two-sided Spearman permutation p-values (n = 4, n = 5, n = 8,
      and n = 7 excluding Pat. 5648 delEx14-53) plus strict-included vs. strict-excluded
@@ -20,7 +20,7 @@ VERSIONED CHANGE FROM v3.2.4 (run_track3_v3_2_4_full_unblinded_evaluation.py):
      * Explicit ZZ-domain 8YT8 benchmark rows (n = 5: 3 P/LP + 2 B/LB), separating rank AUC
        from clinical pathogenicity threshold false positives.
      * Explicit exploratory label for the +10 additive Zn2+ rank score (qualitative ligand loss
-       was pre-registered; the numerical +10 constant had no dated pre-unblinding specification).
+       was specified prior to unblinding; the numerical +10 constant had no dated pre-unblinding specification).
 """
 
 from __future__ import annotations
@@ -48,7 +48,6 @@ TABLES = ROOT / "tables"
 PROD = TABLES / "v3_2_3_production_outputs"
 T3_PRIOR = TABLES / "track3_evaluation"
 T3_OUT = TABLES / "track3_evaluation_v3_2_5"
-T3_OUT.mkdir(parents=True, exist_ok=True)
 
 EXPECTED_INPUT_SHA256 = {
     PROD / "track1_sr_junctions_3d_features_v3_2_3.csv": "27acbba9918a428f7aa522f18874053b936565c5ea72db1db81028377b00228f",
@@ -74,8 +73,15 @@ def sha256(p: Path) -> str:
 
 def verify_all_frozen_inputs() -> dict[str, str]:
     verified = {}
+    missing = [p for p in EXPECTED_INPUT_SHA256 if not p.exists()]
+    if missing:
+        raise FileNotFoundError(
+            "Missing upstream v3.2.3 frozen input CSVs (expected in full repository checkout, not standalone peer-review ZIP). "
+            "To reproduce all v4.16 bootstrap CIs and Table 3 deletion sensitivities directly from archived CSVs inside "
+            "publication_v4_16/, run: python3 code_reproducibility/recompute_all_bootstraps_and_table3_v4_16.py\n"
+            f"First missing path: {missing[0]}"
+        )
     for p, exp in EXPECTED_INPUT_SHA256.items():
-        assert p.exists(), f"Missing frozen input: {p}"
         obs = sha256(p)
         assert obs == exp, f"SHA-256 mismatch for {p.name}: {obs} != {exp}"
         verified[p.name] = obs
@@ -104,7 +110,7 @@ def exact_spearman_two_sided_p(x: np.ndarray, y: np.ndarray) -> tuple[float, flo
 
 
 def build_design_matrix(df: pd.DataFrame, model_tier: str, include_edystrophin: bool = True) -> np.ndarray:
-    """Strictly nested feature matrices matching MASTERPLAN v3.1 & Protocol v3.2.3 (v3.2.5 bugfix applied)."""
+    """Nested feature matrices matching original protocol (post-unblinding label fix applied)."""
     # ONE-LINE CORRECTION vs v3.2.4: exact frozen Track-2 category string "Length_InRange_94_124AA"
     in_range = (df["modelA_derived_hybrid_repeat_length_class_94_124aa"].astype(str) == "Length_InRange_94_124AA").astype(float).to_numpy()
     cols_a = [
@@ -889,6 +895,7 @@ def main() -> None:
     ms_merged_df, ms_bench_df, ms_summary = eval_strand2_missense(t1_ms, t2_snv, t3c, key_df)
     paired_auc_df = pd.DataFrame([{"comparison": k, **v} for k, v in ms_summary["paired_auc_comparisons"].items()])
 
+    T3_OUT.mkdir(parents=True, exist_ok=True)
     # Write all v3.2.5 outputs
     p_inv1_csv = T3_OUT / "Track3_InvestigationI_Gherardi_Biopsies_v3_2_5.csv"
     p_inv2_j_csv = T3_OUT / "Track3_InvestigationII_Clinical_20Junctions_Merged_v3_2_5.csv"
@@ -930,7 +937,7 @@ def main() -> None:
             "bootstrap_seed": 2026,
         },
         "evaluated_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "evaluated_at_local": now_utc.astimezone().strftime("%Y-%m-%dT%H:%M:%S+01:00 (MEZ)"),
+        "evaluated_at_local": now_utc.astimezone().isoformat(timespec="seconds"),
         "verified_frozen_input_sha256": verified_inputs,
         "investigation_i_biochemical_gherardi": inv1_res,
         "investigation_ii_clinical_nested": inv2_results,
@@ -942,7 +949,7 @@ def main() -> None:
     }
     p_json.write_text(json.dumps(full_doc, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Programmatic verification against external reviewer recomputation!
+    # Summary printout of primary and sensitivity LOJO metrics
     p_lojo = inv2_results["primary_v3_2_3_10of20_equal_junction_LOJO"]
     s_lojo = inv2_results["sensitivityB_v3_2_4_14of20_equal_junction_LOJO"]
     s_gkf = inv2_results["sensitivityB_v3_2_4_14of20_equal_junction_GroupKFold10"]

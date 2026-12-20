@@ -78,6 +78,8 @@ def resolve_pub_root() -> Path:
 
 def _normalize_chrom(raw_chrom: str) -> str:
     c = raw_chrom.strip()
+    if re.match(r"^NC_000023(?:\.\d+)?$", c, re.IGNORECASE):
+        return "chrX"
     if c.lower().startswith("chr"):
         c = c[3:]
     c_up = c.upper()
@@ -88,8 +90,17 @@ def _normalize_chrom(raw_chrom: str) -> str:
 
 def parse_query(q: str) -> tuple[str, int, str, str]:
     raw = q.strip().replace(",", "")
+    m_hgvs_indel = re.match(
+        r"^(?:((?:chr)?[A-Za-z0-9_.]+):)?g\.(\d+)(?:_\d+)?(?:delins[A-Za-z]*|del[A-Za-z]*|ins[A-Za-z]*|dup[A-Za-z]*|inv)$",
+        raw,
+        re.IGNORECASE,
+    )
+    if m_hgvs_indel:
+        chrom = _normalize_chrom(m_hgvs_indel.group(1) or "X")
+        return chrom, int(m_hgvs_indel.group(2)), "INDEL", "NON_SNV"
+
     m_hgvs = re.match(
-        r"^(?:((?:chr)?[A-Za-z0-9_]+):)?g\.(\d+)([A-Za-z\-]+)>([A-Za-z\-]+)$",
+        r"^(?:((?:chr)?[A-Za-z0-9_.]+):)?g\.(\d+)([A-Za-z\-]+)>([A-Za-z\-]+)$",
         raw,
         re.IGNORECASE,
     )
@@ -284,14 +295,24 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     chrom, pos, ref, alt = parse_query(query)
     if chrom != "chrX" or not (31097677 <= pos <= 33339609):
         return {"query": query, "status": "OUT_OF_DMD_LOCUS_SCOPE", "routing": "ABSTAIN_OUTSIDE_DMD_LOCUS"}
-    if len(ref) == 1 and len(alt) == 1 and ref in "ACGT" and alt in "ACGT" and ref == alt:
+    if ref == "INDEL" and alt == "NON_SNV":
+        return {"query": query, "status": "NON_SNV_INDEL_OR_SV", "routing": "ABSTAIN_NON_SNV_SCOPE"}
+    valid_allele = lambda s: bool(s) and (s == "-" or all(ch in "ACGT" for ch in s))
+    if not valid_allele(ref) or not valid_allele(alt):
+        return {
+            "query": f"{chrom}:{pos}:{ref}:{alt}",
+            "status": "INVALID_NUCLEOTIDE_INPUT",
+            "routing": "ABSTAIN_INVALID_INPUT",
+            "message": f"Invalid nucleotide allele(s) supplied (REF={ref!r}, ALT={alt!r}); expected A/C/G/T (or '-' for indel abstention).",
+        }
+    if ref != "-" and ref == alt:
         return {
             "query": f"{chrom}:{pos}:{ref}:{alt}",
             "status": "INVALID_REF_EQUALS_ALT",
             "routing": "ABSTAIN_REF_EQUALS_ALT",
-            "message": f"Invalid SNV input: REF and ALT bases are identical ({ref} == {alt}). Evaluation halted.",
+            "message": f"Invalid variant input: REF and ALT alleles are identical ({ref} == {alt}). Evaluation halted.",
         }
-    if len(ref) != 1 or len(alt) != 1 or ref not in "ACGT" or alt not in "ACGT":
+    if len(ref) != 1 or len(alt) != 1 or ref == "-" or alt == "-":
         return {"query": query, "status": "NON_SNV_INDEL_OR_SV", "routing": "ABSTAIN_NON_SNV_SCOPE"}
 
     # Pre-lookup GRCh38 reference-base consistency check across all indexed positions
@@ -386,7 +407,7 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
             "This screening flag assigns no formal ACMG/AMP criterion."
         )
 
-    # Construct mask and Zn2+ cofactor checks apply strictly to missense substitutions.
+    # Construct mask and Zn2+ cofactor checks apply exclusively to missense substitutions.
     # Empirical P75 percentiles are computed only on full benchmark templates; 1DXX carries only
     # 36 terminal edge SNVs (Exon 1 and Exon 8, domain-swap dimer) and is excluded from P75 ranking.
     STAGE2_ELIGIBLE_TEMPLATES = {"9D58", "8YT8", "3UUN"}
@@ -461,17 +482,24 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
             "NM_004006.3 / ENST00000357033.9 (e.g., Broad SpliceAI-Lookup or local SpliceAI/Pangolin)."
         )
 
-    # Routing uses strictly UNROUNDED ddg_pct_exact >= 75.0 only on Stage-2-eligible templates
+    # Routing uses exact UNROUNDED ddg_pct_exact >= 75.0 only on Stage-2-eligible templates
     # (9D58, 8YT8, 3UUN); 1EG4 (chance-level 0.481, n=3 LOVD-only), 9EC1 (0 P/LP), and 1DXX
     # (36 edge SNVs on domain-swap dimer) route to Stage 3 sequence-prior review.
-    concurrent_splicing_flag = bool(is_nonsense and (osai_hit or comp_hit))
+    concurrent_splicing_flag = bool((is_nonsense or is_stop_lost or is_start_lost) and (osai_hit or comp_hit))
     concurrent_splicing_note: str | None = None
     if concurrent_splicing_flag:
-        concurrent_splicing_note = (
-            "CONCURRENT_SPLICING_SIGNAL_CHECK_INFRAME_SKIPPING: nonsense SNV also triggers a splicing score >= 0.20 "
-            f"(OpenSpliceAI={osai}, SpliceAI m0={sai_m0}, Pangolin m0={pan_m0}); evaluate possible in-frame exon-skipping "
-            "rescue and PVS1 weight attenuation (Abou Tayoun et al. 2018)."
-        )
+        if is_nonsense:
+            concurrent_splicing_note = (
+                "CONCURRENT_SPLICING_SIGNAL_CHECK_INFRAME_SKIPPING: nonsense SNV also triggers a splicing score >= 0.20 "
+                f"(OpenSpliceAI={osai}, SpliceAI m0={sai_m0}, Pangolin m0={pan_m0}); evaluate possible in-frame exon-skipping "
+                "rescue and PVS1 weight attenuation (Abou Tayoun et al. 2018)."
+            )
+        else:
+            concurrent_splicing_note = (
+                f"CONCURRENT_SPLICING_SIGNAL_REVIEW: {csq} SNV also triggers a splicing score >= 0.20 "
+                f"(OpenSpliceAI={osai}, SpliceAI m0={sai_m0}, Pangolin m0={pan_m0}); evaluate concurrent transcript-splicing "
+                "alteration alongside translational consequence review."
+            )
 
     if is_nonsense:
         routing = "STAGE0_NONSENSE_PVS1_CANDIDATE"
@@ -481,9 +509,13 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     elif is_stop_lost:
         routing = "STAGE0_STOP_LOST_PM4_REVIEW"
         decision_basis = "Stage 0 stop_lost consequence routed to protein-extension PM4 review (Richards et al. 2015; assigns no formal ACMG/AMP criterion)."
+        if concurrent_splicing_note:
+            decision_basis += " " + concurrent_splicing_note
     elif is_start_lost:
         routing = "STAGE0_START_LOST_INITIATION_REVIEW"
         decision_basis = "Stage 0 start_lost consequence routed to alternative translation-initiation review (Abou Tayoun et al. 2018; assigns no formal ACMG/AMP criterion)."
+        if concurrent_splicing_note:
+            decision_basis += " " + concurrent_splicing_note
     elif osai_hit:
         routing = "STAGE1_SPLICING_PRIORITY"
         decision_basis = f"Stage 1 OpenSpliceAI MANE-10kb score ({osai:.4f}) meets working threshold >= 0.20."
@@ -523,7 +555,7 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         elif ddg_pct_exact is not None and pdb:
             decision_basis = (
                 f"Stage 3 sequence-prior review: unrounded apo ThermoMPNN percentile ({ddg_pct_exact:.5f}%, display {ddg_pct:.1f}%) "
-                f"on {pdb} is strictly below operational P75 working threshold (< 75.0%)."
+                f"on {pdb} falls below operational P75 working threshold (< 75.0%)."
             )
         else:
             decision_basis = "Stage 3 sequence-prior review: missense SNV outside experimental PDB coverage with splicing < 0.20."
@@ -589,8 +621,9 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         or s9_cdna
         or None
     )
+    n_indexed_pos = len(res["pos_to_ref"])
     data_available: list[str] = [
-        "GRCh38 REF verified against indexed positions" if ref_checked else "GRCh38 reference not checked (outside 14,420 indexed offline positions)",
+        "GRCh38 REF verified against indexed positions" if ref_checked else f"GRCh38 reference not checked (outside {n_indexed_pos:,} indexed offline positions)",
     ]
     if osai is not None:
         data_available.append(f"OpenSpliceAI MANE-10kb ({osai:.4f}; {osai_radius})")

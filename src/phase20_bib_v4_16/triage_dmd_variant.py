@@ -2,7 +2,7 @@
 """Offline Single-Variant Mechanism-Based DMD Triage Protocol CLI (v4.16, MIT License).
 
 Self-contained and fully portable (Python 3.9+ standard library only; zero hardcoded author paths).
-Runs identically from src/phase20_bib_v4_16/, publication_v4_16/code_reproducibility/, or an
+Runs identically from code_reproducibility/ inside the repository or an
 unpacked Independent Peer-Review archive with zero network access.
 
 Executes the mechanism-based DMD variant triage protocol anchored to GRCh38 / MANE Select
@@ -78,6 +78,8 @@ def resolve_pub_root() -> Path:
 
 def _normalize_chrom(raw_chrom: str) -> str:
     c = raw_chrom.strip()
+    if re.match(r"^NC_000023(?:\.\d+)?$", c, re.IGNORECASE):
+        return "chrX"
     if c.lower().startswith("chr"):
         c = c[3:]
     c_up = c.upper()
@@ -88,8 +90,17 @@ def _normalize_chrom(raw_chrom: str) -> str:
 
 def parse_query(q: str) -> tuple[str, int, str, str]:
     raw = q.strip().replace(",", "")
+    m_hgvs_indel = re.match(
+        r"^(?:((?:chr)?[A-Za-z0-9_.]+):)?g\.(\d+)(?:_\d+)?(?:delins[A-Za-z]*|del[A-Za-z]*|ins[A-Za-z]*|dup[A-Za-z]*|inv)$",
+        raw,
+        re.IGNORECASE,
+    )
+    if m_hgvs_indel:
+        chrom = _normalize_chrom(m_hgvs_indel.group(1) or "X")
+        return chrom, int(m_hgvs_indel.group(2)), "INDEL", "NON_SNV"
+
     m_hgvs = re.match(
-        r"^(?:((?:chr)?[A-Za-z0-9_]+):)?g\.(\d+)([A-Za-z\-]+)>([A-Za-z\-]+)$",
+        r"^(?:((?:chr)?[A-Za-z0-9_.]+):)?g\.(\d+)([A-Za-z\-]+)>([A-Za-z\-]+)$",
         raw,
         re.IGNORECASE,
     )
@@ -176,6 +187,8 @@ def load_resources(pub: Path) -> dict[str, Any]:
             prev = pos_to_ref.get(pos)
             if prev is None:
                 pos_to_ref[pos] = r
+            elif prev != r:
+                raise ValueError(f"GRCh38 REF conflict at chrX:{pos}: {prev} vs {r}")
 
     with gzip.open(rep / CDS_ANCHOR_NAME, "rt", encoding="utf-8") as f:
         cds_rows = _to_dicts(json.load(f))
@@ -282,14 +295,24 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     chrom, pos, ref, alt = parse_query(query)
     if chrom != "chrX" or not (31097677 <= pos <= 33339609):
         return {"query": query, "status": "OUT_OF_DMD_LOCUS_SCOPE", "routing": "ABSTAIN_OUTSIDE_DMD_LOCUS"}
-    if len(ref) == 1 and len(alt) == 1 and ref in "ACGT" and alt in "ACGT" and ref == alt:
+    if ref == "INDEL" and alt == "NON_SNV":
+        return {"query": query, "status": "NON_SNV_INDEL_OR_SV", "routing": "ABSTAIN_NON_SNV_SCOPE"}
+    valid_allele = lambda s: bool(s) and (s == "-" or all(ch in "ACGT" for ch in s))
+    if not valid_allele(ref) or not valid_allele(alt):
+        return {
+            "query": f"{chrom}:{pos}:{ref}:{alt}",
+            "status": "INVALID_NUCLEOTIDE_INPUT",
+            "routing": "ABSTAIN_INVALID_INPUT",
+            "message": f"Invalid nucleotide allele(s) supplied (REF={ref!r}, ALT={alt!r}); expected A/C/G/T (or '-' for indel abstention).",
+        }
+    if ref != "-" and ref == alt:
         return {
             "query": f"{chrom}:{pos}:{ref}:{alt}",
             "status": "INVALID_REF_EQUALS_ALT",
             "routing": "ABSTAIN_REF_EQUALS_ALT",
-            "message": f"Invalid SNV input: REF and ALT bases are identical ({ref} == {alt}). Evaluation halted.",
+            "message": f"Invalid variant input: REF and ALT alleles are identical ({ref} == {alt}). Evaluation halted.",
         }
-    if len(ref) != 1 or len(alt) != 1 or ref not in "ACGT" or alt not in "ACGT":
+    if len(ref) != 1 or len(alt) != 1 or ref == "-" or alt == "-":
         return {"query": query, "status": "NON_SNV_INDEL_OR_SV", "routing": "ABSTAIN_NON_SNV_SCOPE"}
 
     # Pre-lookup GRCh38 reference-base consistency check across all indexed positions
@@ -372,8 +395,8 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     elif is_stop_lost:
         stage0_flag = "stop_lost_pm4_review"
         stage0_acmg_note = (
-            "Stop-loss can cause C-terminal protein extension rather than truncation; "
-            "evaluate under PM4 (Richards et al., 2015 Table 3) rather than PVS1. "
+            "Stop-loss can cause C-terminal protein extension as opposed to truncation; "
+            "evaluate under PM4 (Richards et al., 2015 Table 3), not PVS1. "
             "This screening flag assigns no formal ACMG/AMP criterion."
         )
     elif is_start_lost:
@@ -384,13 +407,25 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
             "This screening flag assigns no formal ACMG/AMP criterion."
         )
 
-    # Construct mask and Zn2+ cofactor checks apply strictly to missense substitutions.
+    # Construct mask and Zn2+ cofactor checks apply exclusively to missense substitutions.
+    # Empirical P75 percentiles are computed only on full benchmark templates; 1DXX carries only
+    # 36 terminal edge SNVs (Exon 1 and Exon 8, domain-swap dimer) and is excluded from P75 ranking.
+    STAGE2_ELIGIBLE_TEMPLATES = {"9D58", "8YT8", "3UUN"}
+    TEMPLATE_RELIABILITY = {
+        "9D58": "VALIDATED_FOLDING_CORE_9D58",
+        "8YT8": "VALIDATED_ZZ_CORE_8YT8_HOLO_INTERFACE_CAVEAT",
+        "3UUN": "LIMITED_SINGLE_PLP_TEMPLATE_3UUN",
+        "1EG4": "GATED_CHANCE_LEVEL_LOW_N_1EG4",
+        "9EC1": "UNVALIDATED_ZERO_PLP_TEMPLATE_9EC1",
+        "1DXX": "EXPLORATORY_EDGE_DOMAIN_SWAP_1DXX",
+    }
     m_reason = masked_reason(pos) if is_missense else None
     pdb = str(cds["pdb"]) if is_missense and cds and cds.get("pdb") else None
     ddg = float(cds["ddg"]) if is_missense and cds and cds.get("ddg") is not None else None
+    template_reliability_tier = TEMPLATE_RELIABILITY.get(pdb) if pdb else None
     ddg_pct_exact: float | None = None
     ddg_pct: float | None = None
-    if pdb and ddg is not None and pdb in res["pdb_ddgs"]:
+    if pdb and pdb != "1DXX" and ddg is not None and pdb in res["pdb_ddgs"]:
         vals = res["pdb_ddgs"][pdb]
         ddg_pct_exact = 100.0 * sum(v < ddg for v in vals) / len(vals)
         ddg_pct = round(ddg_pct_exact, 1)
@@ -407,8 +442,13 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         struct_status = f"ABSTAIN_NON_MISSENSE ({csq})"
     elif m_reason:
         struct_status = f"ABSTAIN_CONSTRUCT_MASKED ({m_reason})"
+    elif pdb == "1DXX" and ddg is not None:
+        struct_status = f"1DXX:{ddg:+.2f} (exploratory; no P75)"
     elif pdb and ddg is not None and ddg_pct is not None:
-        struct_status = f"{pdb}:{ddg:+.2f} (pct {ddg_pct:.1f})"
+        if pdb in STAGE2_ELIGIBLE_TEMPLATES:
+            struct_status = f"{pdb}:{ddg:+.2f} (pct {ddg_pct:.1f})"
+        else:
+            struct_status = f"{pdb}:{ddg:+.2f} (pct {ddg_pct:.1f}; gated)"
     else:
         struct_status = "ABSTAIN_NO_EXPERIMENTAL_PDB"
 
@@ -442,16 +482,40 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
             "NM_004006.3 / ENST00000357033.9 (e.g., Broad SpliceAI-Lookup or local SpliceAI/Pangolin)."
         )
 
-    # Routing uses strictly UNROUNDED ddg_pct_exact >= 75.0 (display value is rounded separately).
+    # Routing uses exact UNROUNDED ddg_pct_exact >= 75.0 only on Stage-2-eligible templates
+    # (9D58, 8YT8, 3UUN); 1EG4 (chance-level 0.481, n=3 LOVD-only), 9EC1 (0 P/LP), and 1DXX
+    # (36 edge SNVs on domain-swap dimer) route to Stage 3 sequence-prior review.
+    concurrent_splicing_flag = bool((is_nonsense or is_stop_lost or is_start_lost) and (osai_hit or comp_hit))
+    concurrent_splicing_note: str | None = None
+    if concurrent_splicing_flag:
+        if is_nonsense:
+            concurrent_splicing_note = (
+                "CONCURRENT_SPLICING_SIGNAL_CHECK_INFRAME_SKIPPING: nonsense SNV also triggers a splicing score >= 0.20 "
+                f"(OpenSpliceAI={osai}, SpliceAI m0={sai_m0}, Pangolin m0={pan_m0}); evaluate possible in-frame exon-skipping "
+                "rescue and PVS1 weight attenuation (Abou Tayoun et al. 2018)."
+            )
+        else:
+            concurrent_splicing_note = (
+                f"CONCURRENT_SPLICING_SIGNAL_REVIEW: {csq} SNV also triggers a splicing score >= 0.20 "
+                f"(OpenSpliceAI={osai}, SpliceAI m0={sai_m0}, Pangolin m0={pan_m0}); evaluate concurrent transcript-splicing "
+                "alteration alongside translational consequence review."
+            )
+
     if is_nonsense:
         routing = "STAGE0_NONSENSE_PVS1_CANDIDATE"
         decision_basis = "Stage 0 nonsense consequence routed to PVS1 candidate review (assigns no formal ACMG/AMP criterion)."
+        if concurrent_splicing_note:
+            decision_basis += " " + concurrent_splicing_note
     elif is_stop_lost:
         routing = "STAGE0_STOP_LOST_PM4_REVIEW"
         decision_basis = "Stage 0 stop_lost consequence routed to protein-extension PM4 review (Richards et al. 2015; assigns no formal ACMG/AMP criterion)."
+        if concurrent_splicing_note:
+            decision_basis += " " + concurrent_splicing_note
     elif is_start_lost:
         routing = "STAGE0_START_LOST_INITIATION_REVIEW"
         decision_basis = "Stage 0 start_lost consequence routed to alternative translation-initiation review (Abou Tayoun et al. 2018; assigns no formal ACMG/AMP criterion)."
+        if concurrent_splicing_note:
+            decision_basis += " " + concurrent_splicing_note
     elif osai_hit:
         routing = "STAGE1_SPLICING_PRIORITY"
         decision_basis = f"Stage 1 OpenSpliceAI MANE-10kb score ({osai:.4f}) meets working threshold >= 0.20."
@@ -467,18 +531,31 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     elif zn_lig:
         routing = "STAGE2_ZN2_COFACTOR_LOSS_MECHANISM"
         decision_basis = "Stage 2 categorical ZZ-domain Zn2+-coordinating cysteine substitution on 8YT8."
-    elif is_missense and ddg_pct_exact is not None and ddg_pct_exact >= 75.0:
+    elif is_missense and pdb in STAGE2_ELIGIBLE_TEMPLATES and ddg_pct_exact is not None and ddg_pct_exact >= 75.0:
         routing = "STAGE2_PROTEIN_DESTABILIZATION_PRIORITY"
         decision_basis = (
             f"Stage 2 unrounded apo ThermoMPNN percentile ({ddg_pct_exact:.5f}%, display {ddg_pct:.1f}%) on {pdb} "
             "meets operational P75 working threshold (>= 75.0%)."
         )
+        if pdb == "3UUN":
+            decision_basis += " Note: 3UUN benchmark validation rests on a single pathogenic allele (n = 1)."
     elif is_missense:
         routing = "STAGE3_SEQUENCE_PRIOR_REVIEW"
-        if ddg_pct_exact is not None and pdb:
+        if pdb == "1DXX" and ddg is not None:
+            decision_basis = (
+                f"Stage 3 sequence-prior review: 1DXX (ddG={ddg:+.3f} kcal/mol) is a domain-swap dimer covering only "
+                "36 terminal edge SNVs in the atlas and is excluded from Stage-2 P75 prioritization."
+            )
+        elif pdb and pdb not in STAGE2_ELIGIBLE_TEMPLATES and ddg_pct_exact is not None:
+            decision_basis = (
+                f"Stage 3 sequence-prior review: {pdb} (unrounded apo ThermoMPNN percentile {ddg_pct_exact:.5f}%, "
+                f"display {ddg_pct:.1f}%) is gated out of Stage-2 destabilization priority ({template_reliability_tier}); "
+                "rely on canonical sequence priors and domain context."
+            )
+        elif ddg_pct_exact is not None and pdb:
             decision_basis = (
                 f"Stage 3 sequence-prior review: unrounded apo ThermoMPNN percentile ({ddg_pct_exact:.5f}%, display {ddg_pct:.1f}%) "
-                f"on {pdb} is strictly below operational P75 working threshold (< 75.0%)."
+                f"on {pdb} falls below operational P75 working threshold (< 75.0%)."
             )
         else:
             decision_basis = "Stage 3 sequence-prior review: missense SNV outside experimental PDB coverage with splicing < 0.20."
@@ -544,8 +621,9 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         or s9_cdna
         or None
     )
+    n_indexed_pos = len(res["pos_to_ref"])
     data_available: list[str] = [
-        "GRCh38 REF verified against indexed positions" if ref_checked else "GRCh38 reference not checked (outside 14,420 indexed offline positions)",
+        "GRCh38 REF verified against indexed positions" if ref_checked else f"GRCh38 reference not checked (outside {n_indexed_pos:,} indexed offline positions)",
     ]
     if osai is not None:
         data_available.append(f"OpenSpliceAI MANE-10kb ({osai:.4f}; {osai_radius})")
@@ -583,6 +661,12 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         )
     if is_missense and not pdb and not m_reason:
         open_checks.append("No experimental PDB template covers this residue; 3D folding stability not evaluated.")
+    if is_missense and pdb and pdb not in STAGE2_ELIGIBLE_TEMPLATES:
+        open_checks.append(
+            f"Template {pdb} is gated out of Stage-2 destabilization priority ({template_reliability_tier}); rely on canonical sequence priors and clinical context."
+        )
+    if concurrent_splicing_note:
+        open_checks.append(concurrent_splicing_note)
     if not open_checks:
         open_checks.append("Clinical ACMG/AMP classification still requires segregation, phenotype correlation, and RNA or protein confirmation where indicated.")
 
@@ -593,6 +677,8 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         "reference_check_status": reference_check_status,
         "consequence": csq if csq else "non_coding_intronic_or_flank",
         "truncating_pvs1_flag": is_nonsense,
+        "concurrent_splicing_flag": concurrent_splicing_flag,
+        "concurrent_splicing_note": concurrent_splicing_note,
         "stage0_consequence_flag": stage0_flag,
         "stage0_acmg_note": stage0_acmg_note,
         "stage1_splicing": {
@@ -608,6 +694,7 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         "stage2_structure_3d": {
             "status": struct_status,
             "pdb_template": pdb,
+            "template_reliability_tier": template_reliability_tier,
             "apo_thermompnn_ddg_kcal_mol": ddg,
             "template_strict_lt_percentile": ddg_pct,
             "template_strict_lt_percentile_exact": round(ddg_pct_exact, 5) if ddg_pct_exact is not None else None,
