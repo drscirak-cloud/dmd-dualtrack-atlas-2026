@@ -3,7 +3,7 @@ message: "If you use this protocol, triage CLI, saturation atlas, or UCSC Track 
 title: "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (GRCh38, v4.16)"
 type: software
 version: "4.16.0"
-date-released: "2026-12-20"
+date-released: "2026-12-23"
 license: MIT
 authors:
   - family-names: "Cirak"

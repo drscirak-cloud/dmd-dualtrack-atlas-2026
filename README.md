@@ -8,11 +8,11 @@
 
 ---
 
-## Live Resources (Configured for GitHub Pages Activation)
+## Planned Release Locations (Kept Private Pending Final Permission & Verification Checks)
 
-- **Source Repository:** https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026
-- **Interactive Web Portal (100% REVEL-Free, 6.73M-SNV Static Shard Explorer & Mol* 3D Viewer):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/
-- **UCSC Genome Browser Track Hub (`hg38`, `ucsc_v4_16`, REVEL-Free, `hubCheck` Exit 0):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/ucsc_v4_16/hub.txt
+- **Source Repository (planned public release):** https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026
+- **Interactive Web Portal (planned public release; 100% REVEL-Free, 6.73M-SNV Static Shard Explorer & Mol* 3D Viewer):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/
+- **UCSC Genome Browser Track Hub (planned public release; `hg38`, `ucsc_v4_16`, REVEL-Free, `hubCheck` Exit 0):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/ucsc_v4_16/hub.txt
 
 ---
 
@@ -30,12 +30,13 @@ python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31182786:T:C
 # 3. Verify v4.16 transparency flags (unrounded P75 boundary, uncached 3-model splicing, unindexed GRCh38 REF)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32849738:C:T   # c.176G>A (74.96757% -> Stage 3)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31261301:T:C   # uncached comparator flag
-python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # unindexed GRCh38 REF status
+python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (true GRCh38 REF is G; returns REFERENCE_NOT_CHECKED)
+python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # labelled non-REF mismatch test at same unindexed site (also returns REFERENCE_NOT_CHECKED)
 
 # 4. Run true independent raw-data recomputation across Tables 1-3, S2-S17, Track3 JSON & CLI
 python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
 
-# 4b. Recompute all missense bootstrap CIs (Tables 1, S3, S4, S7) and Table 3 deletion sensitivities directly from archived CSVs
+# 4b. Recompute selected bootstrap CIs (Tables 1, S3, S4) and Table 3 deletion sensitivities directly from archived CSVs (does not recompute Table S7)
 python3 src/phase20_bib_v4_16/recompute_all_bootstraps_and_table3_v4_16.py
 
 # 5. Dry-run live Leiden LOVD v3 accession parser (142 valid DMD_/chrX_ IDs)
@@ -81,7 +82,7 @@ cd web_portal && npm ci && npm run build
 | **Domain Heterogeneity & Equal-Template Macro-Averages** | Per-PDB, Non-9D58 (72p), 3-Globular & 4-PDB Macro | Apo per-PDB: `9D58` `0.970` (`429p`), `8YT8` `0.906` (`32p`), `1EG4` `0.481` (`27p`), `3UUN` `1.000` (`13p`, `n_pos=1`). Non-9D58 `72p`: REVEL `0.903`, **gnomAD `0.903`**, AM `0.875`, Apo `0.764`, ESM1b `0.625`. 4-PDB Macro: REVEL `0.929`, AM `0.910`, gnomAD `0.864`, Apo `0.839` (3-globular `0.786`), ESM1b `0.752` | `Table 1`, `Table S3` |
 | **Strict-62 No-gnomAD & Symmetric Sensitivities** | Within-PDB (Pooled AUC) & Template Retention | Strict-62 (`196p`, 3 PDBs): Apo `0.944` (`0.831`) vs ESM1b `0.908` (`0.920`); 11-control LOO (`Table S5`). Multi-Report-71 (`266p`, 4 PDBs): Apo `0.955` vs ESM1b `0.929`. Symmetric Strict-52 (`127p`: `9D58` `125p` + `3UUN` `2p`; `1EG4`/`8YT8` drop out): Apo `1.000` (`0.904`) vs ESM1b `0.898` (`0.920`) | `Table S4`, `Table S5` |
 | **External Muscle-RNA Splicing (Waldrop 2022; n = 13 intronic >50 bp)** | Sensitivity at `>= 0.20` (Exact Clopper-Pearson 95% CI) & Exploratory Subsets | Illumina SpliceAI (`m0`/`m1`) & Pangolin (`m0`): **`12/13` (`92.3% [64.0%, 99.8%]`)** vs OpenSpliceAI MANE-10kb: **`6/13` (`46.2% [19.2%, 74.9%]`)**, unadjusted exact McNemar `p = 0.031` (`>100 bp` `n=12`: `p = 0.063`; excl. 2 pseudo-terminal `n=11`: `p = 0.125`; non-ClinVar `n=5`: `p = 1.000`) | `Table 2`, `Table S6` |
-| **Full-Locus Atlas, Isoform Audit & Henderson 2010** | 6,725,799 GRCh38 SNVs & Construct Masking | `33,174` coding SNVs (`24,447` AM, `24,451` ESM1b [`24,442` missense + `9` start-loss], `5,192` masked ddG across 6 PDBs / 782 residues, `0` REVEL). Isoform-max shifts `36/76` AM alleles (`3` benign-allele AM score-tier shifts; `Table S8`). Henderson 2010: `5/6 >= 75th pct` on `9D58` (`p = 0.0046`; `Table S10`) | `Table S7`, `Table S8`, `Table S10` |
+| **Full-Locus Atlas, Isoform Audit & Henderson 2010** | 6,725,799 GRCh38 SNVs & Construct Masking | `33,174` coding SNVs (`24,447` AM, `24,451` ESM1b [`24,442` missense + `9` start-loss], `5,192` masked ddG across 6 PDBs / 782 residues, `0` REVEL). Isoform-max shifts `36/76` AM alleles (`3` benign developer-tier shifts; `9` ClinGen-2025 calibrated tier shifts: `2` likely pathogenic + `7` benign; `Table S8`). Henderson 2010: `5/6 >= 75th pct` on `9D58` (`6` mutants from `7` SNV rows; `Table S10`) | `Table S7`, `Table S8`, `Table S10` |
 | **In-Frame Spectrin-Repeat Deletions (134 SR junctions)** | Equal-Junction DeltaBrier (`B - C1`) & MDE | Primary `n = 10` (`33` patients): `-0.009 [-0.044, +0.025]`, `p = 0.55`, MDE `0.057`. Relaxed-flank `n = 14` (`59` patients): `+0.006 [-0.013, +0.025]`, `p = 0.60`, MDE `0.030` (exact same-10 junctions under relaxed-flank: `-0.009`; full-precision LOJO in `Table S12`). Junction QC permutation `p = 0.174`; 5-seed drift `+5.5 A^2` (`delEx44_45_InterRun_Seed_Audit_v4_16.csv`) | `Table 3`, `Tables S11-S14` |
 
 ---
@@ -94,3 +95,4 @@ cd web_portal && npm ci && npm run build
 - **Illumina SpliceAI:** Upstream code under PolyForm Strict License 1.0.0 (not redistributed); trained models and bundled 236-variant CLI cache (`spliceai_pangolin_cache_v4_16_NC.json`) under CC BY-NC 4.0 (academic/non-commercial use only).
 - **Leiden LOVD v3 DMD:** Curator copyright (Prof. Johan T. den Dunnen, LUMC). Bulk cache and raw third-party columns omitted pending written curator permission; `LOVD_DBID` pointers retained in `Table S2` and reproducible live via `fetch_lovd_dmd_pdb_v4_16.py`.
 - **REVEL (dbNSFP v4.8a):** Academic/non-commercial use only. Excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 publication figures (Figs. 1-6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), `Tables S1` to `S16`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/`. Consolidated exclusively in academic-NC `Table S17` (`191` alleles, including `VAL_01` `p.His3309Arg` and full Pejaver 2022 `BP4`/`PP3` tiers; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`), and reproducible on demand via `fetch_revel_enst00000357033_v4_16.py`.
+- **Retrospective Clinical Case Material (`Table S15` & `Figure 6`):** De-identified summaries approved under University of Cologne Ethics `19-1269` for peer review; public repository release of individual case material remains pending final institutional permission confirmation (`Table S16`, Row 11).

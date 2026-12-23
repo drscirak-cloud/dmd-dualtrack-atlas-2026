@@ -1,6 +1,6 @@
 {
   "release_version": "v4.16",
-  "generated_utc": "2026-12-20T07:30:59Z",
+  "generated_utc": "2026-12-23T15:51:05Z",
   "generated_mez": "2026-12-20T08:30:59+01:00",
   "corresponding_author": "Sebahattin Cirak, MD",
   "authors": [
@@ -201,22 +201,22 @@
     "table_s17_unique_alleles": 191
   },
   "tables_sha256": {
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "3193ef52b312c04ad891a7ddff4723ec757f446b2baa12c20e5b524c9ef77c0e",
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "af5fa55b85ab98884598974599b06a4bd43cbcb398b70dbc416f3209131867f3",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "0e5ea44e36a47d04a165800d759cdfb5fa0463db6a9bac914867afc083d2d69a",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "80f6f444810f49641a618b370fa6c1d2ca96cb82241e16df10e64e7eb48c031e",
     "Table1_Missense_Benchmark_Summary_v4_16.csv": "57c557c3e8698aaff36f76cb37aefa044e76a4135661c76085d6a32d8ddec575",
     "Table2_CrossModel_Splicing_Threshold_Performance_v4_16.csv": "915fa6a627d86eabeaaebaf9d314db81174959ce41402f7f1410bd2572200f48",
     "Table3_Deletion_Methodological_Evaluation_v4_16.csv": "83adc184920abf961ad2f03c2562d1a9eb2aefaec926650a6db1aab63ec0eb22",
     "TableS10_Henderson2010_ABD1_9D58_Validation_v4_16.csv": "2a0f29399e44a13c83a5d7933b50bd573dbb0602a1b350d987ff2a451754d5cb",
     "TableS11_Protocol_Deviations_and_Timestamps_v4_16.csv": "395b4d3901c0163585ae60a4d374ef6aa0c4d2cc32ff70b5b6da411715b65b3f",
-    "TableS12_Clinical_20Junctions_v4_16.csv": "d6243e8f26df27a5dcaaf8dd3bc59390897417c3848b0f55dd992b5740a26c8d",
+    "TableS12_Clinical_20Junctions_v4_16.csv": "f8a4ed9e7e3698d60392c7821b296674c56b23b286903b104a5d99cd1fbd63cc",
     "TableS13_Literature_60Junctions_Presence_v4_16.csv": "b7e8f0c6d1593f57e5133983cf94f420f0c4263dd740e48d9d0ba325c445e3e3",
     "TableS14_Biopsy_WesternBlot_Evaluation_v4_16.csv": "2a90c18c66956898e88e7d288238cb38dddcb79a14a2d8d4cae5465363e4bbca",
     "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv": "434bde08f70a2f07070754f7b97f5bc90697c553de365cb6d1a00ce77e414473",
-    "TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": "05b91f2c460c336e6d12b4d329b6d3c8daa5c6acbee875076087d180140d6cb4",
+    "TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": "02073044bad75d01edb28c4b1bf8703ec01a6251e4998f6d849b95df5dd01720",
     "TableS17_REVEL_Reference_Scores_NC_v4_16.csv": "fe794abd8f8280f966341ca8461e01ec6f64a97d8202f2fb30232f8a8d7e697f",
     "TableS1_Original_77_ClinVar_Missense_v4_16.csv": "6297770cd5f0f6af474b6d45ffafe289671829386bff39d9f9a268d24c8a4c33",
-    "TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv": "f4c7c3a3f1edef1d12bcb87e30b9980ae26b544c85536e0626dadb82edc6d68f",
-    "TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": "35857648707343f3674fb1c45b9ca0da1770a8d83017c2e546e6b31282019736",
+    "TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv": "5b3905c7595a3defac587db84858555941b110003737e6b4c8c02a83d0192342",
+    "TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": "fbc6df5eb2693ac759fd174ace1c4ee2decd8a84c33d1de5c07f968d06805b19",
     "TableS4_Missense_Sensitivity_Cohorts_v4_16.csv": "097938870778b04883f97d4b40990c26df0b3a97e1f5ee3f5a522471920ab972",
     "TableS5_Strict62_11Control_LOO_Diagnostic_v4_16.csv": "8feab9914d47839ab333d97ec22e7f62dcf9a9aad1bde44c547c2bf76bd1bd46",
     "TableS6_External_Experimental_RNA_CrossModel_v4_16.csv": "250b4200b32ef1f7d43703517710cb43c57ef0b610c0becfe5a2cc620903023b",
@@ -234,7 +234,7 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "165fd86ec45905578e874b020ea525b76f4f259b94842b00be033bbca80aaccf",
+    "manifest_v4_16.json": "c90d2bf03c0250ad1797fef67bae2a9155fb922fd16a97064704d067fd2e4260",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
   },
   "updated_utc": "2026-12-20T17:31:40Z",
@@ -446,32 +446,32 @@
       "sha256": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": {
-      "bytes": 145706,
-      "sha256": "ff386e5f4b1235ebb2cd6acf8d4c198ef35159dbd47319aad0e09a15c55c4e6d"
+      "bytes": 145800,
+      "sha256": "fc0f3dd8e438b2d8e6f0cd8d9ce45b70cbc09839c9ba7a8167d318dce3b48610"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": {
-      "bytes": 5950,
-      "sha256": "c93d96a2f02904ffb3a947e6d3e74fe9b37379668481fead7e6e43aa7c514d9e"
+      "bytes": 5847,
+      "sha256": "ef527e838fa29386e29bd6d6daf46bb5dea7238628502b9c73ccd0942e234f64"
     },
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": {
-      "bytes": 46053,
-      "sha256": "e2f948516643cb95a4e038903b4aa8495d4734794f7c8f57268f0ff0d0f2deae"
+      "bytes": 46124,
+      "sha256": "d020d1c5a1e8e6a38c89ce80ea3643b6cc651ea84f309a3e7db6b76289289057"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 70179,
-      "sha256": "7119d176ffa2ecce5148f168e2a0f3ba45dde9903db389f2561016e7a5c79ed6"
+      "bytes": 68293,
+      "sha256": "5f979b3eaf6e990e6fe15c8810e1bcadf39924755922c7d452365d6aa047f657"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 75853,
-      "sha256": "483d2d60fb45d5ae10051154a2c8fd27e9fd7e0a18a17bc26afbdad5ba030448"
+      "bytes": 73958,
+      "sha256": "97eb08835c1a7e280eb169ec222acdc504a261e2a2e6139e0bc836a50eae1dd5"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
-      "bytes": 52702,
-      "sha256": "db42c033b6acd052909b41acc1a9945c80cb7e1ea216c53ec7903b448def1706"
+      "bytes": 52508,
+      "sha256": "e0ac7b87eed5639ba0343dbb8aea362fdb16d53e4426bee4176c44bb1071576f"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": {
-      "bytes": 35871,
-      "sha256": "9cbaf18bd496f225950bf6ac250caf2076421986a3bddf46a669109df08c17d2"
+      "bytes": 36746,
+      "sha256": "fa4ce12d029f615ad3d228699fad361e077bc80bc8de36a5425c9bb753c5edde"
     },
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": {
       "bytes": 1722,
@@ -683,7 +683,7 @@
     },
     "repaired_data/manifest_v4_16.json": {
       "bytes": 28126,
-      "sha256": "165fd86ec45905578e874b020ea525b76f4f259b94842b00be033bbca80aaccf"
+      "sha256": "dd577b2e47c75a80067113942314ad390a55f6843b29319e7cf8dedaa31aa1c0"
     }
   },
   "last_lock_revision_utc": "2026-12-20T17:31:40Z",

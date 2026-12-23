@@ -221,8 +221,8 @@ def _load_cropped_3d(png_path: Path, c_entry: dict, pad_frac: float = 0.16, max_
     canvas_side = side + 2 * pad
     cx_mid = (x0 + x1) / 2.0
     cy_mid = (y0 + y1) / 2.0
-    ox = int(round(canvas_side / 2.0 - cx_mid))
-    oy = int(round(canvas_side / 2.0 - cy_mid))
+    ox = round(canvas_side / 2.0 - cx_mid)
+    oy = round(canvas_side / 2.0 - cy_mid)
 
     canvas = Image.new("RGB", (canvas_side, canvas_side), (255, 255, 255))
     canvas.paste(im, (ox, oy))
@@ -473,8 +473,12 @@ def build_fig2(t1: pd.DataFrame, s4: pd.DataFrame, df_exp: pd.DataFrame, master_
         r2 = c_ga[c_ga["Predictor"].str.contains(k, regex=False)].iloc[0]
         v1, (l1, u1) = float(r1["Pooled_ROC_AUC_2385pairs"]), parse_ci(r1["Pooled_95CI_Stratified_Boot_10k"])
         v2, (l2, u2) = float(r2["Pooled_ROC_AUC"]), parse_ci(r2["Pooled_95CI_10k_Boot"])
-        auc_all.append(v1); lo_all.append(max(0.0, v1 - l1)); hi_all.append(max(0.0, u1 - v1))
-        auc_ga.append(v2); lo_ga.append(max(0.0, v2 - l2)); hi_ga.append(max(0.0, u2 - v2))
+        auc_all.append(v1)
+        lo_all.append(max(0.0, v1 - l1))
+        hi_all.append(max(0.0, u1 - v1))
+        auc_ga.append(v2)
+        lo_ga.append(max(0.0, v2 - l2))
+        hi_ga.append(max(0.0, u2 - v2))
 
     axA.barh(y_pos + h_bar / 2, auc_all, height=h_bar, color=C_NAVY, label="Strict-98 (53+/45-)")
     axA.errorbar(auc_all, y_pos + h_bar / 2, xerr=[lo_all, hi_all], fmt="none", ecolor=C_INK, elinewidth=0.70, capsize=1.7)
@@ -556,8 +560,12 @@ def build_fig2(t1: pd.DataFrame, s4: pd.DataFrame, df_exp: pd.DataFrame, master_
         m4v = parse_first_float(r["Equal_Template_4PDB_MacroAvg_95CI"])
         m3v = parse_first_float(r["Equal_Template_3Globular_MacroAvg_95CI"])
         pv = float(r["Pooled_ROC_AUC_2385pairs"])
-        w_vals.append(wv); w_lo.append(max(0.0, wv - wl)); w_hi.append(max(0.0, wu - wv))
-        m4_vals.append(m4v); m3_vals.append(m3v); p_vals.append(pv)
+        w_vals.append(wv)
+        w_lo.append(max(0.0, wv - wl))
+        w_hi.append(max(0.0, wu - wv))
+        m4_vals.append(m4v)
+        m3_vals.append(m3v)
+        p_vals.append(pv)
 
     xp = np.arange(len(d_specs)) * 1.30
     w = 0.42
@@ -906,7 +914,6 @@ def build_fig5(t3: pd.DataFrame, s12_j20: pd.DataFrame, seed_audit: pd.DataFrame
     axA.set_xlabel("Classified clinical patients per junction (n)")
 
     n_p_pat = int(jdf[jdf["pass_p"]]["n_tot"].sum())
-    n_p_dmd = int(jdf[jdf["pass_p"]]["primary_mixed_dmd"].sum())
     n_r_add = int(jdf[(~jdf["pass_p"]) & (jdf["pass_r"])]["n_tot"].sum())
     n_ex_both = int(jdf[(~jdf["pass_p"]) & (~jdf["pass_r"])]["n_tot"].sum())
     handles = [

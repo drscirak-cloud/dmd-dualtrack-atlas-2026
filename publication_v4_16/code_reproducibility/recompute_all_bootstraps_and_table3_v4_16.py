@@ -29,12 +29,12 @@ import re
 import warnings
 from pathlib import Path
 
-warnings.filterwarnings("ignore", category=FutureWarning)
-
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 SEED = 2026
 C_GRID = [0.05, 0.2, 1.0, 5.0]
@@ -328,16 +328,19 @@ def _fit_nested_lojo(
     dmd = df_sub["primary_mixed_dmd"].to_numpy(dtype=int)
     bmd = df_sub["primary_mixed_bmd"].to_numpy(dtype=int)
     nj_arr = dmd + bmd
-    y_prop = dmd / nj_arr
 
     def expand_rows(idxs: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         xs, ys, ws = [], [], []
         for idx in idxs:
             w_each = (1.0 / nj_arr[idx]) if equal_junction else 1.0
             for _ in range(dmd[idx]):
-                xs.append(x_mat[idx]); ys.append(1); ws.append(w_each)
+                xs.append(x_mat[idx])
+                ys.append(1)
+                ws.append(w_each)
             for _ in range(bmd[idx]):
-                xs.append(x_mat[idx]); ys.append(0); ws.append(w_each)
+                xs.append(x_mat[idx])
+                ys.append(0)
+                ws.append(w_each)
         return np.asarray(xs, dtype=float), np.asarray(ys, dtype=int), np.asarray(ws, dtype=float)
 
     preds = np.empty(n, dtype=float)
@@ -400,7 +403,7 @@ def verify_table3_deletions(tab: Path) -> None:
     s12 = pd.read_csv(tab / "TableS12_Clinical_20Junctions_v4_16.csv")
     t3 = pd.read_csv(tab / "Table3_Deletion_Methodological_Evaluation_v4_16.csv")
 
-    for regime_key, qc_col, pred_pfx, sasa_col, eq_j in [
+    for regime_key, qc_col, pred_pfx, sasa_col, _eq_j in [
         ("Primary QC (WT >= 70.0), Equal-Junction LOJO", "primary_qc_pass", "lojo_prim10_pred_", "primary_delta_sasa_A2", True),
         ("Relaxed-Flank QC (WT >= 65.0), Equal-Junction LOJO", "sensB_qc_pass", "lojo_sensB14_pred_", "sensB_delta_sasa_A2", True),
     ]:
@@ -418,7 +421,7 @@ def verify_table3_deletions(tab: Path) -> None:
         e_lo, e_hi = parse_ci(row["95% Junction-Cluster Bootstrap CI (10,000 draws)"])
         assert abs(lo - e_lo) < 5e-4 and abs(hi - e_hi) < 5e-4
         assert abs(p_exact - float(row["Exact Sign-Flip Permutation p (two-sided)"])) < 2e-4
-        obs_f, lo_f, hi_f, p_f = _paired_brier_stats(jb_b, jb_cf, w)
+        _obs_f, lo_f, hi_f, _p_f = _paired_brier_stats(jb_b, jb_cf, w)
         ef_lo, ef_hi = parse_ci(row["Model_C_full_DeltaBrier_B_minus_Cfull_CI95_p"])
         assert abs(lo_f - ef_lo) < 5e-4 and abs(hi_f - ef_hi) < 5e-4
 
@@ -426,9 +429,9 @@ def verify_table3_deletions(tab: Path) -> None:
         in_rng = (sub["modelA_derived_hybrid_repeat_length_class_94_124aa"] == "Length_InRange_94_124AA").astype(float).to_numpy()
         mod7 = sub["modelB_deletion_length_mod7_offset"].to_numpy(dtype=float)
         dsasa = sub[sasa_col].to_numpy(dtype=float)
-        jb_p2, b_p2 = _fit_nested_lojo(sub, np.column_stack([in_rng, mod7]), equal_junction=True)
-        jb_p3, b_p3 = _fit_nested_lojo(sub, np.column_stack([in_rng, mod7, dsasa]), equal_junction=True)
-        jb_u3, b_u3 = _fit_nested_lojo(sub, dsasa[:, None], equal_junction=True)
+        _jb_p2, b_p2 = _fit_nested_lojo(sub, np.column_stack([in_rng, mod7]), equal_junction=True)
+        _jb_p3, b_p3 = _fit_nested_lojo(sub, np.column_stack([in_rng, mod7, dsasa]), equal_junction=True)
+        _jb_u3, b_u3 = _fit_nested_lojo(sub, dsasa[:, None], equal_junction=True)
 
         p_tag = "Primary QC" if "Primary" in regime_key else "Relaxed-Flank QC"
         r_p = t3[t3["Analysis Regime"].str.contains(f"2-Feature Seq.*{p_tag} \\(Equal-Junction", regex=True)].iloc[0]

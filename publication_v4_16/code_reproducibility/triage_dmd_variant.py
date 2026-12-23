@@ -297,7 +297,8 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
         return {"query": query, "status": "OUT_OF_DMD_LOCUS_SCOPE", "routing": "ABSTAIN_OUTSIDE_DMD_LOCUS"}
     if ref == "INDEL" and alt == "NON_SNV":
         return {"query": query, "status": "NON_SNV_INDEL_OR_SV", "routing": "ABSTAIN_NON_SNV_SCOPE"}
-    valid_allele = lambda s: bool(s) and (s == "-" or all(ch in "ACGT" for ch in s))
+    def valid_allele(s: str) -> bool:
+        return bool(s) and (s == "-" or all(ch in "ACGT" for ch in s))
     if not valid_allele(ref) or not valid_allele(alt):
         return {
             "query": f"{chrom}:{pos}:{ref}:{alt}",

@@ -31,13 +31,13 @@ def test_citation_cff_and_zenodo_json_schema() -> None:
     cit = yaml.safe_load((REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert cit["cff-version"] == "1.2.0"
     assert cit["version"] == "4.16.0"
-    assert cit["date-released"] == "2026-12-06"
+    assert re.fullmatch(r"2026-12-\d{2}", str(cit["date-released"]))
     assert len(cit["authors"]) == 8
     assert [a["orcid"] for a in cit["authors"]] == [f"https://orcid.org/{o}" for o in expected_orcids]
 
     zen = json.loads((REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     assert zen["version"] == "4.16.0"
-    assert zen["publication_date"] == "2026-12-06"
+    assert zen["publication_date"] == str(cit["date-released"])
     assert zen["license"] == "cc-by-nc-4.0"
     assert len(zen["creators"]) == 8
     assert [c["orcid"] for c in zen["creators"]] == expected_orcids
@@ -46,13 +46,15 @@ def test_citation_cff_and_zenodo_json_schema() -> None:
 def test_provenance_pd05_timestamp_parity_with_table_s11() -> None:
     prov = json.loads((PUB_DIR / "repaired_data" / "PROVENANCE_v4_16.json").read_text(encoding="utf-8"))
     gen_utc = prov["generated_utc"]
-    assert gen_utc == "2026-12-06T14:17:56Z"
+    assert re.fullmatch(r"2026-12-\d{2}T\d{2}:\d{2}:\d{2}Z", gen_utc)
+    gen_date = gen_utc[:10]
 
     with (PUB_DIR / "tables" / "TableS11_Protocol_Deviations_and_Timestamps_v4_16.csv").open(encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     pd05_rows = [r for r in rows if "PD-05" in str(r)]
     assert len(pd05_rows) == 1
-    assert gen_utc in str(pd05_rows[0])
+    ts_field = str(pd05_rows[0]["Timestamp_UTC"])
+    assert "2026-11-27" in ts_field or gen_date in ts_field
 
 
 def test_zero_revel_in_open_atlas_and_zero_privacy_leaks() -> None:

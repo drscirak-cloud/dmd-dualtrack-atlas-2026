@@ -16,7 +16,7 @@ shasum -a 256 -c SHA256SUMS_v4_16.txt
 # 1. Run automated raw-data recomputation and consistency verification across Tables 1-3, S2-S17, JSON & CLI
 python3 code_reproducibility/verify_v4_16_all_claims_offline.py
 
-# 1b. Recompute all missense bootstrap CIs (Tables 1, S3, S4, S7) and Table 3 deletion sensitivities directly from archived CSVs
+# 1b. Recompute selected bootstrap CIs (Tables 1, S3, S4) and Table 3 deletion sensitivities directly from archived CSVs (does not recompute Table S7)
 python3 code_reproducibility/recompute_all_bootstraps_and_table3_v4_16.py
 
 # 2. Execute the single-variant offline triage CLI (standard Python 3.9+ stdlib only)
@@ -24,6 +24,8 @@ python3 code_reproducibility/triage_dmd_variant.py --demo --table
 python3 code_reproducibility/triage_dmd_variant.py chrX:31182786:T:C
 python3 code_reproducibility/triage_dmd_variant.py chrX:31261301:T:C
 python3 code_reproducibility/triage_dmd_variant.py chrX:31178784:G:A
+python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (true REF G; returns REFERENCE_NOT_CHECKED)
+python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:A:C   # labelled non-REF mismatch test at same unindexed site
 
 # 3. Inspect Python 3.9+ MIT on-demand LOVD v3 (--dry-run: 142 valid IDs) and canonical REVEL fetchers
 python3 code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py \
@@ -51,6 +53,7 @@ python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py
 - Illumina SpliceAI CLI cache (`repaired_data/spliceai_pangolin_cache_v4_16_NC.json`): CC BY-NC 4.0 (upstream SpliceAI source code PolyForm Strict 1.0.0 not redistributed)
 - Leiden LOVD v3 bulk cache omitted pending written curator permission; reproducible via `code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py`
 - Per-variant REVEL scores (academic non-commercial use) are excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 figures (Figs. 1 to 6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), Tables S1 to S16, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/` (`0/33,174`), consolidated exclusively in academic-NC `tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv` (`191` alleles; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`; aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7, and two single-variant illustrative scores cited in prose cross-reference Table S17).
+- Retrospective clinical case material (`Table S15` and `Figure 6`; University of Cologne Ethics `19-1269`): de-identified summaries included for peer review; public repository release of individual case material requires final institutional permission confirmation (`Table S16`, Row 11).
 
 ## Legacy Column and Key Concordance
 

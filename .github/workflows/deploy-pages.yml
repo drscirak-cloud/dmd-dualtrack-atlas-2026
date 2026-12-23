@@ -36,14 +36,17 @@ jobs:
           touch dist/.nojekyll
 
       - name: Configure GitHub Pages
+        if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: web_portal/dist
 
   deploy:
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
