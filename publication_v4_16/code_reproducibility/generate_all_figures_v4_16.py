@@ -51,6 +51,33 @@ REP_DIR = BASE / "repaired_data"
 FIG_DIR = BASE / "figures_450dpi"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
+
+def load_alt_texts() -> dict[str, str]:
+    """Read OUP 'Alt text:' paragraphs from the manuscript (Figs 1-6) and Supplementary Notes (Fig S1) Markdown mirrors."""
+    stems = [
+        "Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16",
+        "Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16",
+        "Fig3_CrossModel_Splicing_Calibration_v4_16",
+        "Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16",
+        "Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16",
+        "Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16",
+    ]
+    out: dict[str, str] = {}
+    def _alts(md: Path) -> list[str]:
+        if not md.exists():
+            return []
+        lines = [ln.strip() for ln in md.read_text(encoding="utf-8").splitlines()]
+        return [re.sub(r"[*^]", "", ln[len("Alt text:"):]).strip() for ln in lines if ln.startswith("Alt text:")]
+    for stem, alt in zip(stems, _alts(BASE / "manuscript" / "DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md")):
+        out[stem] = alt
+    s_alts = _alts(BASE / "manuscript" / "DMD_DualTrack_v4_16_Supplementary_Notes.md")
+    if s_alts:
+        out["FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16"] = s_alts[0]
+    return out
+
+
+ALT_TEXTS = load_alt_texts()
+
 # 1:1 double-column Oxford Academic / Briefings in Bioinformatics width (180 mm = 7.087 in)
 DOUBLE_COL_IN = 180.0 / 25.4
 
@@ -187,7 +214,8 @@ def save_fig(fig: plt.Figure, stem: str, title_slide: str, caption_slide: str, m
             img_h = img_w / aspect
         left = (13.333 - img_w) / 2.0
         top = 0.72 + (max_h - img_h) / 2.0
-        slide.shapes.add_picture(str(png_p), Inches(left), Inches(top), width=Inches(img_w), height=Inches(img_h))
+        pic = slide.shapes.add_picture(str(png_p), Inches(left), Inches(top), width=Inches(img_w), height=Inches(img_h))
+        pic._element.nvPicPr.cNvPr.set("descr", ALT_TEXTS.get(stem, title_slide))
 
         cb = slide.shapes.add_textbox(Inches(0.45), Inches(6.38), Inches(12.43), Inches(0.95))
         ctf = cb.text_frame
@@ -442,7 +470,7 @@ def build_fig1(master_prs: Presentation) -> None:
         fig,
         "Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16",
         "Figure 1. Mechanism-based DMD triage protocol, full-length domain map, and experimental 3D templates",
-        "Branching mechanism-based triage workflow (A), full-length human dystrophin Dp427m domain architecture with all six experimental PDB templates (B), and deposited 3D structures with highlighted variant positions for 9D58 ABD1 (C), 1EG4 WW-EF bound to beta-dystroglycan peptide (D), and 8YT8 ZZ domain with tetrahedral Zn²⁺ site and VAL_01 His3309 (E).",
+        "Branching mechanism-based triage workflow (A), full-length human dystrophin Dp427m domain architecture with all six experimental PDB templates (B), and deposited 3D structures with marked variant positions for 9D58 ABD1 (C), 1EG4 WW-EF bound to beta-dystroglycan peptide (D), and 8YT8 ZZ domain with tetrahedral Zn²⁺ site and VAL_01 His3309 (E).",
         master_prs,
     )
 
@@ -594,8 +622,8 @@ def build_fig2(t1: pd.DataFrame, s4: pd.DataFrame, df_exp: pd.DataFrame, master_
     save_fig(
         fig,
         "Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16",
-        "Figure 2. Strict-98 pooled benchmark, apo Zn2+-Cys blind spot, and within-template concordance",
-        "Pooled Strict-98 and no-matched-gnomAD Strict-62 ROC-AUCs (A), apo ThermoMPNN ddG across Broad-133 highlighting 8 pathogenic Zn-Cys alleles (B), and primary within-same-PDB concordance (501 pairs), 4-PDB and 3-globular macro-averages, and pooled Strict-98 AUCs across all 6 predictors (C).",
+        "Figure 2. Strict-98 pooled benchmark, apo Zn²⁺-Cys blind spot, and within-template concordance",
+        "Pooled Strict-98 and no-matched-gnomAD Strict-62 ROC-AUCs (A), apo ThermoMPNN ddG across Broad-133 marking 8 benchmark-positive Zn-Cys alleles (B), and primary within-same-PDB concordance (501 pairs), 4-PDB and 3-globular macro-averages, and pooled Strict-98 AUCs across all 6 predictors (C).",
         master_prs,
     )
 
@@ -607,7 +635,7 @@ def _parse_kn(cell: str) -> tuple[int, int]:
 
 
 def build_fig3(t2: pd.DataFrame, s6_rna: pd.DataFrame, val03_rec: dict, master_prs: Presentation) -> None:
-    fig = plt.figure(figsize=(DOUBLE_COL_IN, 6.05))
+    fig = plt.figure(figsize=(174.0 / 25.4, 6.05))
     gs = GridSpec(2, 2, height_ratios=[0.98, 1.22], width_ratios=[1.10, 0.98], hspace=0.56, wspace=0.36)
 
     # Panel A: Threshold detection (legend OUTSIDE above axes; natural 0-100% y-axis; minimal p-value bracket, zero boxes!)
@@ -657,7 +685,7 @@ def build_fig3(t2: pd.DataFrame, s6_rna: pd.DataFrame, val03_rec: dict, master_p
             axA.text(x[i] + offsets[j], y_txt, f"{k}/{n}", ha="center", va="bottom", fontsize=5.4, fontweight="bold", color=cols[j], rotation=90)
 
     # Classic clean Nature/NEJM significance text above Waldrop group (no red box!)
-    axA.text(x[2] - w / 2, 121.0, f"p = {waldrop_mcnemar_p:.3f}", ha="center", va="bottom", fontsize=5.8, color=C_INK, style="italic")
+    axA.text(x[2] - w / 2, 121.0, f"p = {waldrop_mcnemar_p:.5f}".rstrip("0"), ha="center", va="bottom", fontsize=5.8, color=C_INK, style="italic")
 
     axA.set_xticks(x)
     axA.set_xticklabels([p[0] for p in panels], fontsize=6.0)

@@ -1151,7 +1151,7 @@ def main() -> None:
             "Version_or_Snapshot": "dbNSFP v4.8a (Ioannidis et al. 2016; Liu et al. 2020)",
             "Upstream_Source": "REVEL / dbNSFP",
             "Component_License": "Academic / Non-Commercial Use Only",
-            "Redistribution_and_Separation_Scope": "Excluded completely from structured open portal datasets (index.js, cds_33174.json.gz, Track3_Full_Evaluation_Results_v4_16_strict_precision.json, 19-sheet Open Excel), all 6 figures, Tables S1-S16, and all ucsc_v4_16 Hub binaries. Per-variant academic reference scores are isolated in consolidated TableS17_REVEL_Reference_Scores_NC_v4_16.csv (191 unique alleles with full Pejaver 2022 BP4/PP3 tiers; two single-variant illustrative scores cited in the CC-BY-NC-4.0 manuscript text cross-reference Table S17) and the legacy frozen 77-allele Track 2 CSV, and reproducible via MIT script fetch_revel_enst00000357033_v4_16.py.",
+            "Redistribution_and_Separation_Scope": "Excluded completely from structured open portal datasets (index.js, cds_33174.json.gz, Track3_Full_Evaluation_Results_v4_16_strict_precision.json, 19-sheet Open Excel), all 6 figures, Tables S1-S16, and all ucsc_v4_16 Hub binaries. Per-variant academic reference scores are isolated in consolidated TableS17_REVEL_Reference_Scores_NC_v4_16.csv (191 unique alleles with full Pejaver 2022 BP4/PP3 tiers; the single-variant illustrative score cited in the CC-BY-NC-4.0 manuscript text (VAL_01, REVEL 0.865) cross-references Table S17) and the legacy frozen 77-allele Track 2 CSV, and reproducible via MIT script fetch_revel_enst00000357033_v4_16.py.",
             "URL_or_Identifier": "https://www.dbnsfp.org/license/",
         },
         {
