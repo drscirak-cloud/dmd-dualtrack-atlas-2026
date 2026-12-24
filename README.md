@@ -18,7 +18,7 @@
 
 ## Quick Start: Offline Single-Variant Triage CLI & Independent Verification
 
-Standalone CLI and on-demand fetchers run on standard **Python 3.9+** stdlib only (`triage_dmd_variant.py`, `fetch_lovd_dmd_pdb_v4_16.py`, `fetch_revel_enst00000357033_v4_16.py`). Independent raw-data verification (`verify_v4_16_all_claims_offline.py`, including pure-NumPy exact tie-aware AP) requires only `numpy`, `pandas`, and `scipy`, whereas Track 3 nested deletion modeling (`run_track3_v3_2_5_corrected_evaluation.py`) additionally requires `scikit-learn`:
+Standalone CLI and on-demand fetchers run on standard **Python 3.9+** stdlib only (`triage_dmd_variant.py`, `fetch_lovd_dmd_pdb_v4_16.py`, `fetch_revel_enst00000357033_v4_16.py`). Independent raw-data verification (`verify_v4_16_all_claims_offline.py`, including pure-NumPy exact tie-aware AP) requires only `numpy`, `pandas`, and `scipy`, whereas Track 3 nested deletion modeling (`run_track3_v3_2_5_corrected_evaluation.py`) additionally requires `scikit-learn` and `openpyxl`:
 
 ```bash
 # 1. Run 6-scenario offline single-variant triage demo (< 2 s, stdlib only; prints RefChk & SpliceChk)
