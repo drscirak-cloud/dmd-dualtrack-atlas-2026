@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-24T06:33:12Z",
+  "generated_utc": "2026-12-24T06:49:42Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,7 +377,7 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-24T07:33:12+01:00 (MEZ)",
+  "generated_local": "2026-12-24T07:49:42+01:00 (MEZ)",
   "v4_16_publication_files": {
     ".zenodo.json": {
       "bytes": 6764,
@@ -596,12 +596,12 @@
       "sha256": "805987206f90a2acbdefe5421528a7fe1d91cf3b4ed9f97f6a4dd520f71fc075"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 70045,
-      "sha256": "50c9cd922d435bf17004f40fd00b43cc70a7f9f72576b0c4bee320e3ef208802"
+      "bytes": 70044,
+      "sha256": "c93ecc829ee8fff8c5633c285af25d473b8675a2d6729761b242965910549032"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 76121,
-      "sha256": "5484ccefbe47249b238baee94e76562653575b111e8d893a865cab79ce68327f"
+      "bytes": 76120,
+      "sha256": "35e0231f8e986a9c95d83b882964e9ea8db15defbe225852ca5a125661de7ecd"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
       "bytes": 54414,
