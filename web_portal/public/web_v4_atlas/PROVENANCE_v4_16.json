@@ -234,12 +234,12 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db",
+    "manifest_v4_16.json": "46c0167a5f88b5aafd4527eec5c351e9e05681f6c266659973e0d12c653525d3",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
   },
-  "updated_utc": "2026-12-24T05:36:17Z",
-  "updated_local": "2026-12-24T06:36:17+01:00 (MEZ)",
-  "portal_manifest_sha256": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db",
+  "updated_utc": "2026-12-24T06:16:44Z",
+  "updated_local": "2026-12-24T07:16:44+01:00 (MEZ)",
+  "portal_manifest_sha256": "46c0167a5f88b5aafd4527eec5c351e9e05681f6c266659973e0d12c653525d3",
   "publication_v4_16_files": {
     ".zenodo.json": {
       "bytes": 6764,
@@ -446,32 +446,32 @@
       "sha256": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": {
-      "bytes": 144827,
-      "sha256": "d40367c1b4c16880966e8c124b58fc840c132a1d5abe3c047aba2adf9413cce6"
+      "bytes": 144861,
+      "sha256": "b7197c5803e6e89666ba66860f3174e2d73bf5ddd6924141ce81ed5bfb07dcb5"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": {
-      "bytes": 3298,
-      "sha256": "9f13f56c16b6bd2272e62eaa9c849a4965377ffc573178f840283c2ac77b40e5"
+      "bytes": 3348,
+      "sha256": "23e44ca2681e517b9581069920b7fb612fb1c864edd9cf6647184e3d7b404805"
     },
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": {
       "bytes": 46169,
       "sha256": "805987206f90a2acbdefe5421528a7fe1d91cf3b4ed9f97f6a4dd520f71fc075"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 69535,
-      "sha256": "0f5b7f186995dacedd612ca2069e6cf69b5be7afdad807dd9030546f51ac9660"
+      "bytes": 69487,
+      "sha256": "e46e7522fce590f58317ed4612878652635714170d956458d931ac286b00646d"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 76183,
-      "sha256": "f68c310c9a58166ef905b636cc42fe927d829a3ccbfa74d6e92ee99b83529df8"
+      "bytes": 76112,
+      "sha256": "f66ca3f37d6e74d9483135f2a5286b87f0d0577ded924243bd26a94497ee4923"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
-      "bytes": 54348,
-      "sha256": "e4d2c874e35daa9dabec7c35eeb39d2197d15d63823bed8254ba6f61039b7464"
+      "bytes": 54404,
+      "sha256": "ee74bfe46d7192c0f671b8e7e894a4c4deb7d79150565dc6d68fd6ea65637f68"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": {
-      "bytes": 41413,
-      "sha256": "d32434540dd4ae9f6365f273e3f79a81ee05118d1593dac83506ecc3e447a54f"
+      "bytes": 41539,
+      "sha256": "7e1e9d2c6a13f976d977ef35b4f67483ff7ad8bed84faa0ae129338d1731079b"
     },
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": {
       "bytes": 1722,
@@ -683,7 +683,7 @@
     },
     "repaired_data/manifest_v4_16.json": {
       "bytes": 28126,
-      "sha256": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db"
+      "sha256": "46c0167a5f88b5aafd4527eec5c351e9e05681f6c266659973e0d12c653525d3"
     }
   },
   "last_lock_revision_utc": "2026-12-20T17:31:40Z",

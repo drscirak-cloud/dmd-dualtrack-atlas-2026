@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-24T05:36:17Z",
+  "generated_utc": "2026-12-24T06:16:44Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,7 +377,7 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-24T06:36:17+01:00 (MEZ)",
+  "generated_local": "2026-12-24T07:16:44+01:00 (MEZ)",
   "v4_16_publication_files": {
     ".zenodo.json": {
       "bytes": 6764,
@@ -584,32 +584,32 @@
       "sha256": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": {
-      "bytes": 144827,
-      "sha256": "d40367c1b4c16880966e8c124b58fc840c132a1d5abe3c047aba2adf9413cce6"
+      "bytes": 144861,
+      "sha256": "b7197c5803e6e89666ba66860f3174e2d73bf5ddd6924141ce81ed5bfb07dcb5"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": {
-      "bytes": 3298,
-      "sha256": "9f13f56c16b6bd2272e62eaa9c849a4965377ffc573178f840283c2ac77b40e5"
+      "bytes": 3348,
+      "sha256": "23e44ca2681e517b9581069920b7fb612fb1c864edd9cf6647184e3d7b404805"
     },
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": {
       "bytes": 46169,
       "sha256": "805987206f90a2acbdefe5421528a7fe1d91cf3b4ed9f97f6a4dd520f71fc075"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 69535,
-      "sha256": "0f5b7f186995dacedd612ca2069e6cf69b5be7afdad807dd9030546f51ac9660"
+      "bytes": 69487,
+      "sha256": "e46e7522fce590f58317ed4612878652635714170d956458d931ac286b00646d"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 76183,
-      "sha256": "f68c310c9a58166ef905b636cc42fe927d829a3ccbfa74d6e92ee99b83529df8"
+      "bytes": 76112,
+      "sha256": "f66ca3f37d6e74d9483135f2a5286b87f0d0577ded924243bd26a94497ee4923"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
-      "bytes": 54348,
-      "sha256": "e4d2c874e35daa9dabec7c35eeb39d2197d15d63823bed8254ba6f61039b7464"
+      "bytes": 54404,
+      "sha256": "ee74bfe46d7192c0f671b8e7e894a4c4deb7d79150565dc6d68fd6ea65637f68"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": {
-      "bytes": 41413,
-      "sha256": "d32434540dd4ae9f6365f273e3f79a81ee05118d1593dac83506ecc3e447a54f"
+      "bytes": 41539,
+      "sha256": "7e1e9d2c6a13f976d977ef35b4f67483ff7ad8bed84faa0ae129338d1731079b"
     },
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": {
       "bytes": 1722,
