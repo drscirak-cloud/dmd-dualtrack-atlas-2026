@@ -268,7 +268,7 @@ def build_fig1(master_prs: Presentation) -> None:
          "Stage 0  Canonical anchor & consequence split",
          "DMD MANE Select NM_004006.3 (Dp427m; 6,725,799 GRCh38 SNVs)\nGRCh38 REF check; splits nonsense (+splice flag), start/stop-loss, indels & SVs"),
         (0.10, 5.75, 9.75, 1.98, "#2A2F36",
-         "Stage 1  Multi-model splicing screen (cutoff >= 0.20)",
+         "Stage 1  Multi-model splicing screen (cutoff ≥ 0.20)",
          "OpenSpliceAI MANE-10kb (±500 bp exonic/flank; ±50 bp + rescore)\nOffline 3-model cache (236 alleles: SpliceAI m0/m1 & Pangolin m0)"),
         (0.10, 3.15, 9.75, 1.98, "#2A2F36",
          "Stage 2  Construct-masked 3D structural triage",
@@ -302,12 +302,12 @@ def build_fig1(master_prs: Presentation) -> None:
              "Withhold missense PP3 on cross-model discordance (Fig. 3)\nInformative-tissue RNA for full-weight PVS1(RNA) (VAL_03, Fig. 6)",
              C_RED, lw=0.80)
     axA.annotate("", xy=(11.60, 6.74), xytext=(9.88, 6.74), arrowprops=dict(arrowstyle="-|>", color=C_RED, lw=0.80, shrinkA=0, shrinkB=0))
-    axA.text(10.74, 6.92, ">= 0.20 or\ndiscordant", fontsize=5.0, color=C_RED, ha="center", va="bottom", style="italic", linespacing=1.08)
+    axA.text(10.74, 6.92, "≥ 0.20 or\ndiscordant", fontsize=5.0, color=C_RED, ha="center", va="bottom", style="italic", linespacing=1.08)
 
     # Three mechanistic 3D regimes branching from Stage 2 (linking visually to Panels C, D, E!)
     regimes = [
-        (3.84, 1.32, C_NAVY, "C  Eligible folding core (9D58, 8YT8, 3UUN)",
-         "Apo ThermoMPNN ΔΔG >= template P75 (9D58: 0.970; Fig. 2)"),
+        (3.84, 1.32, C_NAVY, "C  Eligible templates (9D58, 8YT8, 3UUN)",
+         "Apo ThermoMPNN ΔΔG ≥ template P75 (9D58: 0.970; Fig. 2)"),
         (2.19, 1.32, C_OCHRE, "D  Gated / low-n templates (1EG4, 9EC1, 1DXX)",
          "1EG4 apo 0.481 (3 LOVD P/LP; 10.6-22.4 Å from β-DG); use priors"),
         (0.55, 1.32, C_RED, "E  Zn$^{2+}$-binding site (8YT8 ZZ-Cys4)",
@@ -397,9 +397,9 @@ def build_fig1(master_prs: Presentation) -> None:
             else:
                 ax.text(tx, ty, lbl, fontsize=5.15, fontweight="bold", color=col, ha=ha, va="center", zorder=12)
 
-    # Panel C: 9D58 ABD1 folding core (labels strictly in pure white outer ring)
+    # Panel C: 9D58 ABD1 template (labels strictly in pure white outer ring)
     place_3d_panel(
-        0, "C", "9D58 · ABD1 core", "Within-PDB 0.970 (429/501 pairs)", "9D58",
+        0, "C", "9D58 · ABD1", "Within-PDB 0.970 (429/501 pairs)", "9D58",
         [
             ("CH1", (0.82, 0.10), "CH1\n(aa 11-124)", C_STEEL, "center"),
             ("CH2", (0.18, 0.11), "CH2\n(aa 125-242)", C_MUTED, "center"),
@@ -418,9 +418,9 @@ def build_fig1(master_prs: Presentation) -> None:
             ("betaDG", (0.76, 0.09), "β-dystroglycan\npeptide (Chain P)", C_RED, "center"),
             ("Arg3232", (0.04, 0.11), "Arg3232His\n(+0.09; 17.4 Å)", C_OCHRE, "left"),
             ("Cys3207", (0.04, 0.87), "Cys3207Arg\n(+1.06; 22.4 Å)", C_OCHRE, "left"),
-            ("Gly3059", (0.98, 0.78), "Gly3059Asp\n(+0.83; 10.6 Å)", C_OCHRE, "right"),
-            ("WW", (0.83, 0.93), "WW domain\n(aa 3047-3092)", C_NAVY, "center"),
-            ("EF", (0.45, 0.93), "EF1-EF2\n(aa 3093-3306)", C_MUTED, "center"),
+            ("Gly3059", (0.98, 0.68), "Gly3059Asp\n(+0.83; 10.6 Å)", C_OCHRE, "right"),
+            ("WW", (0.74, 0.93), "WW domain\n(aa 3047-3092)", C_NAVY, "center"),
+            ("EF", (0.43, 0.93), "EF1-EF2\n(aa 3093-3306)", C_MUTED, "center"),
         ],
         pad_frac=0.24,
     )
@@ -442,7 +442,7 @@ def build_fig1(master_prs: Presentation) -> None:
         fig,
         "Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16",
         "Figure 1. Mechanism-based DMD triage protocol, full-length domain map, and experimental 3D templates",
-        "Branching mechanism-based triage workflow (A), full-length human dystrophin Dp427m domain architecture with all six experimental PDB templates (B), and 3D structures of 9D58 ABD1 folding core (C), 1EG4 WW-EF bound to beta-dystroglycan peptide (D), and 8YT8 ZZ domain with tetrahedral Zn2+ site and VAL_01 His3309 (E).",
+        "Branching mechanism-based triage workflow (A), full-length human dystrophin Dp427m domain architecture with all six experimental PDB templates (B), and deposited 3D structures with highlighted variant positions for 9D58 ABD1 (C), 1EG4 WW-EF bound to beta-dystroglycan peptide (D), and 8YT8 ZZ domain with tetrahedral Zn²⁺ site and VAL_01 His3309 (E).",
         master_prs,
     )
 
@@ -746,7 +746,7 @@ def build_fig3(t2: pd.DataFrame, s6_rna: pd.DataFrame, val03_rec: dict, master_p
         fig,
         "Fig3_CrossModel_Splicing_Calibration_v4_16",
         "Figure 3. Cross-model splicing threshold performance across ClinVar, muscle RNA, and HEK293T minigenes",
-        "Detection rates at >=0.20 with exact Clopper-Pearson 95% CIs and unadjusted exact McNemar p=0.031 on Waldrop RNA (A), OpenSpliceAI vs Illumina SpliceAI scatter (B), and per-variant dumbbell across all 13 Waldrop muscle RNA variants plus VAL_03 noting +/-50 bp screening vs full-precision +/-500 bp rescoring (C).",
+        "Detection rates at ≥ 0.20 with exact Clopper-Pearson 95% CIs and unadjusted exact McNemar p = 0.031 on Waldrop RNA (A), OpenSpliceAI vs Illumina SpliceAI scatter (B), and per-variant dumbbell across all 13 Waldrop muscle RNA variants plus VAL_03 noting ±50 bp screening vs full-precision ±500 bp rescoring (C).",
         master_prs,
     )
 
@@ -1001,7 +1001,7 @@ def build_fig6(df_cds: pd.DataFrame, val01_rec: dict, val03_rec: dict, master_pr
     fig = plt.figure(figsize=(DOUBLE_COL_IN, 5.95))
     gs = GridSpec(2, 2, width_ratios=[1.02, 1.14], height_ratios=[1.18, 0.92], hspace=0.52, wspace=0.35)
 
-    # Panel A: Classic pure-black-and-white NEJM CONSORT attrition flowchart (ZERO colored bars!)
+    # Panel A: Classic pure-black-and-white retrospective cohort selection flowchart (ZERO colored bars!)
     axA = fig.add_subplot(gs[:, 0])
     axA.axis("off")
     axA.set_xlim(0, 10)
@@ -1127,7 +1127,7 @@ def build_fig6(df_cds: pd.DataFrame, val01_rec: dict, val03_rec: dict, master_pr
         fig,
         "Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16",
         "Figure 6. Pseudonymized clinical neuromuscular case illustration (6 families from 792 datasets) and native-scale variant profiles",
-        "CONSORT case illustration flowchart under University of Cologne Ethics approval 19-1269 (A), native-scale evidence layers for VAL_01 and VAL_03 (B), and 9D58 residue-level structural context across all 6 Leu54 SNVs (*Henderson 2010 mutant; structural context only for p.(Leu54del)) (C).",
+        "Retrospective cohort selection flowchart under University of Cologne Ethics approval 19-1269 (A), native-scale evidence layers for VAL_01 and VAL_03 (B), and 9D58 residue-level structural context across all 6 Leu54 SNVs (*Henderson 2010 mutant; structural context only for p.(Leu54del)) (C).",
         master_prs,
     )
 

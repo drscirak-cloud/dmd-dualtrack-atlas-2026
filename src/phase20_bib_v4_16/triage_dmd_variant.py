@@ -413,11 +413,11 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
     # 36 terminal edge SNVs (Exon 1 and Exon 8, domain-swap dimer) and is excluded from P75 ranking.
     STAGE2_ELIGIBLE_TEMPLATES = {"9D58", "8YT8", "3UUN"}
     TEMPLATE_RELIABILITY = {
-        "9D58": "VALIDATED_FOLDING_CORE_9D58",
-        "8YT8": "VALIDATED_ZZ_CORE_8YT8_HOLO_INTERFACE_CAVEAT",
+        "9D58": "ELIGIBLE_ABD1_TEMPLATE_9D58",
+        "8YT8": "ELIGIBLE_ZZ_TEMPLATE_8YT8_HOLO_INTERFACE_CAVEAT",
         "3UUN": "LIMITED_SINGLE_PLP_TEMPLATE_3UUN",
         "1EG4": "GATED_CHANCE_LEVEL_LOW_N_1EG4",
-        "9EC1": "UNVALIDATED_ZERO_PLP_TEMPLATE_9EC1",
+        "9EC1": "GATED_ZERO_PLP_TEMPLATE_9EC1",
         "1DXX": "EXPLORATORY_EDGE_DOMAIN_SWAP_1DXX",
     }
     m_reason = masked_reason(pos) if is_missense else None
@@ -539,7 +539,7 @@ def triage_one(query: str, res: dict[str, Any]) -> dict[str, Any]:
             "meets operational P75 working threshold (>= 75.0%)."
         )
         if pdb == "3UUN":
-            decision_basis += " Note: 3UUN benchmark validation rests on a single pathogenic allele (n = 1)."
+            decision_basis += " Note: 3UUN benchmark evidence rests on a single benchmark-positive allele (n = 1)."
     elif is_missense:
         routing = "STAGE3_SEQUENCE_PRIOR_REVIEW"
         if pdb == "1DXX" and ddg is not None:

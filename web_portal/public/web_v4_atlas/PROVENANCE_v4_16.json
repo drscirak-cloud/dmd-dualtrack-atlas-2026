@@ -1,6 +1,6 @@
 {
   "release_version": "v4.16",
-  "generated_utc": "2026-12-20T07:30:59Z",
+  "generated_utc": "2026-12-23T15:51:05Z",
   "generated_mez": "2026-12-20T08:30:59+01:00",
   "corresponding_author": "Sebahattin Cirak, MD",
   "authors": [
@@ -201,27 +201,27 @@
     "table_s17_unique_alleles": 191
   },
   "tables_sha256": {
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "3193ef52b312c04ad891a7ddff4723ec757f446b2baa12c20e5b524c9ef77c0e",
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "af5fa55b85ab98884598974599b06a4bd43cbcb398b70dbc416f3209131867f3",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "6fdbf9dad2352a059c13f1770c04b56a1f30c49a58234c6854ef38c714418c4c",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "97ef27ff97881ad5896df9405cab12fdec4145c6ad91127db3947acd0819f8c8",
     "Table1_Missense_Benchmark_Summary_v4_16.csv": "57c557c3e8698aaff36f76cb37aefa044e76a4135661c76085d6a32d8ddec575",
     "Table2_CrossModel_Splicing_Threshold_Performance_v4_16.csv": "915fa6a627d86eabeaaebaf9d314db81174959ce41402f7f1410bd2572200f48",
     "Table3_Deletion_Methodological_Evaluation_v4_16.csv": "83adc184920abf961ad2f03c2562d1a9eb2aefaec926650a6db1aab63ec0eb22",
     "TableS10_Henderson2010_ABD1_9D58_Validation_v4_16.csv": "2a0f29399e44a13c83a5d7933b50bd573dbb0602a1b350d987ff2a451754d5cb",
     "TableS11_Protocol_Deviations_and_Timestamps_v4_16.csv": "395b4d3901c0163585ae60a4d374ef6aa0c4d2cc32ff70b5b6da411715b65b3f",
-    "TableS12_Clinical_20Junctions_v4_16.csv": "d6243e8f26df27a5dcaaf8dd3bc59390897417c3848b0f55dd992b5740a26c8d",
+    "TableS12_Clinical_20Junctions_v4_16.csv": "f8a4ed9e7e3698d60392c7821b296674c56b23b286903b104a5d99cd1fbd63cc",
     "TableS13_Literature_60Junctions_Presence_v4_16.csv": "b7e8f0c6d1593f57e5133983cf94f420f0c4263dd740e48d9d0ba325c445e3e3",
     "TableS14_Biopsy_WesternBlot_Evaluation_v4_16.csv": "2a90c18c66956898e88e7d288238cb38dddcb79a14a2d8d4cae5465363e4bbca",
-    "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv": "434bde08f70a2f07070754f7b97f5bc90697c553de365cb6d1a00ce77e414473",
-    "TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": "05b91f2c460c336e6d12b4d329b6d3c8daa5c6acbee875076087d180140d6cb4",
+    "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv": "c6d791dc22dd1d026938b65101fc13dcf691d40b9462e7a06975727754b024b6",
+    "TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": "b130c0897246f35081171e0aaa22fd8bc47b495f76e76382967b9782dea85aa8",
     "TableS17_REVEL_Reference_Scores_NC_v4_16.csv": "fe794abd8f8280f966341ca8461e01ec6f64a97d8202f2fb30232f8a8d7e697f",
     "TableS1_Original_77_ClinVar_Missense_v4_16.csv": "6297770cd5f0f6af474b6d45ffafe289671829386bff39d9f9a268d24c8a4c33",
-    "TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv": "f4c7c3a3f1edef1d12bcb87e30b9980ae26b544c85536e0626dadb82edc6d68f",
-    "TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": "35857648707343f3674fb1c45b9ca0da1770a8d83017c2e546e6b31282019736",
+    "TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv": "5b3905c7595a3defac587db84858555941b110003737e6b4c8c02a83d0192342",
+    "TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": "b73c962fc203099100e389492fd373a84888e9e9860a4f82ab3dd5bf89edbbc0",
     "TableS4_Missense_Sensitivity_Cohorts_v4_16.csv": "097938870778b04883f97d4b40990c26df0b3a97e1f5ee3f5a522471920ab972",
     "TableS5_Strict62_11Control_LOO_Diagnostic_v4_16.csv": "8feab9914d47839ab333d97ec22e7f62dcf9a9aad1bde44c547c2bf76bd1bd46",
-    "TableS6_External_Experimental_RNA_CrossModel_v4_16.csv": "250b4200b32ef1f7d43703517710cb43c57ef0b610c0becfe5a2cc620903023b",
+    "TableS6_External_Experimental_RNA_CrossModel_v4_16.csv": "ad938e3aba8de751a38e8bd93cfacccae770b8d1ef2e5a1526cd1456a647aa08",
     "TableS7_FullLocus_Saturation_Summary_and_ClinVar_v4_16.csv": "fbbb96e2552b69cd40993f14038edcb4e6928a970d5eaca4d249a8ccf88be398",
-    "TableS8_AlphaMissense_Isoform_Anchoring_76Alleles_v4_16.csv": "c410163e51a34eb048b269a576ab4a8cbe512ad12c2298d54ab7feee1979684a",
+    "TableS8_AlphaMissense_Isoform_Anchoring_76Alleles_v4_16.csv": "4674394b874be7f83bddb60833cdae939902755553f14d8075c75620cc395bfc",
     "TableS9_DeepIntronic_ClinVar_and_Candidates_v4_16.csv": "6c3e39d21c4bcb105228c2bfc33241d401719f6596d37fec99ce72f74fe324e3"
   },
   "repaired_data_sha256": {
@@ -234,12 +234,12 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "165fd86ec45905578e874b020ea525b76f4f259b94842b00be033bbca80aaccf",
+    "manifest_v4_16.json": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
   },
-  "updated_utc": "2026-12-20T17:31:40Z",
-  "updated_local": "2026-12-20T18:31:40+01:00 (MEZ)",
-  "portal_manifest_sha256": "165fd86ec45905578e874b020ea525b76f4f259b94842b00be033bbca80aaccf",
+  "updated_utc": "2026-12-24T05:36:17Z",
+  "updated_local": "2026-12-24T06:36:17+01:00 (MEZ)",
+  "portal_manifest_sha256": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db",
   "publication_v4_16_files": {
     ".zenodo.json": {
       "bytes": 6764,
@@ -266,8 +266,8 @@
       "sha256": "f0ace2ea1b4df7381b20df3cce419ff29a37160fc1c145d5a0ad039bac12c833"
     },
     "README_PEER_REVIEW_v4_16.md": {
-      "bytes": 5905,
-      "sha256": "3edd0de44959d296961b02c3e13ad063d0dedd8301eb9a7287ae877a85f15581"
+      "bytes": 6533,
+      "sha256": "af15decf5a25152a2037a5c540559c8a5b944068ed9a749e53f782b3732238a1"
     },
     "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": {
       "bytes": 6033,
@@ -278,8 +278,8 @@
       "sha256": "3aaefdf48fee75dcf6dfd3799ba7b8ba3a9fc3e96d8a718bd07f7a3a88e92e2f"
     },
     "code_reproducibility/generate_all_figures_v4_16.py": {
-      "bytes": 72726,
-      "sha256": "c10b19d20cdafae1a6c3d0610a0c4f9007dad1a44bbc49ebb9fe944c38d4bcc1"
+      "bytes": 72749,
+      "sha256": "723fa4d135ef3eb55ba7625e9b5247ee06fccaadea53a833574c9de9614cedf3"
     },
     "code_reproducibility/recompute_all_bootstraps_and_table3_v4_16.py": {
       "bytes": 23842,
@@ -294,40 +294,40 @@
       "sha256": "0f9a5be015ebbd5e713c557cfcb81d21440e429106de570701cf4f426cabe057"
     },
     "code_reproducibility/triage_dmd_variant.py": {
-      "bytes": 37070,
-      "sha256": "a4f3e9ba7b91006b4c4a5278574344f63f9e05e2758bfe3588fa7cf6a60dd6b8"
+      "bytes": 37097,
+      "sha256": "be4c1c0ec902d42754f8a54e70f4db5ac04ddf4ebe43e1b9c07a072e6e24e613"
     },
     "code_reproducibility/verify_v4_16_all_claims_offline.py": {
       "bytes": 41763,
       "sha256": "edc6826f3e75d5e86a6b169670b1e1e238dc7285e7764640b6befb650c73c810"
     },
     "figures_450dpi/DMD_DualTrack_v4_16_All_Figures_450DPI.pptx": {
-      "bytes": 3595684,
-      "sha256": "c72c5698cc6b5a99df3a1facc222ca21323b5e23fa65ccd4b5565011b941741d"
+      "bytes": 3591084,
+      "sha256": "4ed1dc0fc5ebcb0a79f0ee85f6ccf298ea108fcf8b0652bdc9f85d22af28a605"
     },
     "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.pdf": {
-      "bytes": 146067,
-      "sha256": "04b7c9e700d9db0d739779d629718e6144b3c9f7741f752f10bcfc5fb4a9a8d1"
+      "bytes": 152904,
+      "sha256": "74f8752e3b165a304bd2841a3c057de5b0a26d8505d85a827c5c592bc819680a"
     },
     "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.png": {
-      "bytes": 1181353,
-      "sha256": "129fd9f26c7d86456585ff4112d1d094cc5aab674b06fd38f168d7bb01cb66c2"
+      "bytes": 1177034,
+      "sha256": "cdb7af77a8747df4d306abbf767b5f4b3fff6263213dc653ec9abe42c2928be6"
     },
     "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.pptx": {
-      "bytes": 1175192,
-      "sha256": "5254fcb0a59a02f36eedccade5d14edf230b662e9e1bf26c1c1815acb3ded9fa"
+      "bytes": 1170574,
+      "sha256": "8ce42e305208936952dc8eaf62bc9434294512adb9100517a6988c916ac809aa"
     },
     "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.svg": {
-      "bytes": 120608,
-      "sha256": "14d29d626c37e865a6078b801ad79033511dfe857644edd019bc71b4fd94d425"
+      "bytes": 120597,
+      "sha256": "6bf5893e75167772fc2426f7ee86f80d32e313fa5bacabec9fa1d1c525c21234"
     },
     "figures_450dpi/Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16.tif": {
-      "bytes": 1530982,
-      "sha256": "cc4550b6377191d9474d4e424ffe1f083ef9cfd0958880005dbaa65725148f78"
+      "bytes": 1530016,
+      "sha256": "2a04b618bda255de9d12ee6d319b35e28af0f4e95a1db3ecdf9b37f4fae9b278"
     },
     "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.pdf": {
       "bytes": 60277,
-      "sha256": "edc304082d24cda0c9733a634166381375b3b7c6e234c759279a31e8ee022cf0"
+      "sha256": "6f2c321e259999e2b261b91f0bd98c5c55b03faa9ca95cabb4155e9291cd8e28"
     },
     "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.png": {
       "bytes": 443550,
@@ -335,11 +335,11 @@
     },
     "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.pptx": {
       "bytes": 435428,
-      "sha256": "291867995d063e3806d71317cad5f3b28bfe4b821bd858dae3e4fb5f0c4ab391"
+      "sha256": "c1d0ae5c312a5895d57fba7f5a59715ba866a4f60a0aebe5ed99364e855ad2c3"
     },
     "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.svg": {
       "bytes": 79087,
-      "sha256": "2c2a219184056777798b26a495f3bc447db7fbb6fbd822c1c02b677fd98dcff5"
+      "sha256": "2308c7d45b4960433c7c6d6f53b5f6b6fe452c669101fd3c22042b0faa6a157f"
     },
     "figures_450dpi/Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16.tif": {
       "bytes": 642466,
@@ -347,19 +347,19 @@
     },
     "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.pdf": {
       "bytes": 68850,
-      "sha256": "48d7c7b2ba9f1b8bdc84c6940639e99180222228d176ee17bc9d36321aaf06aa"
+      "sha256": "de956633254d63e9d40e816aa8a461b30c5cf38705dc34ff727e614344431628"
     },
     "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.png": {
       "bytes": 575148,
       "sha256": "729b3e03dbdb3ed4bd4c341c2a4fe252006510fcfa2b27181ea9023a216eece9"
     },
     "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.pptx": {
-      "bytes": 558664,
-      "sha256": "2009fd509d89823f03fbc59d5c659c63f46a85ca9ea67138223061aea974cb15"
+      "bytes": 558675,
+      "sha256": "7d46c5b8d9c8170becb4a4aad250808b515cb1daf7ed575a997d2d4a0befe040"
     },
     "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.svg": {
       "bytes": 74168,
-      "sha256": "960a9cd0d75a4cdc31f5e0da158d8b05fa8626a121914debc98f9f2568e4355e"
+      "sha256": "6faabbcc5b9d4d6faf0193bbbbed08812e0226caf943746906808b24b6b69f7b"
     },
     "figures_450dpi/Fig3_CrossModel_Splicing_Calibration_v4_16.tif": {
       "bytes": 759944,
@@ -367,7 +367,7 @@
     },
     "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.pdf": {
       "bytes": 69020,
-      "sha256": "5c46f8434c2410ba59091d550a6f481961b2d752dc32c5d5bced089ca267bb2e"
+      "sha256": "622ecadcdcd0efecc42bc3d834d370c215d2d992b94a4fca520afdbec859a4ed"
     },
     "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.png": {
       "bytes": 435513,
@@ -375,11 +375,11 @@
     },
     "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.pptx": {
       "bytes": 431451,
-      "sha256": "aef774c5be52ce4fa630175e002f655b0f76dabe919c84e34bf3f0d2a4fc6fce"
+      "sha256": "f10d3e2aa25cedd27ec0f4bd0db7a248f7c0eddd531c3801dc8e4574b285a02f"
     },
     "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.svg": {
       "bytes": 89710,
-      "sha256": "0ddb69348a8677ac1b5332e3e6e2717a33504eccf3eadfc5432b2c3eb221dde8"
+      "sha256": "634e37d0fcc9af64426216524794d647d26c95bdfb6af2c0a927eafdb1792ebe"
     },
     "figures_450dpi/Fig4_FullLocus_Atlas_Isoform_Audit_and_Henderson_v4_16.tif": {
       "bytes": 658442,
@@ -387,7 +387,7 @@
     },
     "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.pdf": {
       "bytes": 64608,
-      "sha256": "7b8c66756582df2349719c9a1b3264e759a5010500d233c47321c7b703717fc2"
+      "sha256": "38d632dc7a5e6b7a92cfef2ccc36fd4d13992407f0ed7290ad7a307458f3db2c"
     },
     "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.png": {
       "bytes": 434344,
@@ -395,11 +395,11 @@
     },
     "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.pptx": {
       "bytes": 422712,
-      "sha256": "56eefe29bed204884119a040af9d0f9ab99730872963ecde47f11cadb8d2593d"
+      "sha256": "c922a83bb3f06ee0fcd458ecaac1d0cfe18dbed1120349fc4ac2484098708220"
     },
     "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.svg": {
       "bytes": 88255,
-      "sha256": "d3549bcedae319a22b7d8e8a70fd4bf52e94099f409e5684b411341b2ebde1b0"
+      "sha256": "f99fda48d1d661f739d1b586c05f9cddc6320b5258c062fafee5c5f7280b9166"
     },
     "figures_450dpi/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.tif": {
       "bytes": 550770,
@@ -407,19 +407,19 @@
     },
     "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.pdf": {
       "bytes": 71440,
-      "sha256": "ceb034083c522e2efc2ead4ba6ae2158ad54f92f0af1020d47e4aee716585f78"
+      "sha256": "725a2a17ec83279e4643d26dcea6d169985f567a322fe912bb83895a1b368f29"
     },
     "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.png": {
       "bytes": 475860,
       "sha256": "2b339a2eadaabaab3e462d708e0bdcad551c463b7b5f958ae793225d6ab27c8d"
     },
     "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.pptx": {
-      "bytes": 466284,
-      "sha256": "186d54b0e7fca916b3f54ce08546310bf39a17a7ac06b433c20ed00fbf89f544"
+      "bytes": 466291,
+      "sha256": "c9167284a383d9cf9317fafc9cbe8159a05d80c2b22ecb6e6b6c5836802a3113"
     },
     "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.svg": {
       "bytes": 49892,
-      "sha256": "923170bbf5ffcedda17358b45f939ab41cb07c35d1e2700abecf0f05312ab4d2"
+      "sha256": "d420876d4674170517d48e81aeea905821e9c957a9d75bd09ee6659b2b908b82"
     },
     "figures_450dpi/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.tif": {
       "bytes": 650252,
@@ -427,7 +427,7 @@
     },
     "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.pdf": {
       "bytes": 45042,
-      "sha256": "01e3fab90ac5fa688a7f5e2dccc12f5e914eb4187b1d6fb33788a11d61bd36d7"
+      "sha256": "a502cdcd5bad8f50c579ce10fa9335910eeb5461ce532a4bc733862887aed3ef"
     },
     "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.png": {
       "bytes": 269091,
@@ -435,43 +435,43 @@
     },
     "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.pptx": {
       "bytes": 270442,
-      "sha256": "038685981eac11ffbccaddef735e8d2ed85cf56decfdcd0be32403acd92c97ec"
+      "sha256": "83b4ebb79055c6b057dcc5c715f4b8be07a123318163daa98c400879cbf46f3f"
     },
     "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.svg": {
       "bytes": 30349,
-      "sha256": "6d80efa7fe50ad05ff1808e1925842bd29d911dca0573f333052b28ca5af026f"
+      "sha256": "45c04c2d6b684f32b4e7127249d3329e17f9d3fab00fb8ab14c2706275a30134"
     },
     "figures_450dpi/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.tif": {
       "bytes": 392432,
       "sha256": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": {
-      "bytes": 145706,
-      "sha256": "ff386e5f4b1235ebb2cd6acf8d4c198ef35159dbd47319aad0e09a15c55c4e6d"
+      "bytes": 144827,
+      "sha256": "d40367c1b4c16880966e8c124b58fc840c132a1d5abe3c047aba2adf9413cce6"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": {
-      "bytes": 5950,
-      "sha256": "c93d96a2f02904ffb3a947e6d3e74fe9b37379668481fead7e6e43aa7c514d9e"
+      "bytes": 3298,
+      "sha256": "9f13f56c16b6bd2272e62eaa9c849a4965377ffc573178f840283c2ac77b40e5"
     },
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": {
-      "bytes": 46053,
-      "sha256": "e2f948516643cb95a4e038903b4aa8495d4734794f7c8f57268f0ff0d0f2deae"
+      "bytes": 46169,
+      "sha256": "805987206f90a2acbdefe5421528a7fe1d91cf3b4ed9f97f6a4dd520f71fc075"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 70179,
-      "sha256": "7119d176ffa2ecce5148f168e2a0f3ba45dde9903db389f2561016e7a5c79ed6"
+      "bytes": 69535,
+      "sha256": "0f5b7f186995dacedd612ca2069e6cf69b5be7afdad807dd9030546f51ac9660"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 75853,
-      "sha256": "483d2d60fb45d5ae10051154a2c8fd27e9fd7e0a18a17bc26afbdad5ba030448"
+      "bytes": 76183,
+      "sha256": "f68c310c9a58166ef905b636cc42fe927d829a3ccbfa74d6e92ee99b83529df8"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
-      "bytes": 52702,
-      "sha256": "db42c033b6acd052909b41acc1a9945c80cb7e1ea216c53ec7903b448def1706"
+      "bytes": 54348,
+      "sha256": "e4d2c874e35daa9dabec7c35eeb39d2197d15d63823bed8254ba6f61039b7464"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": {
-      "bytes": 35871,
-      "sha256": "9cbaf18bd496f225950bf6ac250caf2076421986a3bddf46a669109df08c17d2"
+      "bytes": 41413,
+      "sha256": "d32434540dd4ae9f6365f273e3f79a81ee05118d1593dac83506ecc3e447a54f"
     },
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": {
       "bytes": 1722,
@@ -530,12 +530,12 @@
       "sha256": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
     },
     "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": {
-      "bytes": 169974,
-      "sha256": "3193ef52b312c04ad891a7ddff4723ec757f446b2baa12c20e5b524c9ef77c0e"
+      "bytes": 173108,
+      "sha256": "6fdbf9dad2352a059c13f1770c04b56a1f30c49a58234c6854ef38c714418c4c"
     },
     "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": {
-      "bytes": 152976,
-      "sha256": "af5fa55b85ab98884598974599b06a4bd43cbcb398b70dbc416f3209131867f3"
+      "bytes": 156139,
+      "sha256": "97ef27ff97881ad5896df9405cab12fdec4145c6ad91127db3947acd0819f8c8"
     },
     "tables/Table1_Missense_Benchmark_Summary_v4_16.csv": {
       "bytes": 3866,
@@ -570,12 +570,12 @@
       "sha256": "2a90c18c66956898e88e7d288238cb38dddcb79a14a2d8d4cae5465363e4bbca"
     },
     "tables/TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv": {
-      "bytes": 8826,
-      "sha256": "434bde08f70a2f07070754f7b97f5bc90697c553de365cb6d1a00ce77e414473"
+      "bytes": 8829,
+      "sha256": "c6d791dc22dd1d026938b65101fc13dcf691d40b9462e7a06975727754b024b6"
     },
     "tables/TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": {
-      "bytes": 6844,
-      "sha256": "05b91f2c460c336e6d12b4d329b6d3c8daa5c6acbee875076087d180140d6cb4"
+      "bytes": 7715,
+      "sha256": "b130c0897246f35081171e0aaa22fd8bc47b495f76e76382967b9782dea85aa8"
     },
     "tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv": {
       "bytes": 26816,
@@ -590,8 +590,8 @@
       "sha256": "f4c7c3a3f1edef1d12bcb87e30b9980ae26b544c85536e0626dadb82edc6d68f"
     },
     "tables/TableS3_Missense_Paired_Comparisons_and_PerPDB_v4_16.csv": {
-      "bytes": 16231,
-      "sha256": "35857648707343f3674fb1c45b9ca0da1770a8d83017c2e546e6b31282019736"
+      "bytes": 18589,
+      "sha256": "b73c962fc203099100e389492fd373a84888e9e9860a4f82ab3dd5bf89edbbc0"
     },
     "tables/TableS4_Missense_Sensitivity_Cohorts_v4_16.csv": {
       "bytes": 36752,
@@ -602,16 +602,16 @@
       "sha256": "8feab9914d47839ab333d97ec22e7f62dcf9a9aad1bde44c547c2bf76bd1bd46"
     },
     "tables/TableS6_External_Experimental_RNA_CrossModel_v4_16.csv": {
-      "bytes": 25416,
-      "sha256": "250b4200b32ef1f7d43703517710cb43c57ef0b610c0becfe5a2cc620903023b"
+      "bytes": 25468,
+      "sha256": "ad938e3aba8de751a38e8bd93cfacccae770b8d1ef2e5a1526cd1456a647aa08"
     },
     "tables/TableS7_FullLocus_Saturation_Summary_and_ClinVar_v4_16.csv": {
       "bytes": 7807,
       "sha256": "fbbb96e2552b69cd40993f14038edcb4e6928a970d5eaca4d249a8ccf88be398"
     },
     "tables/TableS8_AlphaMissense_Isoform_Anchoring_76Alleles_v4_16.csv": {
-      "bytes": 18383,
-      "sha256": "c410163e51a34eb048b269a576ab4a8cbe512ad12c2298d54ab7feee1979684a"
+      "bytes": 18362,
+      "sha256": "4674394b874be7f83bddb60833cdae939902755553f14d8075c75620cc395bfc"
     },
     "tables/TableS9_DeepIntronic_ClinVar_and_Candidates_v4_16.csv": {
       "bytes": 21624,
@@ -683,7 +683,7 @@
     },
     "repaired_data/manifest_v4_16.json": {
       "bytes": 28126,
-      "sha256": "165fd86ec45905578e874b020ea525b76f4f259b94842b00be033bbca80aaccf"
+      "sha256": "e56038d3a1264b9c99ed145e344263d43a2d25a56a1c5afdd8338009b9d9f2db"
     }
   },
   "last_lock_revision_utc": "2026-12-20T17:31:40Z",
