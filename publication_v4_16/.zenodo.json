@@ -2,7 +2,7 @@
   "title": "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (GRCh38, v4.16)",
   "upload_type": "dataset",
   "version": "4.16.0",
-  "publication_date": "2026-12-20",
+  "publication_date": "2026-12-24",
   "description": "Reproducible Briefings in Bioinformatics Problem Solving Protocol release (v4.16.0) providing an offline single-variant triage CLI (triage_dmd_variant.py), a 6,725,799-SNV GRCh38 saturation atlas anchored to MANE Select NM_004006.3 / ENST00000357033.9, a REVEL-free structured web portal, 19-sheet open workbook, and rebuilt hg38 UCSC Track Hub (ucsc_v4_16, compiled via native bedToBigBed with embedded AutoSql and validated with UCSC hubCheck without warnings), Strict-98 missense benchmarking with all-predictor within-same-PDB concordance decomposition, exact tie-aware average precision, stratified and residue-clustered 95% CIs, 24-row per-PDB breakdown (9D58, 8YT8, 1EG4, 3UUN), 3-globular and 4-PDB macro-averages (Table 1 & Table S3), symmetric Strict-52, Strict-62 11-control LOO, LOVD>=2, and Pure LOVD-49 sensitivity analyses (Table S4 & Table S5), cross-model splicing threshold comparisons (OpenSpliceAI MANE-10kb vs Illumina SpliceAI and Pangolin; Table 2 & Table S6), AlphaMissense 76-allele isoform-anchoring and ClinGen 2025 PP3/BP4 calibration analysis (Table S8), in-frame deletion evaluation with archived 5-seed delEx44-45 inter-run reproducibility CSV (Table 3 & Tables S11-S14), Python 3.9+ MIT on-demand LOVD and REVEL fetchers, automated raw-data verification (verify_v4_16_all_claims_offline.py), and a de-identified 6-family clinical case illustration (Table S15).",
   "creators": [
     {

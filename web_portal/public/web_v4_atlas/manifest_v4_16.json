@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-24T20:57:41Z",
+  "generated_utc": "2026-12-24T21:08:15Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,10 +377,10 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-24T21:57:41+01:00 (MEZ)",
+  "generated_local": "2026-12-24T22:08:15+01:00 (MEZ)",
   "v4_16_publication_files": {
-    ".zenodo.json": "8b4bf060a55e7cee1c541d2e6d15adadbbac78621122fc95b2411c4ed3e6e36e",
-    "CITATION.cff": "18acfa96661cf8d08b06fd6b0aa5de5e680fb4a5bc416eb17c5615c1107626c3",
+    ".zenodo.json": "e644940e3415bc8114cf7e9e9e1ac828a9af43b5a9721d64f0da90db22c90018",
+    "CITATION.cff": "25d98e5b2b0db9234752a819e23f86a6dac2ffbd5478409b94a4a5b64e3771de",
     "LICENSE": "e793304757ed5cf192adbbdc8977f51b7e4af6348cdec4db088c3cc8086b9a6a",
     "LICENSE_CODE_MIT.txt": "b7b8f9d9b4984b76f5a1992776d7448f47d10219a42408e8b41375e90f27a482",
     "LICENSE_DATA_CC_BY_NC_4_0.txt": "4571db64134b5c0b0c48a1da68280d65fdbc7b7ded999100cba92f2d780d2814",

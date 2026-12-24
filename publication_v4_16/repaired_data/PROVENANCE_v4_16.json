@@ -1,7 +1,7 @@
 {
   "release_version": "v4.16",
-  "generated_utc": "2026-12-24T20:57:41Z",
-  "generated_mez": "2026-12-24T21:57:41+01:00",
+  "generated_utc": "2026-12-24T21:08:15Z",
+  "generated_mez": "2026-12-24T22:08:15+01:00",
   "corresponding_author": "Sebahattin Cirak, MD",
   "authors": [
     {
@@ -234,15 +234,15 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "80a842edb00bf235e641519fd558465b8598081e77acad025d38576cc8100bba",
+    "manifest_v4_16.json": "88920211ad8b03d590c00acc1a9ff1d638a50ea3cfaf479a1ac65f2d966c491f",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
   },
-  "updated_utc": "2026-12-24T20:57:41Z",
-  "updated_local": "2026-12-24T21:57:41+01:00 (MEZ)",
-  "portal_manifest_sha256": "80a842edb00bf235e641519fd558465b8598081e77acad025d38576cc8100bba",
+  "updated_utc": "2026-12-24T21:08:15Z",
+  "updated_local": "2026-12-24T22:08:15+01:00 (MEZ)",
+  "portal_manifest_sha256": "88920211ad8b03d590c00acc1a9ff1d638a50ea3cfaf479a1ac65f2d966c491f",
   "publication_v4_16_files": {
-    ".zenodo.json": "8b4bf060a55e7cee1c541d2e6d15adadbbac78621122fc95b2411c4ed3e6e36e",
-    "CITATION.cff": "18acfa96661cf8d08b06fd6b0aa5de5e680fb4a5bc416eb17c5615c1107626c3",
+    ".zenodo.json": "e644940e3415bc8114cf7e9e9e1ac828a9af43b5a9721d64f0da90db22c90018",
+    "CITATION.cff": "25d98e5b2b0db9234752a819e23f86a6dac2ffbd5478409b94a4a5b64e3771de",
     "LICENSE": "e793304757ed5cf192adbbdc8977f51b7e4af6348cdec4db088c3cc8086b9a6a",
     "LICENSE_CODE_MIT.txt": "b7b8f9d9b4984b76f5a1992776d7448f47d10219a42408e8b41375e90f27a482",
     "LICENSE_DATA_CC_BY_NC_4_0.txt": "4571db64134b5c0b0c48a1da68280d65fdbc7b7ded999100cba92f2d780d2814",
@@ -308,7 +308,7 @@
     "repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "repaired_data/high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "repaired_data/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "repaired_data/manifest_v4_16.json": "80a842edb00bf235e641519fd558465b8598081e77acad025d38576cc8100bba",
+    "repaired_data/manifest_v4_16.json": "88920211ad8b03d590c00acc1a9ff1d638a50ea3cfaf479a1ac65f2d966c491f",
     "repaired_data/pdb_renders_3d/1EG4_3d.png": "9d189b7e2bf9fe7c67c9a547622af951f391b5ed4bae08df15a3a56f52613905",
     "repaired_data/pdb_renders_3d/8YT8_3d.png": "1bf89fa6e4246c56c6279bea6923759d0bdd61c2c6a2af1a5ae24d4ee9018532",
     "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
