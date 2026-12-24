@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-24T06:29:54Z",
+  "generated_utc": "2026-12-24T06:33:12Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,7 +377,7 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-24T07:29:54+01:00 (MEZ)",
+  "generated_local": "2026-12-24T07:33:12+01:00 (MEZ)",
   "v4_16_publication_files": {
     ".zenodo.json": {
       "bytes": 6764,
