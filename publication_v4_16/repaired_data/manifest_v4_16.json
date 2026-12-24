@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-24T07:55:09Z",
+  "generated_utc": "2026-12-24T08:12:52Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,7 +377,7 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-24T08:55:09+01:00 (MEZ)",
+  "generated_local": "2026-12-24T09:12:52+01:00 (MEZ)",
   "v4_16_publication_files": {
     ".zenodo.json": {
       "bytes": 6764,
@@ -404,8 +404,8 @@
       "sha256": "f0ace2ea1b4df7381b20df3cce419ff29a37160fc1c145d5a0ad039bac12c833"
     },
     "README_PEER_REVIEW_v4_16.md": {
-      "bytes": 6555,
-      "sha256": "c9889a9b650d5360ed6cd12418f587cf1744cbdfe33fdff9ea8dd4dffff6eddb"
+      "bytes": 6640,
+      "sha256": "a6d5b8310cf22fb956fc83e06f4f4a7091e9051477370044dc4e9ab0918610ca"
     },
     "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": {
       "bytes": 6033,
@@ -584,32 +584,32 @@
       "sha256": "eb3607032bcbab546c1b755b2f6fb8f3656da7df06741126cece6c8af45d9dfb"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": {
-      "bytes": 144860,
-      "sha256": "c4e4a5748c79cc14c7243835b5189c6101ad8ca4cf5093b7a45d4e227cd0fae4"
+      "bytes": 144837,
+      "sha256": "6a0fbfdca1cbf9c8aa65ed28343a3f707b53cddb0bef18a53a77e8ddb7bb8bd2"
     },
     "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": {
-      "bytes": 3348,
-      "sha256": "1a55635fbc96f71e52c1cee119d7ed71efb0587b3df36cbef44a1b6e284386ab"
+      "bytes": 3291,
+      "sha256": "1dc5d3b17ff68d5ccdeb5e24021d6ed06e4dae2e5dcc1b3c41112eba9f76c7e3"
     },
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": {
       "bytes": 46169,
       "sha256": "805987206f90a2acbdefe5421528a7fe1d91cf3b4ed9f97f6a4dd520f71fc075"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": {
-      "bytes": 70025,
-      "sha256": "f7ffa2092d9ada614b49a33a0baf03bad0d007dc69beb9a76ce778df85dd69ff"
+      "bytes": 70022,
+      "sha256": "7ca53856fc846f2d60b28e7669a446c4283e97a54b87f76db5c77690f8a04eca"
     },
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": {
-      "bytes": 76166,
-      "sha256": "91d73957f2dafb0545223937fdec76f2f980bcc5ffce54cc072b92087c6c0c48"
+      "bytes": 76179,
+      "sha256": "7d23ea72ae8b7b1a8047363d3be75491bf23f44ca988d6febb712c83b482d235"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": {
-      "bytes": 54425,
-      "sha256": "80a75063577250fe827b9a747a9b1141ff18817b4b098177cb7e98c673dbd772"
+      "bytes": 54415,
+      "sha256": "4395db40bf50ad0852174a769063ea54b6f3b3dda24d373085fb03ebb2302272"
     },
     "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": {
-      "bytes": 41594,
-      "sha256": "e54d509140c0d092a166ed99119aafbc2ead9d52fa03bab744285088fef15fcb"
+      "bytes": 41561,
+      "sha256": "0a131ba49d2b9ead41d0494970dc201f2433388e32d0f1e3fd3b2bf98b993d2c"
     },
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": {
       "bytes": 1722,
@@ -668,12 +668,12 @@
       "sha256": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
     },
     "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": {
-      "bytes": 173119,
-      "sha256": "3b31565763e6277038a2a8c805f482b2f8ee66376eef5f885ae0ad3cc9318264"
+      "bytes": 173077,
+      "sha256": "7e021b33ce23fab67642e8ac4a25d6934b9b971bb59c9936bb1d7f8fde49acc7"
     },
     "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": {
-      "bytes": 156150,
-      "sha256": "f1186574b8c812b5881f38d29f5572915b1f75320a1deb674d1eb15dd9dd83b6"
+      "bytes": 156108,
+      "sha256": "f538aa1610abe185fbe50ed4c80edde1d4ac263679b0ff4607e30da2046ac7ac"
     },
     "tables/Table1_Missense_Benchmark_Summary_v4_16.csv": {
       "bytes": 3866,
@@ -712,8 +712,8 @@
       "sha256": "9fe77997d97f21f7dfdacdeeef4c0d69d85a5f3cfada5b2f2236e504ffa3c48f"
     },
     "tables/TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv": {
-      "bytes": 7737,
-      "sha256": "fe793e6ab2aa252c3fc5de3bd33fe183151db905c4eb7362d8604564c5ed0d42"
+      "bytes": 7711,
+      "sha256": "3259e04826788010ae6c9f742a1b046230a28c1741cdecf3fc4eea3ef9597411"
     },
     "tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv": {
       "bytes": 26816,
