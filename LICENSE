@@ -49,6 +49,6 @@ and third-party resources cleanly across component-specific licenses (see Table 
      all seven figures (Figs. 1 to 6 and Fig. S1), Tables S1 to S16, and all `ucsc_v4_16` Hub binaries
      (aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7);
      isolated in consolidated Table S17 (`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, 191 alleles;
-     two single-variant illustrative scores cited in the CC-BY-NC-4.0 manuscript prose cross-reference
-     Table S17), and reproducible via MIT script `fetch_revel_enst00000357033_v4_16.py`.
+     the single-variant illustrative score cited in the CC-BY-NC-4.0 manuscript prose, VAL_01 REVEL 0.865,
+     cross-references Table S17), and reproducible via MIT script `fetch_revel_enst00000357033_v4_16.py`.
    - AlphaMissense: CC-BY-4.0; ClinVar, phyloP100way, RCSB PDB: Public Domain / CC0 1.0.

@@ -8,7 +8,7 @@
 
 ---
 
-## Planned Release Locations (Kept Private Pending Final Permission & Verification Checks)
+## Planned Release Locations (Kept Private During Peer Review; Public Release Upon Publication)
 
 - **Source Repository (planned public release):** https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026
 - **Interactive Web Portal (planned public release; 100% REVEL-Free, 6.73M-SNV Static Shard Explorer & Mol* 3D Viewer):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/
@@ -31,7 +31,7 @@ python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31182786:T:C
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32849738:C:T   # c.176G>A (74.96757% -> Stage 3)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31261301:T:C   # uncached comparator flag
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (true GRCh38 REF is G; returns REFERENCE_NOT_CHECKED)
-python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # labelled non-REF mismatch test at same unindexed site (also returns REFERENCE_NOT_CHECKED)
+python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # labeled non-REF mismatch test at same unindexed site (also returns REFERENCE_NOT_CHECKED)
 
 # 4. Run true independent raw-data recomputation across Tables 1-3, S2-S17, Track3 JSON & CLI
 python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
@@ -94,5 +94,5 @@ cd web_portal && npm ci && npm run build
 - **Primary gnomAD v4.1 Allele Frequencies & XY Counts:** CC0 1.0 Public Domain Dedication (`LICENSE_GNOMAD_CC0_1_0.txt`, verified live against Broad Institute `terms.md`, subject to no-re-identification policy).
 - **Illumina SpliceAI:** Upstream code under PolyForm Strict License 1.0.0 (not redistributed); trained models and bundled 236-variant CLI cache (`spliceai_pangolin_cache_v4_16_NC.json`) under CC BY-NC 4.0 (academic/non-commercial use only).
 - **Leiden LOVD v3 DMD:** Curator copyright (Prof. Johan T. den Dunnen, LUMC). Bulk cache and raw third-party columns omitted pending written curator permission; `LOVD_DBID` pointers retained in `Table S2` and reproducible live via `fetch_lovd_dmd_pdb_v4_16.py`.
-- **REVEL (dbNSFP v4.8a):** Academic/non-commercial use only. Excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 publication figures (Figs. 1-6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), `Tables S1` to `S16`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/`. Consolidated exclusively in academic-NC `Table S17` (`191` alleles, including `VAL_01` `p.His3309Arg` and full Pejaver 2022 `BP4`/`PP3` tiers; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`), and reproducible on demand via `fetch_revel_enst00000357033_v4_16.py`.
-- **Retrospective Clinical Case Material (`Table S15`, `Figure 6`, and linked case labels in `Figures 1` and `3`):** De-identified summaries approved under University of Cologne Ethics `19-1269` for peer review; public repository redistribution of individual case material remains pending final institutional permission confirmation (`Table S16`, Row 11).
+- **REVEL (dbNSFP v4.8a):** Academic/non-commercial use only. Per-variant REVEL scores are excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 publication figures (Figs. 1-6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), `Tables S1` to `S16`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/` (aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7). Consolidated exclusively in academic-NC `Table S17` (`191` alleles, including `VAL_01` `p.His3309Arg` and full Pejaver 2022 `BP4`/`PP3` tiers; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`), and reproducible on demand via `fetch_revel_enst00000357033_v4_16.py`.
+- **Retrospective Clinical Case Material (`Table S15`, `Figure 6`, and linked case labels in `Figures 1` and `3`):** De-identified variant-level summaries (zero patient IDs, dates, pedigrees, or raw sequencing reads) covered by University of Cologne Ethics `19-1269` and written informed consent for pseudonymized academic publication and companion-repository release under CC-BY-NC-4.0 (`Table S16`, Row 11).

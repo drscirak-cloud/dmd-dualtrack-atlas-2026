@@ -25,7 +25,7 @@ python3 code_reproducibility/triage_dmd_variant.py chrX:31182786:T:C
 python3 code_reproducibility/triage_dmd_variant.py chrX:31261301:T:C
 python3 code_reproducibility/triage_dmd_variant.py chrX:31178784:G:A
 python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (true REF G; returns REFERENCE_NOT_CHECKED)
-python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:A:C   # labelled non-REF mismatch test at same unindexed site
+python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:A:C   # labeled non-REF mismatch test at same unindexed site
 
 # 3. Inspect Python 3.9+ MIT on-demand LOVD v3 (--dry-run: 142 valid IDs) and canonical REVEL fetchers
 python3 code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py \
