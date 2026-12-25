@@ -234,7 +234,7 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "596e0e84bfe7b77cf840d9c9017f250ce0b0531533d732cc2b7a21b5f816a6a0",
+    "manifest_v4_16.json": "2e31ae291a7b9637e983909b1b1871b7f24616d28634d65470c4121c666e3596",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0"
   },
   "updated_utc": "2026-12-24T22:52:50Z",
@@ -308,7 +308,7 @@
     "repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "repaired_data/high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "repaired_data/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "repaired_data/manifest_v4_16.json": "596e0e84bfe7b77cf840d9c9017f250ce0b0531533d732cc2b7a21b5f816a6a0",
+    "repaired_data/manifest_v4_16.json": "2e31ae291a7b9637e983909b1b1871b7f24616d28634d65470c4121c666e3596",
     "repaired_data/pdb_renders_3d/1EG4_3d.png": "9d189b7e2bf9fe7c67c9a547622af951f391b5ed4bae08df15a3a56f52613905",
     "repaired_data/pdb_renders_3d/8YT8_3d.png": "1bf89fa6e4246c56c6279bea6923759d0bdd61c2c6a2af1a5ae24d4ee9018532",
     "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
