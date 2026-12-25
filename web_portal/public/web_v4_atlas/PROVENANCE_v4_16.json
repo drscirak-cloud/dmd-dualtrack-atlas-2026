@@ -1,7 +1,7 @@
 {
   "release_version": "v4.16",
-  "generated_utc": "2026-12-25T19:18:00Z",
-  "generated_mez": "2026-12-25T20:18:00+01:00",
+  "generated_utc": "2026-12-25T20:02:48Z",
+  "generated_mez": "2026-12-25T21:02:48+01:00",
   "corresponding_author": "Sebahattin Cirak, MD",
   "authors": [
     {
@@ -234,13 +234,13 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "5ee8dff769712bea89f09fc42b2c7324bff0a9166b770dd02a36c93aaf787728",
+    "manifest_v4_16.json": "f66b1c808a310d7148e95ad61d71dba1014e821a40f6204b981e00878992f3d1",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0",
     "dmd_locus_builds_chromatin_verified_v4_16.json.gz": "c2797f3dbaec785ab65efb645f299d622ac5c3fcf27b43199194d660897ce7ee"
   },
-  "updated_utc": "2026-12-25T19:18:00Z",
-  "updated_local": "2026-12-25T20:18:00+01:00 (MEZ)",
-  "portal_manifest_sha256": "5ee8dff769712bea89f09fc42b2c7324bff0a9166b770dd02a36c93aaf787728",
+  "updated_utc": "2026-12-25T20:02:48Z",
+  "updated_local": "2026-12-25T21:02:48+01:00 (MEZ)",
+  "portal_manifest_sha256": "f66b1c808a310d7148e95ad61d71dba1014e821a40f6204b981e00878992f3d1",
   "publication_v4_16_files": {
     ".zenodo.json": "1a53fb315f965bf7649bf167fcc4d8cc9a3aa6530c5b01bd672aaf9e7d267a6d",
     "CITATION.cff": "d93eea8b460b8bb0a5a4150aba9d4b08473308addab25b1807c147522f160626",
@@ -298,8 +298,8 @@
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.pptx": "6aae7e9e74064285119cfa0a484712b317142e335b3fb8afbcc2de3a4371ee8f",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.svg": "56a121cbdc402bdb4a1f31e064d96e0d57b995f2b91d25a39a7c36bea58c17b5",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.tif": "1765303365fcfa0584f8eca8015dd98f2e3dd97bcd674fdcc199c816069c858f",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "46f317b86c51db3f0b8a96b173bfed7e0592d3137b60e63b1479b3c6b6d1e102",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "f1ab8d687cec7a7faf9deaf23b40368ac18bb8eababe7a1125098e3f7c4f4a98",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "a1f132227e885854505da4b4a9064628f275c2c7f0b290bcc69b4c74d5701892",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "b6a3224cfcb5e32abea3e6eb92ad6373e8c57f587c2fa74277e818bffda5e3da",
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": "7f8942f84f6cc459c8030bbc6752bf6e526ea751b7fc21246eee928bab543519",
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "7ce68305feb5859785bd6dd9e863a0ce08774776a54860ef358689c453ec6b58",
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "2d366d56eb6477de03937856ced210419a7fe805fc7376f2057ac0ece87e901f",
@@ -315,7 +315,7 @@
     "repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "repaired_data/high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "repaired_data/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "repaired_data/manifest_v4_16.json": "5ee8dff769712bea89f09fc42b2c7324bff0a9166b770dd02a36c93aaf787728",
+    "repaired_data/manifest_v4_16.json": "f66b1c808a310d7148e95ad61d71dba1014e821a40f6204b981e00878992f3d1",
     "repaired_data/pdb_renders_3d/1EG4_3d.png": "9d189b7e2bf9fe7c67c9a547622af951f391b5ed4bae08df15a3a56f52613905",
     "repaired_data/pdb_renders_3d/8YT8_3d.png": "1bf89fa6e4246c56c6279bea6923759d0bdd61c2c6a2af1a5ae24d4ee9018532",
     "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
@@ -360,6 +360,6 @@
     "ucsc_v4_16/hub.txt": "81d4c237ac17ede6b3a68aa6fa1fb99f0edc79db9ba32c249a98ff15a63b4932",
     "ucsc_v4_16/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58"
   },
-  "last_lock_revision_utc": "2026-12-25T19:18:00Z",
-  "last_lock_revision_note": "FINAL-STAGE-LOCK Cover Letter perfection & Option-1 post-5-reviewer release (2026-12-25): Upgraded Cover Letter to official Ulm University W3 Professorship & Research Lab letterhead (balanced 2-page layout, 0 sentences >35w, mean 23.8w, parens 0.31/s, 0 em-dashes, 0 banned AI terms, live-verified BiB EiC Prof. Shuangge Ma, explicit BiB authorship & no-overlap assurances, verbatim-aligned AI disclosure, full parity with 249w Abstract / 4,867w IMRaD / 6 main + 2 supp 600-DPI figs / 68 refs)."
+  "last_lock_revision_utc": "2026-12-25T20:02:48Z",
+  "last_lock_revision_note": "FINAL-STAGE-LOCK Flagship 1+1 Cover Letter release (2026-12-25): Official Ulm University W3 Professorship & Research Lab letterhead; self-contained 1-page signed executive editorial letter (269 body words, max 33w, 0 widows) plus Page 2 structured editorial declarations, funding, licensing/REVEL isolation, AI disclosure, and accompanying files appendix."
 }
