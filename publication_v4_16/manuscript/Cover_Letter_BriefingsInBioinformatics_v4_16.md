@@ -46,7 +46,7 @@ Component-level licenses and data provenance are detailed in Table S16. Original
 
 **Use of AI-assisted technologies**
 
-Large language model assistants were used under direct author supervision for Python scripting, automated checksum and numeric consistency checks, and language editing. No primary clinical or experimental data or images were created or altered by generative AI. The authors designed the study, independently verified all computations, tables, figures, and references against primary outputs, reviewed and approved the manuscript text, and assume full scientific responsibility for all content.
+Google Antigravity (version 2.43.1; Google DeepMind large language model assistant) was used under direct author supervision for Python scripting, automated checksum and numeric consistency checks, and language editing. No primary clinical or experimental data or images were created or altered by generative AI. The authors designed the study, independently verified all computations, tables, figures, and references against primary outputs, reviewed and approved the manuscript text, and assume full scientific responsibility for all content.
 
 **Accompanying submission files**
 

@@ -61,4 +61,4 @@ For backward traceability to frozen intermediate exports, selected table columns
 
 ## LLM Assistance Disclosure
 
-As disclosed in the manuscript Acknowledgements and Supplementary Note 6, large language model assistants were used under direct author supervision for Python workflow scripting, automated checksum and numeric consistency verification (`verify_v4_16_all_claims_offline.py`), and language editing. All computations, tables, figures, and references were independently verified by the authors against primary outputs.
+As disclosed in the manuscript Acknowledgments, Cover Letter, and Supplementary Note 6, Google Antigravity (version 2.43.1; Google DeepMind large language model assistant) was used under direct author supervision for Python workflow scripting, automated checksum and numeric consistency verification (`verify_v4_16_all_claims_offline.py`), and language editing. No primary clinical or experimental data or images were created or altered by generative AI. All computations, tables, figures, and references were independently verified by the authors against primary outputs.

@@ -1,7 +1,7 @@
 {
   "release_version": "v4.16",
-  "generated_utc": "2026-12-25T21:30:40Z",
-  "generated_mez": "2026-12-25T22:30:40+01:00",
+  "generated_utc": "2026-12-25T22:01:58Z",
+  "generated_mez": "2026-12-25T23:01:58+01:00",
   "corresponding_author": "Sebahattin Cirak, MD",
   "authors": [
     {
@@ -234,13 +234,13 @@
     "gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "manifest_v4_16.json": "540f7f41888626f5cd9a9387513f7bf656c26d6b58d5896ee44106b00c7f956d",
+    "manifest_v4_16.json": "e01815384807214a82fc567b3d5540b5461fc480b7addbd4618be47426af2f8f",
     "spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0",
     "dmd_locus_builds_chromatin_verified_v4_16.json.gz": "c2797f3dbaec785ab65efb645f299d622ac5c3fcf27b43199194d660897ce7ee"
   },
-  "updated_utc": "2026-12-25T21:30:40Z",
-  "updated_local": "2026-12-25T22:30:40+01:00 (MEZ)",
-  "portal_manifest_sha256": "540f7f41888626f5cd9a9387513f7bf656c26d6b58d5896ee44106b00c7f956d",
+  "updated_utc": "2026-12-25T22:01:58Z",
+  "updated_local": "2026-12-25T23:01:58+01:00 (MEZ)",
+  "portal_manifest_sha256": "e01815384807214a82fc567b3d5540b5461fc480b7addbd4618be47426af2f8f",
   "publication_v4_16_files": {
     ".zenodo.json": "1a53fb315f965bf7649bf167fcc4d8cc9a3aa6530c5b01bd672aaf9e7d267a6d",
     "CITATION.cff": "d93eea8b460b8bb0a5a4150aba9d4b08473308addab25b1807c147522f160626",
@@ -248,7 +248,7 @@
     "LICENSE_CODE_MIT.txt": "b7b8f9d9b4984b76f5a1992776d7448f47d10219a42408e8b41375e90f27a482",
     "LICENSE_DATA_CC_BY_NC_4_0.txt": "c4a503a64b3b69b1df390b82172ee2ffc61cddb31446fc57ecdaa79967025a99",
     "LICENSE_GNOMAD_CC0_1_0.txt": "f2721f694d21d764437f928d10b72be687de11d297e69a055f635394b2a614f7",
-    "README_PEER_REVIEW_v4_16.md": "1bce516f9f6e075cac856f4ef01eeb74774b6f302f8a7c6e644366d111970eb6",
+    "README_PEER_REVIEW_v4_16.md": "9a5d9f340c26140e420a35b28671c2e67c3577955fb5e9a1b4e6b6ac8659015e",
     "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": "237c80dfae6cef2905da465c96bc5ebd8c610beb63ba5efc11f60182a8e374f3",
     "code_reproducibility/fetch_revel_enst00000357033_v4_16.py": "3aaefdf48fee75dcf6dfd3799ba7b8ba3a9fc3e96d8a718bd07f7a3a88e92e2f",
     "code_reproducibility/generate_all_figures_v4_16.py": "508545a3abe1d8987f48f079132326ea6216802c1810695e1a9f41f4fc063013",
@@ -298,13 +298,13 @@
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.pptx": "d806b5e267b097d1cbe37bdd406f5e43cdd4c22b78012ab0d03b125f6e40df07",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.svg": "b9d9976d1d1d48f2b3bd6b99c0a8b2143996483d2c075fe90722197ed100f650",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.tif": "103316a555c3ef38cb5e07f969db276994408b0f69e1ed915085801e4066142a",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "e2d4de3f75b92fbf97a936ffcc4d012804573ffcee5e77eaea0516ab5454681e",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "2edecf2533b9f30514bb9062dc153ccfefc67ca707ff2e4145301387a106155b",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "aa7bf5ca8255681d0de339bd34f87996e278bf45528f83d9834920d400a9537e",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "8ec98ddda631411524f03251bf1d237755605f699e6425c8ab5136a459abfec2",
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": "7f8942f84f6cc459c8030bbc6752bf6e526ea751b7fc21246eee928bab543519",
-    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "c407c4109c7368d3ece258e4552c996ea617e8f85100de5f1babea04f3798752",
-    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "ac8a315b39d7a90f3b58f4049feb31034b0f83c1137a8a33f94fe30fee09f641",
-    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": "d79d5798320c8ddd75184b6de85bde6c9cd313e3ff9e4ca3a1028597f3999865",
-    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": "907a52e6193fdc79c42292e57770d25e2a800fed559f79ab770d1431e0c16cd7",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "4f23cf2a5a67ac2c1b83236a67b81768ceddab030ad618346c53754fb16a0c78",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "c8f51abd6a6f1c383d64c67763f29b53569cd14b87981495b83644a8f9333d68",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": "8e79ac9ccc8ef523064937eacc148458fa8a0e36d18b91e74beeccb873436996",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": "e0cdd97c3010ae9ce37bdb12657ecf38c1bde55a474598e832b8bcc9b313725c",
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": "04dd6369f00ca66e008732d8850eb19e395965668ccd62db50d3e3c544932aed",
     "repaired_data/Track3_Full_Evaluation_Results_v4_16_strict_precision.json": "5525b93efa84c0341c798684b7e4c5ccbd8e71797fa7c2c109ee4ce343b99696",
     "repaired_data/cds_33174_original_v4_16_CC_BY_NC.json.gz": "36eeee16b29dde1758d7a1a01d82b3fb2e5a1ea76efc791ec1fe4264126d3277",
@@ -315,7 +315,7 @@
     "repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz": "b22cd5e60ef03b2a83b3bdbf58f7905054f6dbbb6eb1cb5d0b450358729e0993",
     "repaired_data/high_splice_ge0p20_v4_16_CC_BY_NC.json.gz": "2ae3d00d56b8a114aff4fff8a69756a410f9a46beba10bc3dc6d36a0290ecf01",
     "repaired_data/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58",
-    "repaired_data/manifest_v4_16.json": "540f7f41888626f5cd9a9387513f7bf656c26d6b58d5896ee44106b00c7f956d",
+    "repaired_data/manifest_v4_16.json": "e01815384807214a82fc567b3d5540b5461fc480b7addbd4618be47426af2f8f",
     "repaired_data/pdb_renders_3d/1EG4_3d.png": "9d189b7e2bf9fe7c67c9a547622af951f391b5ed4bae08df15a3a56f52613905",
     "repaired_data/pdb_renders_3d/8YT8_3d.png": "1bf89fa6e4246c56c6279bea6923759d0bdd61c2c6a2af1a5ae24d4ee9018532",
     "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
@@ -360,6 +360,6 @@
     "ucsc_v4_16/hub.txt": "81d4c237ac17ede6b3a68aa6fa1fb99f0edc79db9ba32c249a98ff15a63b4932",
     "ucsc_v4_16/hubCheck_v4_16.log": "1b4525241dc147452cd4ba2c542993a7f5dffd4c4c652527ae34145138b74b58"
   },
-  "last_lock_revision_utc": "2026-12-25T21:30:40Z",
-  "last_lock_revision_note": "FINAL-STAGE-LOCK post-GitHub-audit statistical & coordinate finalization (2026-12-25): (1) Replaced 3-test post-hoc Holm with complete 5-test primary sensitivity family (ThermoMPNN vs gnomAD Holm p=0.0250, matched-90 shift Holm p=0.0250, Waldrop McNemar Holm p=0.0938 exploratory, within-template ThermoMPNN vs ESM1b Holm p=0.5404, primary deletion dBrier Holm p=0.5508); (2) Exact 1-based GRCh38 boundaries in Note 4 (Intron 44-55 chrX:31,507,454-32,216,915 -> 298/14; Exon 45-55 chrX:31,627,673-31,968,514 -> 156/10; Intron 60 chrX:31,348,635-31,444,480 -> 54); (3) Cover Letter distinguishes 134 modeled vs 10 primary / 14 relaxed-QC clinical junctions and clarifies reserved Zenodo DOI 10.5281/zenodo.25627577."
+  "last_lock_revision_utc": "2026-12-25T22:01:58Z",
+  "last_lock_revision_note": "FINAL-STAGE-LOCK OUP/BiB formal editorial compliance (2026-12-25): (1) Added explicit tool name and version (Google Antigravity version 2.43.1; Google DeepMind large language model assistant) and uniform no-synthetic-data/image statement across Manuscript Acknowledgments, Cover Letter Page 2, Supplementary Note 6, and README_PEER_REVIEW_v4_16.md per OUP Policy on AI Use & Disclosure; (2) Moved Funding section immediately after Acknowledgments and directly before References per Briefings in Bioinformatics guidelines (0 change to scientific main-text word count: 4,874 excl. / 4,981 incl. headings)."
 }

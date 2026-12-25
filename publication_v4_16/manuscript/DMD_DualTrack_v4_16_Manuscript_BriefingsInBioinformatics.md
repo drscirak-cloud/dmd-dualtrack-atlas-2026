@@ -198,10 +198,6 @@ Author Contributions
 
 Sebahattin Cirak: Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Supervision, Project Administration, and Funding Acquisition. Uğur Akpulat: Validation and Writing - Review & Editing. Özkan Özdemir: Data Curation, Investigation, Resources, and Writing - Review & Editing. Daniel Bamborschke: Data Curation, Investigation, Resources, and Writing - Review & Editing. Uluç Yiş: Investigation, Resources, and Writing - Review & Editing. Slavica Ostojić: Investigation, Resources, and Writing - Review & Editing. Holger Thiele: Data Curation, Resources, Software, and Writing - Review & Editing. Susanne Motameny: Data Curation, Resources, Software, Supervision, and Writing - Review & Editing.
 
-Funding
-
-This work was supported by the German Federal Ministry of Education and Research (BMBF), grant 01GL2407A, within the German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm. Sequencing and cohort generation in Cologne were supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) Emmy Noether Programme (CI 218/1-1) and grant CI 218/5-1 (SC). Additional sequencing support was provided by the West German Genome Center (WGGC), funded by the DFG (project number 407493903). The funders had no role in study design, data analysis, decision to publish, or manuscript preparation.
-
 Conflicts of Interest
 
 The authors declare no competing financial or non-financial interests.
@@ -226,7 +222,11 @@ Susanne Motameny, PhD, is head of NGS bioinformatics at the Cologne Center for G
 
 Acknowledgments
 
-The authors thank the Cologne Center for Genomics (CCG) and West German Genome Center (WGGC) team, the German Center for Child and Adolescent Health (DZKJ) team, Kerstin Becker, and Hülya-Sevcan Daimagüler for sequencing infrastructure and cohort support. We also thank the participating patients and their families. Large language model assistants were used under direct author supervision for Python scripting, automated checksum and numeric consistency checks, and language editing. The authors designed the study, independently verified all computations, tables, figures, and references against primary outputs, reviewed and approved the manuscript text, and assume full scientific responsibility for all content.
+The authors thank the Cologne Center for Genomics (CCG) and West German Genome Center (WGGC) team, the German Center for Child and Adolescent Health (DZKJ) team, Kerstin Becker, and Hülya-Sevcan Daimagüler for sequencing infrastructure and cohort support. We also thank the participating patients and their families. Google Antigravity (version 2.43.1; Google DeepMind large language model assistant) was used under direct author supervision for Python scripting, automated checksum and numeric consistency checks, and language editing. No primary clinical or experimental data or images were created or altered by generative AI. The authors designed the study, independently verified all computations, tables, figures, and references against primary outputs, reviewed and approved the manuscript text, and assume full scientific responsibility for all content.
+
+Funding
+
+This work was supported by the German Federal Ministry of Education and Research (BMBF), grant 01GL2407A, within the German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm. Sequencing and cohort generation in Cologne were supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) Emmy Noether Programme (CI 218/1-1) and grant CI 218/5-1 (SC). Additional sequencing support was provided by the West German Genome Center (WGGC), funded by the DFG (project number 407493903). The funders had no role in study design, data analysis, decision to publish, or manuscript preparation.
 
 References
 
