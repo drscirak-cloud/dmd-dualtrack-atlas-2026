@@ -58,8 +58,8 @@ numerical variant scores are archived under CC-BY-NC-4.0.
 -----------------------------------------------------------------------------
 REVEL scores (Ioannidis et al., Am J Hum Genet 2016; Liu et al., Genome Med 2020) are excluded
 completely from all structured open portal datasets (`index.js`, `cds_33174.json.gz`,
-`Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook [Tables 1-3 and S1-S16]), all seven
-figures (Figs. 1-6 and Fig. S1), Tables S1 to S16, and all UCSC Track Hub binaries (`ucsc_v4_16/`,
+`Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook [Tables 1-3 and S1-S16]), all eight
+figures (Figs. 1-6 and Figs. S1-S2), Tables S1 to S16, and all UCSC Track Hub binaries (`ucsc_v4_16/`,
 0/33,174 REVEL entries). Academic benchmark reference rows are consolidated in Table S17
 (`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, covering all 191 unique alleles with Pejaver
 et al. 2022 BP4/PP3 tiers; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook

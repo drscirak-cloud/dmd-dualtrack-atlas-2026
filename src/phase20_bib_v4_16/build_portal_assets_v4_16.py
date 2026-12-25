@@ -392,7 +392,7 @@ def refresh_portal_downloads() -> None:
     copies = [
         PUB / "manuscript" / "DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx",
         PUB / "manuscript" / "DMD_DualTrack_v4_16_Supplementary_Notes.docx",
-        PUB / "figures_450dpi" / "DMD_DualTrack_v4_16_All_Figures_450DPI.pptx",
+        PUB / "figures_600dpi" / "DMD_DualTrack_v4_16_All_Figures_600DPI.pptx",
         PUB / "tables" / "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx",
         ROOT / "src" / "phase20_bib_v4_16" / "fetch_lovd_dmd_pdb_v4_16.py",
         ROOT / "src" / "phase20_bib_v4_16" / "fetch_revel_enst00000357033_v4_16.py",
@@ -405,7 +405,7 @@ def refresh_portal_downloads() -> None:
         if "TableS17" in p.name or "REVEL" in p.name:
             continue
         copies.append(p)
-    for p in sorted((PUB / "figures_450dpi").glob("Fig*_v4_16.svg")):
+    for p in sorted((PUB / "figures_600dpi").glob("Fig*_v4_16.svg")):
         copies.append(p)
 
     for src in copies:
@@ -493,10 +493,10 @@ def build_and_audit_dist() -> None:
     for bad in ['"revel":', '"revel_score":', "Benigne_Vergleichskontrolle", "Ulm WES", "7 families", "838 dataset", "838 ", "-0.27168"]:
         assert bad not in t3_txt, f"Forbidden string `{bad}` in dist Track3 JSON!"
 
-    # 5. Verify dist/downloads/Fig5 SVG is 100% REVEL-score-free and shows +0.85
-    fig5_svg = (DIST_DIR / "downloads" / "Fig5_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.svg").read_text(encoding="utf-8")
-    assert "0.865" not in fig5_svg, "Numeric REVEL 0.865 leaked into Fig5 SVG!"
-    assert "REVEL 0.8" not in fig5_svg, "Numeric REVEL leaked into Fig5 SVG!"
+    # 5. Verify dist/downloads/Fig6 SVG is 100% REVEL-score-free
+    fig6_svg = (DIST_DIR / "downloads" / "Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.svg").read_text(encoding="utf-8")
+    assert "0.865" not in fig6_svg, "Numeric REVEL 0.865 leaked into Fig6 SVG!"
+    assert "REVEL 0.8" not in fig6_svg, "Numeric REVEL leaked into Fig6 SVG!"
 
     # 6. Verify Open Excel in dist/downloads has 19 sheets and ZERO TableS17
     import openpyxl

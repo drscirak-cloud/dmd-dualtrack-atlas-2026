@@ -25,7 +25,7 @@ and third-party resources cleanly across component-specific licenses (see Table 
    `high_splice_ge0p20_v4_16_CC_BY_NC.json.gz`), the structured REVEL-free web portal (`index.js`,
    `cds_33174.json.gz`, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, open tables & SVGs),
    the 19-sheet REVEL-free open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`),
-   the rebuilt REVEL-free UCSC Track Hub (`ucsc_v4_16/`, 0/33,174 REVEL entries), 450-DPI publication
+   the rebuilt REVEL-free UCSC Track Hub (`ucsc_v4_16/`, 0/33,174 REVEL entries), 600-DPI publication
    figures, manuscript text, and repository documentation.
 
 3. THIRD-PARTY RESOURCES & PUBLIC DOMAIN OVERLAYS -> Component Terms
@@ -46,7 +46,7 @@ and third-party resources cleanly across component-specific licenses (see Table 
    - REVEL (dbNSFP v4.8a): Academic / Non-Commercial Use Only; per-variant REVEL scores are
      excluded completely from all structured open portal datasets (`index.js`, `cds_33174.json.gz`,
      `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, 19-sheet open workbook),
-     all seven figures (Figs. 1 to 6 and Fig. S1), Tables S1 to S16, and all `ucsc_v4_16` Hub binaries
+     all eight figures (Figs. 1 to 6 and Figs. S1 to S2), Tables S1 to S16, and all `ucsc_v4_16` Hub binaries
      (aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7);
      isolated in consolidated Table S17 (`TableS17_REVEL_Reference_Scores_NC_v4_16.csv`, 191 alleles;
      the single-variant illustrative score cited in the CC-BY-NC-4.0 manuscript prose, VAL_01 REVEL 0.865,

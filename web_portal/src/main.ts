@@ -1041,7 +1041,7 @@ function renderMethods(): string {
       <h1>Methods, Provenance &amp; Download Center (v4.16)</h1>
       <p class="lead">
         Complete open download package for the <code>v4.16</code> <em>Briefings in Bioinformatics</em> Problem Solving Protocol:
-        manuscript and supplementary notes, 450-DPI editable figures, 19 REVEL-free open tables (CSV + 19-sheet Open Excel),
+        manuscript and supplementary notes, 600-DPI editable figures, 19 REVEL-free open tables (CSV + 19-sheet Open Excel),
         offline triage CLI, MIT on-demand LOVD and REVEL fetchers, and component-licensed data bundles.
         Consolidated academic non-commercial REVEL references (<code>Table S17</code>, 191 alleles) are archived in the Zenodo/peer-review bundle and reproducible live via <code>fetch_revel_enst00000357033_v4_16.py</code>.
       </p>
@@ -1052,7 +1052,7 @@ function renderMethods(): string {
         <h2>Direct Downloads (v4.16 Manuscript, CLI, Figures, Open Tables &amp; Component-Licensed Data)</h2>
         <div style="display:flex;flex-direction:column;gap:0.5rem;">
           <a class="btn btn-primary" href="./downloads/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx" download>Manuscript v4.16 - Briefings in Bioinformatics (Word .docx)</a>
-          <a class="btn btn-primary" href="./downloads/DMD_DualTrack_v4_16_All_Figures_450DPI.pptx" download>All 6 Publication Figures v4.16 (Editable 450-DPI PowerPoint .pptx)</a>
+          <a class="btn btn-primary" href="./downloads/DMD_DualTrack_v4_16_All_Figures_600DPI.pptx" download>All 8 Publication Figures v4.16 (Editable 600-DPI PowerPoint .pptx)</a>
           <a class="btn btn-secondary" href="./downloads/DMD_DualTrack_v4_16_Supplementary_Notes.docx" download>Supplementary Notes 1-6 &amp; Legends v4.16 (Word .docx)</a>
           <a class="btn btn-secondary" href="./downloads/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx" download>All 19 Open Main &amp; Supplementary Tables v4.16 (REVEL-Free Excel .xlsx)</a>
           <a class="btn btn-secondary" href="./downloads/DMD_v4_16_Offline_CLI_NC.zip" download>Offline Triage CLI with Bundled Data (ZIP, academic use only)</a>
@@ -1091,6 +1091,7 @@ function renderMethods(): string {
           <a class="btn btn-ghost" href="./downloads/Fig5_Compact_InFrame_Deletion_Methodological_Evaluation_v4_16.svg" download>Fig 5 v4.16 (.svg)</a>
           <a class="btn btn-ghost" href="./downloads/Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16.svg" download>Fig 6 v4.16 (.svg)</a>
           <a class="btn btn-ghost" href="./downloads/FigS1_Expanded_Sensitivity_and_Biopsy_Descriptive_v4_16.svg" download>Fig S1 v4.16 (.svg)</a>
+          <a class="btn btn-ghost" href="./downloads/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.svg" download>Fig S2 v4.16 (.svg)</a>
         </div>
       </article>
 

@@ -32,7 +32,7 @@ python3 code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py \
   --table-s2 tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
 python3 code_reproducibility/fetch_revel_enst00000357033_v4_16.py --help
 
-# 4. Regenerate all 7 publication figures (Figs. 1-6 and Fig. S1; 450-DPI PNG/TIFF/PDF/SVG/PPTX) from primary CSV/JSON tables
+# 4. Regenerate all 8 publication figures (Figs. 1-6 and Figs. S1-S2; 600-DPI PNG/TIFF/PDF/SVG/PPTX) from primary CSV/JSON tables
 python3 code_reproducibility/generate_all_figures_v4_16.py
 ```
 
@@ -48,11 +48,11 @@ python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py
 ## License Architecture (`Table S16`)
 
 - Original Python code, CLI, figure, verification, and fetcher scripts: MIT License (`LICENSE_CODE_MIT.txt`)
-- Derived atlas outputs, 100%-REVEL-free web portal, 19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (`ucsc_v4_16/`), all 7 figures (Figs. 1-6 and Fig. S1), and manuscript: CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`)
+- Derived atlas outputs, 100%-REVEL-free web portal, 19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (`ucsc_v4_16/`), all 8 figures (Figs. 1-6 and Figs. S1-S2; 600 DPI), and manuscript: CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`)
 - Primary gnomAD v4.1 coding overlay (`repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz`): CC0 1.0 (`LICENSE_GNOMAD_CC0_1_0.txt`)
 - Illumina SpliceAI CLI cache (`repaired_data/spliceai_pangolin_cache_v4_16_NC.json`): CC BY-NC 4.0 (upstream SpliceAI source code PolyForm Strict 1.0.0 not redistributed)
 - Leiden LOVD v3 bulk cache omitted pending written curator permission; reproducible via `code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py`
-- Per-variant REVEL scores (academic non-commercial use) are excluded completely from all structured open portal datasets (`web_portal/dist/`), all 7 figures (Figs. 1 to 6 and Fig. S1), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), Tables S1 to S16, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/` (`0/33,174`), consolidated exclusively in academic-NC `tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv` (`191` alleles; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`; aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7, and the single-variant illustrative score cited in prose (VAL_01, REVEL 0.865) cross-references Table S17).
+- Per-variant REVEL scores (academic non-commercial use) are excluded completely from all structured open portal datasets (`web_portal/dist/`), all 8 figures (Figs. 1 to 6 and Figs. S1 to S2), the 19-sheet open workbook (`DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx`, Tables 1-3 and S1-S16), Tables S1 to S16, `Track3_Full_Evaluation_Results_v4_16_strict_precision.json`, and `ucsc_v4_16/` (`0/33,174`), consolidated exclusively in academic-NC `tables/TableS17_REVEL_Reference_Scores_NC_v4_16.csv` (`191` alleles; also bundled as Sheet 20 in the 20-sheet academic-NC review workbook `DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx`; aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7, and the single-variant illustrative score cited in prose (VAL_01, REVEL 0.865) cross-references Table S17).
 - Retrospective clinical case summaries (`Table S15`, `Figure 6`, and linked case labels in `Figures 1` and `3`; University of Cologne Ethics `19-1269`): de-identified variant-level summaries (zero patient IDs, dates, pedigrees, or raw sequencing reads) covered by Ethics `19-1269` and written informed consent for pseudonymized academic publication and companion-repository release under CC-BY-NC-4.0 (`Table S16`, Row 11).
 
 ## Legacy Column and Key Concordance

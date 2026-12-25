@@ -139,7 +139,7 @@ python3 code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py \\
   --table-s2 tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
 python3 code_reproducibility/fetch_revel_enst00000357033_v4_16.py --help
 
-# 5. Regenerate all 6 publication figures (450-DPI PNG/PDF/SVG/PPTX) and lint manuscripts
+# 5. Regenerate all 8 publication figures (600-DPI PNG/TIFF/PDF/SVG/PPTX) and lint manuscripts
 python3 code_reproducibility/generate_all_figures_v4_16.py
 python3 code_reproducibility/lint_and_export_manuscript_docx_v4_16.py
 ```
@@ -326,7 +326,7 @@ def build_three_zips() -> dict[str, Path]:
 
     # ZIP 1: Clean BiB Initial Submission Package (excludes internal Response_to_Panel & draft LOVD email!)
     z1_entries = list(licenses_and_meta)
-    for sub in ("manuscript", "tables", "figures_450dpi"):
+    for sub in ("manuscript", "tables", "figures_600dpi"):
         for p in sorted((PUB / sub).rglob("*")):
             if p.is_file() and p.name != ".DS_Store":
                 assert "Response_to_Panel" not in p.name and "LOVD_Curator_Permission_Email" not in p.name, (
@@ -357,7 +357,7 @@ def build_three_zips() -> dict[str, Path]:
             "src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py",
         ),
     ]
-    for sub in ("manuscript", "tables", "figures_450dpi", "repaired_data", "ucsc_v4_16", "code_reproducibility"):
+    for sub in ("manuscript", "tables", "figures_600dpi", "repaired_data", "ucsc_v4_16", "code_reproducibility"):
         for p in sorted((PUB / sub).rglob("*")):
             if p.is_file() and p.name != ".DS_Store":
                 z3_entries.append((p, str(p.relative_to(PUB))))
@@ -390,7 +390,7 @@ def build_three_zips() -> dict[str, Path]:
         b"python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py\n"
         b"```\n\n"
         b"All bundled files are copied directly from the canonical `publication_v4_16/` release and frozen `v3.2.x` Track 3 inputs.\n"
-        b"The full manuscript, 450-DPI figures, UCSC Track Hub, and static web portal are packaged separately.\n"
+        b"The full manuscript, 600-DPI figures, UCSC Track Hub, and static web portal are packaged separately.\n"
     )
     z4_entries: list[tuple[Path, str]] = [
         (PUB / f, f)
@@ -534,7 +534,7 @@ def run_live_quadruple_smoke_test(peer_review_zip: Path) -> None:
         run_cmd(["python3", "code_reproducibility/fetch_revel_enst00000357033_v4_16.py", "--help"], smoke_dir, "Smoke 3g: REVEL fetcher --help")
         print("  [SMOKE PASS 3] System Python 3.9 CLI (demo + lowercase + c.9225-285A>G + nonsense/stop_lost/start_lost + REF mismatch/eq + non-coding gnomAD + indel) + LOVD --dry-run (142 IDs) + REVEL --help Exit 0!")
 
-        # Check 4: Regenerate all 6 450-DPI figures + run manuscript linter
+        # Check 4: Regenerate all 8 600-DPI figures + run manuscript linter
         run_cmd(
             [
                 "uv", "run", "--offline",
@@ -553,7 +553,7 @@ def run_live_quadruple_smoke_test(peer_review_zip: Path) -> None:
             smoke_dir,
             "Smoke 4b: lint_and_export_manuscript_docx_v4_16.py",
         )
-        print("  [SMOKE PASS 4] Figure regeneration (6 figures 450-DPI, 0 hardcoded arrays) + manuscript linter passed 100% in /tmp!")
+        print("  [SMOKE PASS 4] Figure regeneration (8 figures 600-DPI, 0 hardcoded arrays) + manuscript linter passed 100% in /tmp!")
     finally:
         shutil.rmtree(smoke_dir, ignore_errors=True)
         assert not smoke_dir.exists(), f"Failed to clean smoke dir: {smoke_dir}"

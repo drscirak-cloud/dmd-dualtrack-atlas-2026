@@ -90,7 +90,7 @@ cd web_portal && npm ci && npm run build
 ## Component Licensing Architecture (Table S16)
 
 - **Original Source Code & Scripts (`src/`, `code_reproducibility/`, `web_portal/src/`):** MIT License (`LICENSE_CODE_MIT.txt`). Zero GPL-3.0 or PolyForm source code is redistributed.
-- **Original Derived Atlas Outputs, 100%-REVEL-Free Web Portal (`web_portal/dist/`), 19-Sheet Open Workbook (Tables 1-3 and S1-S16), REVEL-Free UCSC Hub (`ucsc_v4_16/`), All 7 Figures (Figs. 1-6 and Fig. S1) & Manuscript:** CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
+- **Original Derived Atlas Outputs, 100%-REVEL-Free Web Portal (`web_portal/dist/`), 19-Sheet Open Workbook (Tables 1-3 and S1-S16), REVEL-Free UCSC Hub (`ucsc_v4_16/`), All 8 Figures (Figs. 1-6 and Figs. S1-S2; 600 DPI) & Manuscript:** CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`).
 - **Primary gnomAD v4.1 Allele Frequencies & XY Counts:** CC0 1.0 Public Domain Dedication (`LICENSE_GNOMAD_CC0_1_0.txt`, verified live against Broad Institute `terms.md`, subject to no-re-identification policy).
 - **Illumina SpliceAI:** Upstream code under PolyForm Strict License 1.0.0 (not redistributed); trained models and bundled 236-variant CLI cache (`spliceai_pangolin_cache_v4_16_NC.json`) under CC BY-NC 4.0 (academic/non-commercial use only).
 - **Leiden LOVD v3 DMD:** Curator copyright (Prof. Johan T. den Dunnen, LUMC). Bulk cache and raw third-party columns omitted pending written curator permission; `LOVD_DBID` pointers retained in `Table S2` and reproducible live via `fetch_lovd_dmd_pdb_v4_16.py`.
