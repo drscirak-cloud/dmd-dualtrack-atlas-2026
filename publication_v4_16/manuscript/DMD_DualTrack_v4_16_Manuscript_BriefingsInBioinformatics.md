@@ -1,4 +1,4 @@
-# Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas
+Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas
 
 Article Type: Problem Solving Protocol (Briefings in Bioinformatics)
 
@@ -34,33 +34,33 @@ Correspondence: Sebahattin Cirak, MD, Division of Neuropediatrics, Metabolics an
 
 Licensing: Source code under MIT License; original derived atlas outputs, REVEL-free structured open web portal, 19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (ucsc_v4_16/), all eight figures, and manuscript under CC-BY-NC-4.0; gnomAD v4.1 primary allele-frequency overlay under CC0 1.0; Illumina SpliceAI models and CLI cache under CC BY-NC 4.0 (source PolyForm Strict 1.0.0).
 
-## Abstract
+Abstract
 
 Background: Classifying non-truncating rare coding and deep-intronic DMD variants outside reading-frame deletions remains a diagnostic challenge in Duchenne and Becker muscular dystrophy. On full-length canonical muscle isoform Dp427m (NM_004006.3), pathogenicity arises from cryptic splicing, misfolding, or disrupted zinc binding and F-actin, beta-dystroglycan, or sarcoglycan interactions.
 
 Methods: To address this challenge, we built a local triage tool and 6,725,799-SNV Dp427m atlas (ENST00000357033.9) integrating 3D stability, zinc flags, and splicing biology. We evaluated apo ThermoMPNN, ESM1b, AlphaMissense, and REVEL on 98 ClinVar/LOVD alleles, audited OpenSpliceAI vs. SpliceAI and Pangolin on RNA variants, modeled 134 deletions, and screened 792 clinical datasets.
 
-Results: Matching 90 alleles within templates shifted apo ThermoMPNN vs. ESM1b concordance from -0.063 pooled to +0.052 (shift +0.115, p = 0.0054; within-template p = 0.270; ZZ-dependent). Apo ThermoMPNN reached 0.940 vs. 0.775 for gnomAD absence (p = 0.0050) and 0.958 for AlphaMissense, scoring 0.970 in actin-binding domain 1 vs. 0.481 in WW-EF. Zinc flags recovered five benchmark-positive cysteines below cutoff. At 0.20, OpenSpliceAI detected 6/13 RNA-validated intronic variants vs. 12/13 for SpliceAI and Pangolin (p = 0.031). Scoring AlphaMissense on Dp427m prevented cross-isoform inflation in 36/76 alleles and nine PP3/BP4 shifts (seven benign, two likely pathogenic). Equal-junction deletion models did not outperform an intercept-only prior; screening illustrated six families.
+Results: Matching 90 alleles within templates shifted apo ThermoMPNN vs. ESM1b concordance from -0.063 pooled to +0.052 (shift +0.115, p = 0.0054; within-template p = 0.270; ZZ-dependent). Apo ThermoMPNN reached 0.940 vs. 0.775 for gnomAD absence (p = 0.0050) and 0.958 for AlphaMissense, scoring 0.970 in actin-binding domain 1 vs. 0.481 in WW-EF. Zinc flags recovered five benchmark-positive alleles below P75. At 0.20, OpenSpliceAI detected 6/13 RNA-validated intronic variants vs. 12/13 for SpliceAI and Pangolin (p = 0.031). Scoring AlphaMissense on Dp427m prevented cross-isoform inflation in 36/76 alleles and nine PP3/BP4 shifts (seven benign, two likely pathogenic). AlphaFold2 ΔSASA did not improve primary deletion Brier scores; screening illustrated six families.
 
 Conclusions: Independent per-variant predictor runs hide four silent errors: cross-template pooling bias, unmodeled zinc cofactors, cross-isoform maxima, and divergent splicing cutoffs. Locking variants to Dp427m in a template-gated atlas with cross-model splicing checks exposes each error and assigns mechanism-based DMD evidence.
 
-## Keywords
+Keywords
 
 Duchenne muscular dystrophy; DMD; within-template structural concordance; splicing threshold comparison; saturation mutagenesis atlas; OpenSpliceAI
 
-## Key Points
+Key Points
 
 Matching 90 alleles within templates shifted apo ThermoMPNN vs. ESM1b from -0.063 pooled to +0.052 (shift +0.115, 95% CI +0.036 to +0.201, Holm p = 0.015; within-template p = 0.270); omitting ZZ template 8YT8 ended the reversal, and percentile normalization preserved the pooled gap.
 
-Apo ThermoMPNN reached 0.970 on ABD1 (9D58) vs. 0.764 on non-9D58 pairs and 0.481 on WW-EF template 1EG4 (three LOVD-only P/LP alleles); categorical zinc flagging recovered five benchmark-positive cysteines below P75 while improving 1 of 501 within-template pairs.
+Apo ThermoMPNN reached 0.970 on ABD1 (9D58) vs. 0.764 on non-9D58 pairs and 0.481 on WW-EF template 1EG4 (three LOVD-only P/LP alleles); categorical zinc flagging recovered five benchmark-positive alleles below P75 while improving 1 of 501 within-template pairs.
 
 At 0.20, OpenSpliceAI MANE-10kb detected 6 of 13 muscle-RNA intronic variants vs. 12 of 13 for Illumina SpliceAI and Pangolin (exact McNemar p = 0.031, Holm p = 0.031), requiring cross-model checks on negative calls.
 
-Canonical muscle Dp427m anchoring prevented 36 of 76 AlphaMissense elevations, three developer-tier shifts, and nine ClinGen 2025 calibrated PP3/BP4 shifts (seven benign, two likely pathogenic), while AlphaFold2 deletion modeling added no Brier gain.
+Canonical muscle Dp427m anchoring prevented 36 of 76 AlphaMissense elevations, three developer-tier shifts, and nine ClinGen 2025 calibrated PP3/BP4 shifts (seven benign, two likely pathogenic), while AlphaFold2 ΔSASA added no primary Brier gain.
 
 A locally executable Python 3.9+ triage CLI, 6.73-million-SNV atlas, and REVEL-free UCSC hub expose template gating, zinc flags, cache coverage, and parallel ACMG/AMP plus Stepwise ABC context for auditable triage.
 
-## Introduction
+Introduction
 
 Pathogenic DMD variants cause Duchenne muscular dystrophy (DMD) and milder Becker muscular dystrophy (BMD) [1]. Reading-frame rules classify most multi-exon deletions, whereas clinical severity and biopsy dystrophin levels vary widely among internal in-frame rod deletions and modifiers [1-10]. Sequencing also detects non-truncating rare coding and deep-intronic pseudoexon variants outside reading-frame rules. Interpreting the 2.24 Mb DMD locus on full-length canonical muscle isoform Dp427m (NM_004006.3; 79 exons, 3,685 amino acids) requires separating cryptic splicing, misfolding [11,12], and disrupted zinc binding [13] or F-actin, beta-dystroglycan, and sarcoglycan interactions.
 
@@ -68,9 +68,9 @@ Running predictors independently across multi-domain genes hides four error mode
 
 To test whether unified anchoring exposes these pitfalls, we built a locally executable command-line interface (CLI) tool (Fig. 1A) and 6,725,799-SNV GRCh38 atlas on Dp427m (Supplementary Note 1). Anchored to Matched Annotation from NCBI and EMBL-EBI (MANE) Select NM_004006.3 / ENST00000357033.9, this template-gated framework integrates 3D stability, zinc flags, and cross-model splicing checks. We merged public ClinVar and Leiden Open Variation Database (LOVD) v3 alleles [21,22] across six masked Protein Data Bank (PDB) templates covering F-actin, rod, beta-dystroglycan, and zinc-finger (ZZ)-sarcoglycan interfaces (Fig. 1B) [23-28]. We benchmarked apo ThermoMPNN [29], zinc flags [13], ESM1b [30], AlphaMissense [31], and REVEL [32,33] vs. gnomAD absence [34] using within-template concordance and provenance controls. We also audited OpenSpliceAI MANE-10kb [19] vs. Illumina SpliceAI [17] and Pangolin [35] on ClinVar, muscle RNA [36-40], and minigenes [41,42], modeled internal deletions with AlphaFold2 [43-45], and screened 792 datasets.
 
-## Results
+Results
 
-### Restricting comparisons to variants on the same structural template reversed the ranking of apo ThermoMPNN and ESM1b
+Restricting comparisons to variants on the same structural template reversed the ranking of apo ThermoMPNN and ESM1b
 
 The initial ClinVar panel comprised 77 non-conflicting ≥ 1-star missense alleles: 13 pathogenic or likely pathogenic (P/LP) and 64 benign or likely benign (B/LB) variants (Table S1). On the 49-allele structure subset, absence of matched gnomAD v4.1 coding records alone reached AUC 0.925, rising to 0.930 overall.
 
@@ -88,13 +88,13 @@ We next tested whether provenance, population frequency, or variant-level filter
 
 In ClinVar-only Narrow-47 (61 pairs), ThermoMPNN reached 0.984 within templates vs. ESM1b 0.967, REVEL 0.951, and gnomAD 0.836, whereas pooled AUCs inverted against gnomAD (Table S4). Among 62 gnomAD-absent Strict-98 alleles, within-template ThermoMPNN reached 0.944 vs. ESM1b 0.908 over 196 pairs, whereas pooled AUCs inverted to 0.831 vs. 0.920 (Fig. 2A). Leave-one-control-out, symmetric filtering, multi-report, splicing-exclusion, and Pure LOVD-49 sensitivity checks appear in Fig. S1A, Tables S4 and S5, and Supplementary Note 2.
 
-### Zinc-ligand loss reveals an apo blind spot with cross-template AUC inflation
+Zinc-ligand loss reveals an apo blind spot with cross-template AUC inflation
 
 Apo ThermoMPNN strips heteroatoms and partners, scoring ClinVar likely pathogenic p.Cys3313Phe at -0.30 kcal/mol at tetrahedral Zn2+ site E:3401 of ZZ cryogenic electron microscopy (cryo-EM) structure 8YT8 [13,28]. Experimental Zn2+-S bonds measure 2.32 to 2.33 Å, and six positive or conflicting ZZ sites in 8YT8 contact sarcoglycan or beta-dystroglycan within 2.64 to 4.28 Å. Two exceed P75, His3309 and Pro3320, whereas four fall below P75 (Table S2). In Broad-133, eight non-splicing positives, six in Strict-98, hit Cys3313, Cys3337, or Cys3340 with zero benign or gnomAD alleles, alongside two conflicting alleles including splice-positive p.Cys3313Gly at OpenSpliceAI 0.994 (Fig. 1E; Fig. 2B). Non-splicing zinc-ligand alleles showed modest apo ΔΔG from -0.30 to +0.93 kcal/mol, median +0.44 vs. +2.13 kcal/mol for non-zinc positives (Fig. 2B).
 
 Comparing categorical zinc flagging, an exploratory +10 kcal/mol rank offset, within vs. between templates separated single-variant triage from pooled benchmarking (Table 1; Table S3; Fig. 2C). Zinc flagging captured five Strict-98 positives below P75: two ClinVar P/LP, one VUS, and two LOVD-only (Table S2). Even so, it improved only 1 of 501 within-template pairs, 0.940 to 0.942, p = 1.000. Over 2,385 Strict-98 pairs, the bonus raised pooled AUC from 0.847 to 0.890 via 102 gained pairs, 101 crossing templates, with allele-level p = 0.0024 and residue-clustered 95% CI 0.000 to +0.106, p = 0.096. Broad-133 showed the same split: +0.036 pooled, allele-level p = 0.0002, residue-clustered interval spanning zero, with 152 cross-template vs. 1 of 958 within-template pairs (Table S3).
 
-### Cross-model splicing comparisons identify cryptic-gain misses in OpenSpliceAI
+Cross-model splicing comparisons identify cryptic-gain misses in OpenSpliceAI
 
 We evaluated three splicing models in four configurations at 0.20 [18]: OpenSpliceAI MANE-10kb, unmasked SpliceAI m0, masked SpliceAI m1, and unmasked Pangolin m0 (Table 2; Fig. 3A). In 77 ClinVar missense alleles, all four models flagged the same 5 of 13 P/LP alleles, 38.5%, and 0 of 64 B/LB controls, with OpenSpliceAI vs. SpliceAI m0 P/LP Spearman ρ = 0.872. Four were exon-interior variants c.9560A>G [40] and c.1351G>T [39] or exon-end -1G substitutions c.6614G>T and c.6290G>T. The fifth, Exon 11 c.1310C>G encoding p.Ala437Gly at 0.797 to 0.965, was reported clinically [46] and creates a 26-nt deletion donor [41]. Splicing triage prevented misapplying benign evidence (BP4) [47] from AlphaMissense 0.161 and low REVEL. In 105 strict 5-PDB alleles, SpliceAI flagged one extra P/LP allele, c.358G>T, excluded in Strict-97, with zero B/LB hits, while Broad-131 also excluded c.92A>G (Table 2; Table S4).
 
@@ -104,17 +104,17 @@ Both exact McNemar comparisons shared the same six discordant cryptic gains, thr
 
 In 38 SpliceAI-selected HEK293T minigenes reported in a 2024 preprint [41] and an accepted peer-reviewed study [42] (counted once; four overlapping ClinVar-77), OpenSpliceAI flagged 32 of 35 positive constructs, or 91.4% (95% CI 76.9% to 98.2%; Fig. 3A-B; Table S6). At 0.20, OpenSpliceAI missed three positives, recovering two at 0.10, while comparators flagged all 35 (Table S6). On three minigene-negative variants, OpenSpliceAI scored 0.006 to 0.030, flagging 0 of 3, whereas SpliceAI flagged all three by design and Pangolin flagged one (Table 2). Pre-selected negative controls quantify inter-model discordance under construct guidelines [20].
 
-### Full-locus saturation atlas, isoform anchoring, biophysical comparison, and command-line triage
+Full-locus saturation atlas, isoform anchoring, biophysical comparison, and command-line triage
 
 An open GRCh38 atlas spans 6,725,799 SNVs over the 2,241,933 bp minus-strand DMD locus from chrX:31,097,677 to 33,339,609 (Fig. 4A; Table S7; Supplementary Note 4). It covers 6,276,984 MANE Select SNVs over 2,092,328 bp vs. 6,276,987 in the accepted gene-wide screen [42], a three-SNV 1 bp span difference, plus 384,180 5'-upstream and 64,635 3'-downstream SNVs. Among 33,174 coding SNVs, AlphaMissense covered all 24,447 missense SNVs, whereas ESM1b covered 24,442 missense and nine start-loss SNVs, omitting five Arg2937 SNVs. Structural layers add 5,192 masked ThermoMPNN scores across 782 residues, 21.2% of Dp427m, omitting spectrin repeats SR2-SR23 including the SR16-17 neuronal nitric oxide synthase (nNOS) site, hinges, and C-terminal syntrophin and alpha-dystrobrevin coils. Exploratory 1DXX adds 36 edge SNVs gated out of P75, and mismatch sites C10S, C188S, and Gln2937 at gnomAD allele frequency 0.923 are masked (Fig. 4A). To assess cross-build coordinate portability, alignment of NM_004006.3 across GRCh37, GRCh38, and T2T-CHM13v2.0 [48] confirmed identical lengths across all 79 canonical exons (Fig. S2A, E). Between GRCh38 and T2T-CHM13v2.0, 50 of 78 introns diverged by 1,423 bp cumulatively, net -33 bp, led by Intron 2 at +400 bp and Intron 1 at -290 bp. Deep-intronic migration to T2T-CHM13v2.0 therefore requires chain-based liftover or native rescoring instead of a fixed offset.
 
 Scoring AlphaMissense on canonical muscle Dp427m (ENST00000357033.9) prevented cross-isoform inflation (Table S8; Fig. 4B). Among 76 paired myvariant.info alleles, 36 of 76, 47.4%, rose by > 0.0005 under cross-isoform maxima, with median increase +0.008 among elevated alleles and maximum +0.228, shifting three benign controls across developer tiers (Table S8). Under ClinGen 2025 PP3/BP4 calibrations [49], those three remain indeterminate, whereas nine others shifted calibrated tiers, comprising two likely pathogenic alleles and seven benign controls (Supplementary Note 4). Even on ENST00000357033.9, 3 of 45 Strict-98 B/LB controls in AlphaMissense and 11 of 45 in ESM1b triggered genome-wide PP3 without DMD-specific calibration. Non-muscle isoforms Dp427c/p, Dp260, Dp140, Dp116, Dp71, and Dp40 [50], alternative first exons, Exons 71 and 78 splicing [50,51], and the Exon-5 internal ribosome entry site [52] lie outside MANE models.
 
-Over the full locus, 6,228 SNVs scored ≥ 0.20 in OpenSpliceAI, including 2,484 at ≥ 0.50 and 2,987 deep-intronic SNVs with 496 at ≥ 0.50 (Table S7). In ClinVar deep-intronic comparisons, OpenSpliceAI flagged 21 of 35 P/LP variants and zero of 336 B/LB controls, yielding AUC 0.975, 95% CI 0.939 to 0.997, and multi-submitter AUC 0.961 on 67 variants (Tables S7 and S9). The precomputed SpliceAI and Pangolin cache covers 236 variants: 223 of 33,174 coding SNVs, 0.67%, plus 13 Waldrop intronic variants. Among 28 uncached deep-intronic ClinVar P/LP alleles, 10 scored below 0.20 in OpenSpliceAI (Table S9), including c.9225-285A>G at 0.193 mapping verified 58-nt pseudoexon borders [37,38], triggering an uncached-comparator flag in the CLI. Intersecting the 6,228 high-splice hits with regulatory tracks showed 1,299 hits inside 900 pan-tissue ENCODE4 candidate cis-regulatory elements (cCREs) across the Dp427c-to-Dp427m span [53] and 845 across 13 GENCODE V50 overlapping non-coding gene bodies (Fig. S2B, D, F). These overlaps include 557 deep-intronic ENCODE4 hits and 727 hits across 3'-extending antisense long non-coding RNA (lncRNA) ENSG00000297249, comprising 690 canonical DMD exon or flank SNVs, 37 deep-intronic hits, and zero exon hits.
+Over the full locus, 6,228 SNVs scored ≥ 0.20 in OpenSpliceAI, including 2,484 at ≥ 0.50 and 2,987 deep-intronic SNVs with 496 at ≥ 0.50 (Table S7). In ClinVar deep-intronic comparisons, OpenSpliceAI flagged 21 of 35 P/LP variants and zero of 336 B/LB controls, yielding AUC 0.975, 95% CI 0.939 to 0.997, and multi-submitter AUC 0.961 on 67 variants (Tables S7 and S9). The precomputed SpliceAI and Pangolin cache covers 236 variants: 223 of 33,174 coding SNVs, 0.67%, plus 13 Waldrop intronic variants. Among 28 uncached deep-intronic ClinVar P/LP alleles, 10 scored below 0.20 in OpenSpliceAI (Table S9), including c.9225-285A>G at 0.193 mapping verified 58-nt pseudoexon borders [37,38], triggering an uncached-comparator flag in the CLI. Intersecting the 6,228 high-splice hits with regulatory tracks showed 1,299 hits inside 900 pan-tissue ENCODE4 candidate cis-regulatory elements (cCREs) across chrX:31,119,222-33,339,388 [53] and 845 across 13 GENCODE V50 overlapping non-coding gene bodies (Fig. S2B, D, F). These overlaps include 557 deep-intronic ENCODE4 hits and 727 hits across 3'-extending antisense long non-coding RNA (lncRNA) ENSG00000297249, comprising 690 canonical DMD exon or flank SNVs, 37 deep-intronic hits, and zero exon hits.
 
 Comparison with six ABD1 mutants from Henderson et al. [11] showed upper-quartile destabilization matching parallel unfolding studies [12] (Fig. 4C; Table S10). Among 1,542 missense SNVs in 9D58, 87.7% with positive ΔΔG, five of six exceeded P75 at percentiles 77.4 to 98.2. Actin-interface mutant p.Lys18Asn [11,12] scored at percentile 57.2 (+0.89 kcal/mol; seven SNV rows for six substitutions; Table S10; Supplementary Note 4). Three mutants cluster in calponin homology domain 2 (CH2) residues 165 to 172, and two overlap Strict-98.
 
-### Methodological evaluation of in-frame spectrin-repeat deletions
+Methodological evaluation of in-frame spectrin-repeat deletions
 
 Five-seed AlphaFold2 modeling generated 670 paired wild-type and chimera triples for 134 internal spectrin-repeat junctions, excluding 22 chirality inversions. Primary quality control (QC), wild-type and chimera predicted Local Distance Difference Test (pLDDT) ≥ 70.0, kept 102 junctions, 76.1%, while relaxed-flank QC, wild-type pLDDT ≥ 65.0 and chimera ≥ 70.0, kept 108, 80.6% (Table S11). Among 20 clinical junctions covering 96 patients [6-8], primary QC kept 10 junctions spanning 33 patients, 10 DMD and 23 BMD, whereas relaxed-flank QC kept 14 spanning 59 patients, 11 DMD and 48 BMD (Fig. 5A; Table 3; Table S12). We compared sequence-and-biophysics Model B against Model C1 adding hydrophobic solvent-accessible surface area change ΔSASA (Table 3).
 
@@ -122,7 +122,7 @@ Positive ΔBrier, Model B minus C1, favors adding ΔSASA. Adding junctional hydr
 
 Primary QC excluded recurrent BMD deletions delEx45-47 and delEx45-48, enriching DMD cases among retained junctions (30.3% vs. 9.5%; Fig. 5A; Table 3; Supplementary Note 5). Independent repeat runs of delEx44-45 shifted ΔSASA upward across all five seeds despite stable pLDDT (Fig. 5C; Supplementary Note 5). Eight Gherardi et al. [9] biopsy benchmarks appear descriptively in Fig. S1B and Table S14 given non-linear dystrophin-severity curves [10,54].
 
-### Retrospective neuromuscular cohort illustration across 792 sequencing datasets
+Retrospective neuromuscular cohort illustration across 792 sequencing datasets
 
 We screened 792 GRCh38 neuromuscular Varbank 2.0 datasets under University of Cologne ethics approval 19-1269 after excluding 46 out-of-scope whole-genome sequencing (WGS) datasets from 838 total. The series comprised 485 whole-exome, 159 Mendeliome, and 148 WGS datasets from 404 family IDs, identifying eight families with hemizygous DMD findings. Excluding one Xp21 contiguous-deletion project and one unlocalized copy-number variant (CNV) left six pseudonymized families with seven affected males (Fig. 6A; Table S15; data provenance in Table S16).
 
@@ -132,9 +132,9 @@ In pediatric case VAL_02, Exon 3 c.160_162del encoding p.(Leu54del) is a PM4 can
 
 Three families marked truncating and structural boundaries: Exon 70 p.Arg3370Ter in two brothers (VAL_04), an Exon 51 deletion (VAL_06), and a 56.26 kb Intron 60 balanced insertional translocation (VAL_05). VAL_04 and VAL_06 are pathogenic under PVS1_VeryStrong plus supporting phenotypic and recurrence criteria, ABC Class A at 5+5, whereas VAL_05 remains a VUS, ABC Class 0. In VAL_04, Exon 70 truncation disrupts Dp427m through Dp71 via nonsense-mediated decay and truncates the terminal Dp40 exon by 39 amino acids, matching severe DMD and cognitive delay [50,57]. Skipping 137-nt Exon 70 disrupts the reading frame, while concurrent SpliceAI 0.224 requires RNA confirmation. Follow-up confirmed adolescent ambulation on prednisolone in VAL_02, whereas VAL_05 was non-ambulant with scoliosis and maternal inheritance (Table S15). Preserved sarcolemmal dystrophin immunostaining (rod Dys1, C-terminal Dys2, N-terminal Dys3) with absent alpha-dystroglycan on a fibrofatty biopsy indicates an alpha-dystroglycanopathy differential requiring RNA, Western blot, and dystroglycanopathy-gene reanalysis beyond this DMD screen. In human skeletal muscle Hi-C, the VAL_05 breakpoint sits inside distal topologically associating domain (TAD) 3 within Intron 60, which harbors 54 ENCODE4 cCREs alongside embedded non-coding loci ENSG00000303923 and AC079177.1 (Fig. S2C, D).
 
-## Discussion
+Discussion
 
-Missense benchmarks in multi-domain disease genes require pairing allele-frequency baselines with within-template concordance, per-template breakdowns, and provenance controls so template composition does not reverse rankings. Prior work showed how circularity turns small ClinVar sets into frequency proxies [14-16]. Matching identical structures on identical alleles shifted apo ThermoMPNN upward vs. ESM1b, and percentile normalization confirmed template composition over raw ΔΔG scale. Inside matched structures dominated by ABD1, apo stability outperformed binary and continuous gnomAD baselines and ranked above language modeling with overlapping intervals; non-ABD1 pairs and macro-averages favored sequence ensembles and gnomAD. High concordance on ABD1 9D58 and ZZ 8YT8 contrasted with chance scoring on WW-EF 1EG4, where three LOVD-only positives lie outside the beta-dystroglycan interface and reflect sparse curation noise, motivating CLI gating of 1EG4, 9EC1, and 1DXX. Template imbalance drove nearly every pooled pair gained by zinc flagging, whereas single-variant triage recovered five positive cysteines below P75.
+Missense benchmarks in multi-domain disease genes require pairing allele-frequency baselines with within-template concordance, per-template breakdowns, and provenance controls so template composition does not reverse rankings. Prior work showed how circularity turns small ClinVar sets into frequency proxies [14-16]. Matching identical structures on identical alleles shifted apo ThermoMPNN upward vs. ESM1b, and percentile normalization confirmed template composition over raw ΔΔG scale. Inside matched structures dominated by ABD1, apo stability outperformed binary and continuous gnomAD baselines and ranked above language modeling with overlapping intervals; non-ABD1 pairs and macro-averages favored sequence ensembles and gnomAD. High concordance on ABD1 9D58 and ZZ 8YT8 contrasted with chance scoring on WW-EF 1EG4, where three LOVD-only positives lie outside the beta-dystroglycan interface and reflect sparse curation noise, motivating CLI gating of 1EG4, 9EC1, and 1DXX. Template imbalance drove nearly every pooled pair gained by zinc flagging, whereas single-variant triage recovered five benchmark-positive alleles below P75.
 
 On metalloproteins, apo stability predictors require cofactor annotation, and splicing workflows require explicit threshold and cache reporting. Apo ThermoMPNN assigned low scores to positive ZZ cysteines at the single resolved 8YT8 Zn2+ site, whereas 9C3C resolves none, contrasting with two-zinc ZZ models [13,58,59]. It also omits sarcoglycan and beta-dystroglycan contacts resolved in native complexes PDB 8YT8 and 9C3C [28,60]. At 0.20 [18], OpenSpliceAI MANE-10kb missed half of the RNA-confirmed intronic variants flagged by both comparators. RefSeq MANE v1.3 training [19] may lower cryptic-gain recall vs. broader transcript training, and SpliceVarDB [61] can separate annotations from architecture. Independent benchmarking confirmed deep-intronic recall diverges across training pipelines despite shared architectures [62]. Beyond sequence-only splice models, muscle regulators MBNL1 and RBFOX1/2 and exonic regulatory motifs govern pseudoexon inclusion, reinforcing explicit model reporting and external query settings.
 
@@ -146,9 +146,9 @@ ClinGen 2025 calibrations show genome-wide scores trigger false-positive PP3 cal
 
 Methodological boundaries define the scope for prospective validation. One investigator performed curation, QC specification, and modeling; SHA-256 hashes logged intermediate outputs before evaluation without independent blinding (Supplementary Note 1; Table S11). ClinVar and LOVD vary in curation, gnomAD absence lacks depth checks, and REVEL reflects historical training circularity. Because two Henderson mutants, three clustered CH2 variants, and VAL_01 overlap benchmark sets, future deep mutational scanning could supply an independent functional reference [15,16]. Strict-98 template eligibility rules also require freezing before external testing. Splicing controls rest on three SpliceAI-selected minigenes, the ±50 bp pre-screen below 0.05 can miss 51-500 bp activation, deep-intronic ClinVar negative controls were not scored with SpliceAI or Pangolin, and VAL_03 lacks RNA. ThermoMPNN scores static apo templates over one-fifth of Dp427m, omitting SR16-17 nNOS, C-terminal syntrophin and alpha-dystrobrevin coils, cofactor-bound complexes, and paralogous utrophin-F-actin-bound states [65]. The CLI retains single-positive 3UUN with a limited-evidence flag and abstains on indels and SR2-SR23. Small deletion clusters and exon-level breakpoints limit structural detection, so clinical deployment requires prospective validation in independent cohorts.
 
-## Methods
+Methods
 
-### Protocol execution, prerequisites, and command-line workflow
+Protocol execution, prerequisites, and command-line workflow
 
 To evaluate DMD variants under unified isoform, template, and threshold rules locally without uploading patient data, triage_dmd_variant.py (Fig. 1A) uses Python 3.9+ standard libraries and queries a 1.1 MB bundle in under 2 s. Each JSON output includes a triage_transparency summary listing layers, rationale, and open checks.
 
@@ -166,27 +166,27 @@ The tool checks GRCh38 DMD bounds, validates indexed reference bases and NC_0000
 
 4. Stages 3 and 4: Priors, fetchers, and scope abstention. Stage 3 attaches ESM1b LLR, canonical AlphaMissense, CC0 gnomAD v4.1 overlays, ClinVar, and LOVD_DBID pointers, while Stage 4 assigns scope-abstention codes (Supplementary Note 6). Standalone MIT scripts retrieve live LOVD v3 metadata and canonical REVEL scores.
 
-### Reference anchor, variant curation, and protocol amendments
+Reference anchor, variant curation, and protocol amendments
 
 Coordinates followed GRCh38 minus-strand chrX:31,097,677-33,339,609 (2,241,933 bp) and MANE Select NM_004006.3 (ENST00000357033.9, 79 exons, NP_003997.2, 3,685 residues). The initial 77-allele panel selected non-conflicting ≥ 1-star ClinVar missense SNVs in four modules (Table S1). For the 5-PDB benchmark, 41,895 Leiden LOVD v3 entries [22] (2026-12-04) were merged with ClinVar (2026-11-22) across five benchmark structures plus 1DXX. Because effect_concluded is blank across all 487 mapped entries, reported-effect consensus defined 164 alleles filtered to Strict-98 (Table 1; Tables S2, S4, S5, and S11; Supplementary Notes 1 and 2). Cross-build comparisons, embedded non-coding annotations, ENCODE4 cis-regulatory overlaps, and tissue Hi-C TAD boundaries in Fig. S2 were compiled offline. Primary sources comprised NCBI RefSeq across GRCh37, GRCh38, and T2T-CHM13v2.0 [48], GENCODE V50, T2T-CHM13 Comparative Annotation Toolkit (CAT)/Liftoff v1, the pan-tissue ENCODE4 cCRE Registry v4 (extending ENCODE3 [53]), and 3D Genome Browser tissue Hi-C/Micro-C maps.
 
-### Structural stability, language modeling, splicing engines, and UCSC Track Hub
+Structural stability, language modeling, splicing engines, and UCSC Track Hub
 
 We ran ThermoMPNN v1.0 [29] for apo ΔΔG (kcal/mol) on six RCSB PDB templates: 9D58, 3UUN, 9EC1, 1EG4, murine 8YT8, and 1DXX [23-28]. Direct RCSB mmCIF alignment confirmed 100.0% identity across all 331 resolved murine 8YT8 residues and masked mismatch sites C10S, C188S, and Gln2937, while 8YT8 Zn2+ cysteines carried a categorical zinc flag (Supplementary Note 4) [13].
 
 ESM1b -LLR scores for UniProt P11532 across 24,442 missense and 9 start-loss SNVs came from Brandes et al. [30]. Canonical ENST00000357033.9 AlphaMissense [31] and dbNSFP v4.8a REVEL [32,33] scores were matched by transcript ID; 76 paired myvariant.info comparisons from 2026-11-21 appear in Table S8. Locus-wide splicing ran unmasked SHA-256-pinned OpenSpliceAI MANE-10kb (10,000 nt context, fp16 GPU atlas vs. fp32 CPU checks) [19] at ±500 bp across exons/flanks and ±50 bp deep-intronic pre-screen rescored at ±500 bp when ≥ 0.05. Exactly 236 variants were queried via Broad SpliceAI-Lookup using Illumina SpliceAI m0/m1 [17] and Pangolin m0 [35] at ±500 bp. Population counts came from gnomAD v4.1 chrX (730,947 exomes, 76,215 genomes) [34], while UCSC Hub ucsc_v4_16/hub.txt (two bigBeds, seven bigWigs) passed hubCheck.
 
-### Local AlphaFold2 deletion modeling and statistical analysis
+Local AlphaFold2 deletion modeling and statistical analysis
 
 Paired chimera and wild-type triples for 134 junctions were modeled with template-free ColabFold 1.6.3 (alphafold2_ptm model 1, three recycles, seeds 42 to 46) [43,44], followed by 200-step OpenMM 8.6.1 minimization [45] and FreeSASA ΔSASA quantification after excluding chirality inversions. Clinical deletion modeling used nested L2-regularized LOJO logistic regression (solver lbfgs, C ∈ {0.05, 0.2, 1.0, 5.0}) [6-8] across Models A (11 features), B (16), C1 (17), and C_full (19). Parallel analyses computed Spearman correlations and a 60-junction literature matrix (Table 3; Tables S12 and S13; Supplementary Note 5).
 
 Paired-t 80%-power MDEs, exact QC and biopsy permutations, and seed-2026 bootstrap 95% CIs (10,000 stratified; 10,000 Table 1 or 20,000 Table S3 residue-clustered draws) are detailed in Supplementary Notes 2 and 5 and reproduced by recompute_all_bootstraps_and_table3_v4_16.py. Tables 1 and S4 report tie-aware average precision; splicing used Clopper-Pearson CIs and exact McNemar tests (Table 2). An exploratory post-hoc Holm-Bonferroni adjustment spanned the three primary significant contrasts (matched-90 shift, ThermoMPNN vs. gnomAD, and Waldrop McNemar; Supplementary Note 2).
 
-### Retrospective clinical case illustration and ethics
+Retrospective clinical case illustration and ethics
 
 Retrospective screening of 792 Varbank 2.0 datasets from 838 total, excluding 46 out-of-scope WGS datasets, proceeded under University of Cologne Ethics approval 19-1269. Written informed consent, parental or guardian where applicable, covered research, pseudonymized publication, and de-identified variant sharing for VAL_01 to VAL_06 under the Declaration of Helsinki (Table S16). Alongside ACMG/AMP criteria [18,47,55,66], variants were graded in parallel with the Stepwise ABC system (Steps A/B 0-5, A+B class, Step C comment; Table S15) [67,68].
 
-## Data and Code Availability
+Data and Code Availability
 
 The confidential peer-review archives supplied with this submission provide the locally executable CLI, tables, figure-generation and verification scripts, and full 6,725,799-SNV atlas shards. The GitHub repository at https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026, web portal at https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/, REVEL-free UCSC Track Hub at https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/ucsc_v4_16/hub.txt, and Zenodo release archive with CITATION.cff and .zenodo.json are planned public release locations staged for open public release upon publication. A version DOI will be minted upon archive publication with SHA-256 checksum and provenance manifests.
 
@@ -194,19 +194,19 @@ Component licenses are documented per resource layer in Table S16 and the bundle
 
 Third-party tools follow their respective upstream terms. Illumina SpliceAI source code carries PolyForm Strict License 1.0.0 and is not redistributed, whereas trained models and the bundled 236-variant CLI cache carry CC BY-NC 4.0 for academic non-commercial use. Upstream OpenSpliceAI and Pangolin repositories carry GPL-3.0 and are not redistributed inside the MIT code repository. ESM1b repository code in ntranoslab/esm-variants carries the MIT License, while precomputed ESM1b scores support non-commercial academic research with full citation [30]. To honor Leiden LOVD v3 curator copyright held by Prof. Johan den Dunnen at Leiden University Medical Center, bulk LOVD caches and raw third-party columns are omitted pending written permission. Table S2 retains verified LOVD_DBID accessions reproducible live via fetch_lovd_dmd_pdb_v4_16.py. Per-variant academic non-commercial REVEL scores are excluded from the web portal, the 19-sheet open workbook, all eight figures, Tables S1 to S16, and the UCSC Track Hub. Aggregate benchmark summaries appear in Fig. 2, Table 1, and Tables S3, S4, and S7; commercial clinical laboratories require separate upstream licensing for CC-BY-NC-4.0 resources. Academic per-variant REVEL scores are isolated in Table S17 across 191 alleles with Pejaver et al. [47] BP4/PP3 tiers, bundled as Sheet 20 in the 20-sheet academic-NC review workbook and reproducible via fetch_revel_enst00000357033_v4_16.py. De-identified variant-level summaries for VAL_01 to VAL_06 in Table S15, Figs. 1, 3, and 6, and Fig. S2 are shared under Ethics 19-1269 and CC-BY-NC-4.0 without raw reads or identifiers (Table S16).
 
-## Author Contributions
+Author Contributions
 
 Sebahattin Cirak: Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Supervision, Project Administration, and Funding Acquisition. Uğur Akpulat: Validation and Writing - Review & Editing. Özkan Özdemir: Data Curation, Investigation, Resources, and Writing - Review & Editing. Daniel Bamborschke: Data Curation, Investigation, Resources, and Writing - Review & Editing. Uluç Yiş: Investigation, Resources, and Writing - Review & Editing. Slavica Ostojić: Investigation, Resources, and Writing - Review & Editing. Holger Thiele: Data Curation, Resources, Software, and Writing - Review & Editing. Susanne Motameny: Data Curation, Resources, Software, Supervision, and Writing - Review & Editing.
 
-## Funding
+Funding
 
 This work was supported by the German Federal Ministry of Education and Research (BMBF), grant 01GL2407A, within the German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm. Sequencing and cohort generation in Cologne were supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) Emmy Noether Programme (CI 218/1-1) and grant CI 218/5-1 (SC). Additional sequencing support was provided by the West German Genome Center (WGGC), funded by the DFG (project number 407493903). The funders had no role in study design, data analysis, decision to publish, or manuscript preparation.
 
-### Conflicts of Interest
+Conflicts of Interest
 
 The authors declare no competing financial or non-financial interests.
 
-### Author Biographies
+Author Biographies
 
 Sebahattin Cirak, MD, is a pediatric neurologist and clinician-scientist at Ulm University Medical Center and the German Center for Child and Adolescent Health (DZKJ), specializing in neuromuscular genetics, dystrophinopathies, and translational variant interpretation.
 
@@ -224,11 +224,11 @@ Holger Thiele, MD, is a platform manager and bioinformatician at the Cologne Cen
 
 Susanne Motameny, PhD, is head of NGS bioinformatics at the Cologne Center for Genomics (CCG) and West German Genome Center (WGGC), Faculty of Medicine and University Hospital Cologne, University of Cologne, focusing on genome analysis workflows and monogenic disease bioinformatics.
 
-## Acknowledgments
+Acknowledgments
 
 The authors thank the Cologne Center for Genomics (CCG) and West German Genome Center (WGGC) team, the German Center for Child and Adolescent Health (DZKJ) team, Kerstin Becker, and Hülya-Sevcan Daimagüler for sequencing infrastructure and cohort support. We also thank the participating patients and their families. Large language model assistants were used under direct author supervision for Python scripting, automated checksum and numeric consistency checks, and language editing. The authors designed the study, independently verified all computations, tables, figures, and references against primary outputs, reviewed and approved the manuscript text, and assume full scientific responsibility for all content.
 
-## References
+References
 
 1. Monaco AP, Bertelson CJ, Liechti-Gallati S, Moser H, Kunkel LM. An explanation for the phenotypic differences between patients bearing partial deletions of the DMD locus. Genomics. 1988;2(1):90-95. PMID: 3384440.
 
@@ -366,7 +366,7 @@ The authors thank the Cologne Center for Genomics (CCG) and West German Genome C
 
 68. Houge G, Bratland E, Aukrust I, et al. Comparison of the ABC and ACMG systems for variant classification. Eur J Hum Genet. 2024;32(7):797-805. doi:10.1038/s41431-024-01617-8. PMID: 38778080.
 
-## Figure Legends
+Figure Legends
 
 Figure 1. Mechanism-based DMD variant triage protocol, biophysical costamere architecture, and experimental 3D templates. Panel A shows the deterministic ISO-5807 decision graph anchored to DMD MANE Select NM_004006.3 across 6,725,799 GRCh38 SNVs. Top database cylinders index the GRCh38 atlas, OpenSpliceAI plus the 236-allele splicing cache, construct-masked PDB templates, and canonical sequence and population priors. Control flow enters from input v through Stage 0 reference validation and five boolean gates, G0, S1, and S2a to S2c. Branches separate truncating or structural scope boundaries (Figs. 5 and 6), Stage 1 splicing priority (Fig. 3), Stage 2 3D destabilization (9D58: 0.970; Fig. 2), Zn2+ cofactor flags, and Stages 3 to 4 priors with explicit abstention. Panel B maps proportional human dystrophin Dp427m costamere architecture (UniProt P11532; 3,685 residues, 79 exons; 21.2% PDB-modeled) bridging F-actin and the sarcolemmal dystrophin-glycoprotein complex (DGC). Globular CH1 and CH2 spheres form ABD1 (9D58, 1DXX), while four coiled mechanical springs mark flexible proline-rich hinges H1 to H4. Twenty-four modular blocks depict spectrin-like repeats R1 to R24, marking modeled R1 (3UUN) and R24 (9EC1), R5 (VAL_03), ABD2 (R11 to R17), and nNOS (R16 to R17). Globular ovals denote WW, EF1, EF2 (1EG4), and brick-red ZZ with Zn2+ (8YT8), followed by paired coiled-coils CC1 and CC2 (SNTB1 and alpha-dystrobrevin) and the wavy disordered C-tail. Panels C to E display deposited RCSB 3D templates. Panel C shows 9D58 ABD1 with Ala168Asp, Leu172His, Leu54Arg (+2.92 kcal/mol; VAL_02 context), Tyr231Asn (+3.07 kcal/mol), and masked C188S. Panel D shows 1EG4 WW-EF bound to beta-dystroglycan peptide (Chain P) with LOVD-only alleles 10.57 to 22.44 Å from the peptide. Panel E shows murine 8YT8 ZZ with tetrahedral Zn2+ coordination at 2.32 to 2.33 Å by Cys3313, Cys3316, Cys3337, and Cys3340 alongside VAL_01 His3309Arg (+1.38 kcal/mol; 90.2%).
 

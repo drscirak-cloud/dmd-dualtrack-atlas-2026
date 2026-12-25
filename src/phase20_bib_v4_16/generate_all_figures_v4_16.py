@@ -1670,7 +1670,7 @@ def build_figS2(master_prs: Presentation) -> None:
     for lx, llbl in [
         (33.116, "Intron 1\n(191 kb)"), (32.915, "Intron 2\n(170 kb)"),
         (32.093, "Intron 44 (248 kb;\ndeletion hotspot)"), (31.568, "Intron 55\n(120 kb)"),
-        (31.385, "Intron 60\n(VAL_05 SV)"),
+        (31.369978, "Intron 60\n(VAL_05 SV)"),
     ]:
         axA1.text(lx, 1.95, llbl, ha="center", va="top", fontsize=4.30,
                   fontweight="bold" if "VAL_05" in llbl else "normal",
@@ -1830,7 +1830,7 @@ def build_figS2(master_prs: Presentation) -> None:
 
     axD1 = fig.add_subplot(gsD[0, 0])
     axD1.set_xlim(X_LEFT, X_RIGHT)
-    add_panel_label(axD1, "D", "ENCODE4 cis-regulatory elements (900 cCREs) and deep-intronic OpenSpliceAI ≥ 0.20 atlas density (25-kb bins)", y_offset=1.08, x_offset=-0.01, sub_dx=0.036)
+    add_panel_label(axD1, "D", "ENCODE4 cis-regulatory elements (900 cCREs, chrX:31.119–33.339 Mb) and deep-intronic OpenSpliceAI ≥ 0.20 density (25-kb bins)", y_offset=1.08, x_offset=-0.01, sub_dx=0.036)
 
     c_dels = np.histogram([c["chromStart"] / 1e6 for c in ccres if c["cCRE_class"] == "Distal enhancer"], bins=bins)[0]
     c_pels = np.histogram([c["chromStart"] / 1e6 for c in ccres if c["cCRE_class"] in ("Proximal enhancer", "CA-H3K4me3", "Promoter")], bins=bins)[0]
@@ -1866,9 +1866,9 @@ def build_figS2(master_prs: Presentation) -> None:
         axD2.axvline(bx, color=C_RED, lw=0.60, ls=":", alpha=0.65, zorder=2)
 
     axD2.axvspan(31.444, 31.349, color=C_OCHRE, alpha=0.14, zorder=1)
-    axD2.annotate("VAL_05 (In60; TAD 3)", xy=(31.396, 150), xytext=(31.396, 250),
-                  ha="center", va="center", fontsize=4.35, fontweight="bold", color=C_OCHRE,
-                  arrowprops=dict(arrowstyle="-", color=C_OCHRE, lw=0.55, shrinkA=1, shrinkB=2))
+    axD2.vlines(31.369978, 0, 226, color=C_OCHRE, lw=0.75, ls="--", alpha=0.90, zorder=4)
+    axD2.text(31.369978, 250, "VAL_05 (In60; TAD 3)",
+              ha="center", va="center", fontsize=4.35, fontweight="bold", color=C_OCHRE, zorder=5)
     axD2.spines["right"].set_visible(False)
     axD2.spines["top"].set_color(C_INK)
     axD2.spines["bottom"].set_color(C_INK)
