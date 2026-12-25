@@ -30,7 +30,7 @@ German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm  |  sebah
 
 **Manuscript specifications and Problem Solving Protocol fit**
 
-The manuscript comprises a 249-word structured Abstract (245 words excluding subheadings) and a 4,874-word main text (4,981 words including headings, within the 2,000 to 5,000-word Problem Solving Protocol guideline of Briefings in Bioinformatics). It includes six main figures, three main tables, 68 references, two supplementary figures (all figures exported at 600 DPI and vector PDF/SVG), 17 supplementary tables, and six supplementary notes.
+The manuscript comprises a 249-word structured Abstract (244 words excluding subheadings) and a 4,874-word main text (4,981 words including headings, within the 2,000 to 5,000-word Problem Solving Protocol guideline of Briefings in Bioinformatics). It includes six main figures, three main tables, 68 references, two supplementary figures (all figures exported at 600 DPI and vector PDF/SVG), 17 supplementary tables, and six supplementary notes.
 
 **Funding and role of the funders**
 
@@ -40,9 +40,9 @@ This work was supported by the German Federal Ministry of Education and Research
 
 Retrospective screening of 792 Varbank 2.0 neuromuscular datasets proceeded under University of Cologne Ethics approval 19-1269 in accordance with the Declaration of Helsinki. Written informed consent, parental or guardian where applicable, covered research, pseudonymized publication, and de-identified variant sharing for VAL_01 to VAL_06 without raw sequencing reads or direct identifiers (Table S16). All eight authors declare no competing financial or non-financial interests.
 
-**Component licensing, REVEL isolation, and staged open release**
+**Component licensing, REVEL isolation, and open release**
 
-Component-level licenses and data provenance are detailed in Table S16. Original analysis, benchmarking, verification, and figure-generation scripts and the locally executable triage CLI carry the MIT License. Derived atlas files, the 19-sheet public workbook, REVEL-free web portal, REVEL-free UCSC Track Hub, 600-DPI figures, and manuscript text carry CC-BY-NC-4.0, while primary gnomAD v4.1 overlays follow CC0 1.0. Academic per-variant REVEL scores across 191 alleles are isolated in Table S17 inside the 20-sheet review workbook for confidential peer review and excluded from all public resources. A code-free companion dataset deposit is staged under reserved Zenodo DOI 10.5281/zenodo.25627577 for restricted-file deposition during peer review, while the private GitHub code repository and Zenodo archive are prepared for open release upon publication.
+Component-level licenses are detailed in Table S16: original scripts and the local triage CLI carry the MIT License; derived atlas outputs, the 19-sheet open workbook, REVEL-free web portal, UCSC Track Hub, 600-DPI figures, and manuscript carry CC-BY-NC-4.0; primary gnomAD v4.1 overlays follow CC0 1.0. Academic per-variant REVEL scores (191 alleles) are isolated in Table S17 (Sheet 20 of the 20-sheet review workbook) and excluded from all public portal, UCSC, 19-sheet, and Zenodo resources. Per journal policy, the MIT-licensed CLI and code are open at https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026 (portal: https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/), and the 6.73M-SNV atlas is archived at Zenodo DOI 10.5281/zenodo.25627577.
 
 **Use of AI-assisted technologies**
 
@@ -50,4 +50,4 @@ Google Antigravity (version 2.43.1; Google DeepMind large language model assista
 
 **Accompanying submission files**
 
-Public submission files include the Main Manuscript, Main Tables 1 to 3, and standalone 600-DPI TIFF and vector PDF files for Main Figures 1 to 6 and Supplementary Figures S1 to S2. They also include Supplementary Notes 1 to 6 and the 19-sheet open workbook (Tables 1 to 3 and S1 to S16). Confidential peer-review-only files comprise the 20-sheet academic-NC workbook including Table S17, the offline code, CLI, verification, and figure-script archive (Reviewer_Offline_NC.zip), and the 44-shard 6.73-million-SNV atlas archive (FullLocus_6p73M_Atlas_Shards_CC_BY_NC.zip).
+Uploaded files comprise the Main Manuscript, Main Tables 1 to 3, 600-DPI TIFF files for Figs. 1 to 6 and S1 to S2 (zero PDFs per production rules), Supplementary Notes 1 to 6, and the 19-sheet REVEL-free open workbook (Tables 1 to 3 and S1 to S16). All code, verification scripts, and 44-shard atlas data are open on GitHub (v4.16.0) and Zenodo (DOI 10.5281/zenodo.25627577), and mirrored in Reviewer_Offline_NC.zip (which also isolates the academic-NC 20-sheet workbook with Table S17 solely for peer review).

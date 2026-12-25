@@ -1,6 +1,6 @@
 {
   "version": "v4.16",
-  "generated_utc": "2026-12-25T22:01:58Z",
+  "generated_utc": "2026-12-25T22:53:49Z",
   "counts": {
     "total_snvs": 6725799,
     "coding_snvs": 33174,
@@ -377,7 +377,7 @@
       "bytes_gz": 579611
     }
   ],
-  "generated_local": "2026-12-25T23:01:58+01:00 (MEZ)",
+  "generated_local": "2026-12-25T23:53:49+01:00 (MEZ)",
   "v4_16_publication_files": {
     ".zenodo.json": "1a53fb315f965bf7649bf167fcc4d8cc9a3aa6530c5b01bd672aaf9e7d267a6d",
     "CITATION.cff": "d93eea8b460b8bb0a5a4150aba9d4b08473308addab25b1807c147522f160626",
@@ -435,13 +435,13 @@
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.pptx": "d806b5e267b097d1cbe37bdd406f5e43cdd4c22b78012ab0d03b125f6e40df07",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.svg": "b9d9976d1d1d48f2b3bd6b99c0a8b2143996483d2c075fe90722197ed100f650",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.tif": "103316a555c3ef38cb5e07f969db276994408b0f69e1ed915085801e4066142a",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "aa7bf5ca8255681d0de339bd34f87996e278bf45528f83d9834920d400a9537e",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "8ec98ddda631411524f03251bf1d237755605f699e6425c8ab5136a459abfec2",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "75104f5f8b620ca7648f181b0f5ba9940b8999ebea76db9e96fdfe0de6bcd4b2",
+    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "b82bb23f5488814d45d60b70b8872848418d6642d39bcbeddaa86b21e9e2489e",
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": "7f8942f84f6cc459c8030bbc6752bf6e526ea751b7fc21246eee928bab543519",
-    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "4f23cf2a5a67ac2c1b83236a67b81768ceddab030ad618346c53754fb16a0c78",
-    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "c8f51abd6a6f1c383d64c67763f29b53569cd14b87981495b83644a8f9333d68",
-    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": "8e79ac9ccc8ef523064937eacc148458fa8a0e36d18b91e74beeccb873436996",
-    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": "e0cdd97c3010ae9ce37bdb12657ecf38c1bde55a474598e832b8bcc9b313725c",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "1c7ce6889ef50a010bdbfbdc05c0c7ea95e9de310e278aa7fb06735b70c5face",
+    "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "5deeb7ac670b3503e852de6705e4582d5da02647953ce61eb12643bc5a644d8b",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.docx": "7ba502d206c1e90fb56d0b11d2f5f0482f57d2d476e441a6ee2e498ab05e62ef",
+    "manuscript/DMD_DualTrack_v4_16_Supplementary_Notes.md": "c992c63d6904506c719862e49a5b84992ecd4036d90f4b497dbdedda2e064b9e",
     "repaired_data/Cologne_Varbank_Aggregated_Query_Summary_v4_16.json": "04dd6369f00ca66e008732d8850eb19e395965668ccd62db50d3e3c544932aed",
     "repaired_data/Track3_Full_Evaluation_Results_v4_16_strict_precision.json": "5525b93efa84c0341c798684b7e4c5ccbd8e71797fa7c2c109ee4ce343b99696",
     "repaired_data/cds_33174_original_v4_16_CC_BY_NC.json.gz": "36eeee16b29dde1758d7a1a01d82b3fb2e5a1ea76efc791ec1fe4264126d3277",
