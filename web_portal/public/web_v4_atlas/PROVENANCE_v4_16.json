@@ -251,7 +251,7 @@
     "README_PEER_REVIEW_v4_16.md": "c071fa7ca017631db9b65e6822e84b92371e563ef2bbe5bafcc2b92cbc855de0",
     "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": "237c80dfae6cef2905da465c96bc5ebd8c610beb63ba5efc11f60182a8e374f3",
     "code_reproducibility/fetch_revel_enst00000357033_v4_16.py": "3aaefdf48fee75dcf6dfd3799ba7b8ba3a9fc3e96d8a718bd07f7a3a88e92e2f",
-    "code_reproducibility/generate_all_figures_v4_16.py": "89e374b97f067da03c2d27401c25e7cf942bd7a80038bf6a81c11b1c52466c3e",
+    "code_reproducibility/generate_all_figures_v4_16.py": "fba1c18656a4b7ef4e4c69fd198d6eafea8f93faf3d4ca9ff3ce63fe68384979",
     "code_reproducibility/recompute_all_bootstraps_and_table3_v4_16.py": "d75ccc569ca0b19fe3cb38a8082d3e7a63560bcf0c8db98bed5b09e055aaa4db",
     "code_reproducibility/requirements.txt": "f4543119e6ec22321efabc16c3c3e1c4b8ae1a9f3ac92e3036d0510174dc7bc4",
     "code_reproducibility/run_track3_v3_2_5_corrected_evaluation.py": "0f9a5be015ebbd5e713c557cfcb81d21440e429106de570701cf4f426cabe057",

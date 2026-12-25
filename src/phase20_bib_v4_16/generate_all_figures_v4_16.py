@@ -601,16 +601,16 @@ def build_fig1(master_prs: Presentation) -> None:
         axB.text((rs + re) / 2.0, yc, str(r_idx), ha="center", va="center", fontsize=4.25,
                  fontweight="bold" if bold else "normal", color=tc, zorder=4.2)
 
-    for r_idx, rs, re in REPEATS_P11532:
+    for r_idx, r_start, r_end in REPEATS_P11532:
         if r_idx in (1, 24):
-            _draw_rep(rs, re, r_idx, C_STEEL, C_INK, "white", bold=True, lw=0.58)
+            _draw_rep(r_start, r_end, r_idx, C_STEEL, C_INK, "white", bold=True, lw=0.58)
         elif r_idx == 5:
-            _draw_rep(rs, re, r_idx, "#FDF5E6", C_OCHRE, C_OCHRE, bold=True, lw=0.72)
+            _draw_rep(r_start, r_end, r_idx, "#FDF5E6", C_OCHRE, C_OCHRE, bold=True, lw=0.72)
         elif 11 <= r_idx <= 17:
-            _draw_rep(rs, re, r_idx, "#D8E6F3" if r_idx in (16, 17) else "#E7EFF7",
+            _draw_rep(r_start, r_end, r_idx, "#D8E6F3" if r_idx in (16, 17) else "#E7EFF7",
                       "#3E638A" if r_idx in (16, 17) else "#6B8299", "#1E293B", bold=(r_idx in (16, 17)), lw=0.50)
         else:
-            _draw_rep(rs, re, r_idx, "#F1F5F9", "#64748B", "#334155", bold=False, lw=0.46)
+            _draw_rep(r_start, r_end, r_idx, "#F1F5F9", "#64748B", "#334155", bold=False, lw=0.46)
 
     _draw_globular_sphere(axB, (3055 + 3088) / 2.0, yc, 36.0, 1.40, "#8C4A05", C_INK, "", "white", lw=0.56, zorder=4.3)
     _draw_globular_sphere(axB, (3089 + 3207) / 2.0, yc, 118.0, 1.54, C_OCHRE, C_INK, "EF1", "white", fs=4.20, lw=0.58, zorder=4.3)
@@ -1554,8 +1554,8 @@ def build_figS2(master_prs: Presentation) -> None:
     raw = json.loads(gzip.decompress((REP_DIR / "dmd_locus_builds_chromatin_verified_v4_16.json.gz").read_bytes()).decode("utf-8"))
     hs_raw = json.loads(gzip.decompress((REP_DIR / "high_splice_ge0p20_v4_16_CC_BY_NC.json.gz").read_bytes()).decode("utf-8"))
 
-    tx38 = [x for x in raw["hg38_ncbiRefSeqCurated"] if x.get("name") == "NM_004006.3"][0]
-    txhs1 = [x for x in raw["hs1_ref"]["ncbiRefSeqCurated"] if x.get("name") == "NM_004006.3"][0]
+    tx38 = next(x for x in raw["hg38_ncbiRefSeqCurated"] if x.get("name") == "NM_004006.3")
+    txhs1 = next(x for x in raw["hs1_ref"]["ncbiRefSeqCurated"] if x.get("name") == "NM_004006.3")
     e38, ehs1 = _get_exons_any(tx38), _get_exons_any(txhs1)
 
     introns = []
