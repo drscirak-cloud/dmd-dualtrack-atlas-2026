@@ -56,7 +56,7 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_alt_texts() -> dict[str, str]:
-    """Read OUP 'Alt text:' paragraphs from the manuscript (Figs 1-6) and Supplementary Notes (Fig S1) Markdown mirrors."""
+    """Read OUP 'Alt text:' paragraphs from the manuscript (Figs 1-6) and Supplementary Notes (Figs S1-S2) Markdown mirrors."""
     stems = [
         "Fig1_Protocol_Flowchart_and_3D_Structural_Templates_v4_16",
         "Fig2_Missense_Benchmark_and_WithinTemplate_Concordance_v4_16",
@@ -1446,7 +1446,7 @@ def build_fig6(df_cds: pd.DataFrame, val01_rec: dict, val03_rec: dict, master_pr
         fig,
         "Fig6_Cologne_Clinical_Flowchart_and_Case_Profiles_v4_16",
         "Figure 6. Pseudonymized clinical neuromuscular case illustration (6 families from 792 datasets) and native-scale variant profiles",
-        "NEJM/STROBE retrospective cohort attrition diagram under University of Cologne Ethics approval 19-1269 with 6-family summary table and Stepwise ABC grades (A), native-scale evidence layers for VAL_01 and VAL_03 (B), and 9D58 residue-level structural context across all 6 Leu54 SNVs (C).",
+        "STROBE retrospective cohort attrition diagram under University of Cologne Ethics approval 19-1269 with 6-family summary table and Stepwise ABC grades (A), native-scale evidence layers for VAL_01 and VAL_03 (B), and 9D58 residue-level structural context across all 6 Leu54 SNVs (C).",
         master_prs,
     )
 

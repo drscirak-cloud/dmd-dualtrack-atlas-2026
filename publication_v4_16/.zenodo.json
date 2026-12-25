@@ -1,5 +1,5 @@
 {
-  "title": "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (GRCh38, v4.16)",
+  "title": "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas (GRCh38, v4.16.0)",
   "upload_type": "dataset",
   "version": "4.16.0",
   "publication_date": "2026-12-25",
@@ -7,7 +7,7 @@
   "creators": [
     {
       "name": "Cirak, Sebahattin",
-      "affiliation": "Division of Pediatric Neurology, Metabolics, and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University; German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany",
+      "affiliation": "Division of Neuropediatrics, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University; German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany",
       "orcid": "0009-0001-1011-2618"
     },
     {
@@ -46,7 +46,7 @@
       "orcid": "0000-0003-1186-1108"
     }
   ],
-  "access_right": "open",
+  "access_right": "restricted",
   "license": "cc-by-nc-4.0",
   "keywords": [
     "DMD",
