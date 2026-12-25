@@ -14,6 +14,7 @@ from __future__ import annotations
 import gzip
 import json
 import re
+from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -192,6 +193,10 @@ def save_fig(fig: plt.Figure, stem: str, title_slide: str, caption_slide: str, m
             prs.slide_width = Inches(13.333)
             prs.slide_height = Inches(7.5)
             prs.core_properties.author = "Sebahattin Cirak, MD"
+            prs.core_properties.last_modified_by = "Sebahattin Cirak, MD"
+            prs.core_properties.created = datetime(2026, 12, 25, 14, 0, 0)
+            prs.core_properties.modified = datetime(2026, 12, 25, 14, 0, 0)
+            prs.core_properties.title = title_slide
             prs.core_properties.comments = ""
         slide = prs.slides.add_slide(prs.slide_layouts[6])
         tb = slide.shapes.add_textbox(Inches(0.45), Inches(0.16), Inches(12.43), Inches(0.50))
@@ -283,7 +288,7 @@ def build_fig1(master_prs: Presentation) -> None:
     axA.axis("off")
     axA.set_xlim(0, 20.0)
     axA.set_ylim(0.1, 10.65)
-    add_panel_label(axA, "A", "Mechanism-based DMD variant triage protocol (offline CLI & 6.73M SNV atlas)", y_offset=1.01, x_offset=-0.01, sub_dx=0.036)
+    add_panel_label(axA, "A", "Mechanism-based DMD variant triage protocol (local CLI & 6.73M SNV atlas)", y_offset=1.01, x_offset=-0.01, sub_dx=0.036)
 
     def draw_box(x: float, y: float, w: float, h: float, title: str, body: str, edge_col: str = "#2A2F36", lw: float = 0.65) -> None:
         axA.add_patch(mpatches.Rectangle((x, y), w, h, facecolor="white", edgecolor=edge_col, linewidth=lw, zorder=2))
@@ -297,7 +302,7 @@ def build_fig1(master_prs: Presentation) -> None:
          "DMD MANE Select NM_004006.3 (Dp427m; 6,725,799 GRCh38 SNVs)\nGRCh38 REF check; splits nonsense (+splice flag), start/stop-loss, indels & SVs"),
         (0.10, 5.75, 9.75, 1.98, "#2A2F36",
          "Stage 1  Multi-model splicing screen (cutoff ≥ 0.20)",
-         "OpenSpliceAI MANE-10kb (±500 bp exonic/flank; ±50 bp + rescore)\nOffline 3-model cache (236 alleles: SpliceAI m0/m1 & Pangolin m0)"),
+         "OpenSpliceAI MANE-10kb (±500 bp exonic/flank; ±50 bp + rescore)\nPrecomputed 3-model cache (236 alleles: SpliceAI m0/m1 & Pangolin m0)"),
         (0.10, 3.15, 9.75, 1.98, "#2A2F36",
          "Stage 2  Construct-masked 3D structural triage",
          "5 benchmark PDBs (9D58, 3UUN, 9EC1, 1EG4, 8YT8) + 1DXX (exploratory)\n3 mismatch sites masked (C10S, C188S, Q2937); template reliability gated"),
@@ -445,10 +450,10 @@ def build_fig1(master_prs: Presentation) -> None:
         [
             ("betaDG", (0.76, 0.09), "β-dystroglycan\npeptide (Chain P)", C_RED, "center"),
             ("Arg3232", (0.04, 0.11), "Arg3232His\n(+0.09; 17.4 Å)", C_OCHRE, "left"),
-            ("Cys3207", (0.04, 0.87), "Cys3207Arg\n(+1.06; 22.4 Å)", C_OCHRE, "left"),
+            ("Cys3207", (0.03, 0.72), "Cys3207Arg\n(+1.06; 22.4 Å)", C_OCHRE, "left"),
             ("Gly3059", (0.98, 0.68), "Gly3059Asp\n(+0.83; 10.6 Å)", C_OCHRE, "right"),
-            ("WW", (0.74, 0.93), "WW domain\n(aa 3047-3092)", C_NAVY, "center"),
-            ("EF", (0.43, 0.93), "EF1-EF2\n(aa 3093-3306)", C_MUTED, "center"),
+            ("WW", (0.78, 0.93), "WW domain\n(aa 3047-3092)", C_NAVY, "center"),
+            ("EF", (0.43, 0.93), "EF-hand region\n(aa 3093-3306)", C_MUTED, "center"),
         ],
         pad_frac=0.24,
     )
@@ -460,7 +465,7 @@ def build_fig1(master_prs: Presentation) -> None:
             ("Zn2+", (0.04, 0.10), "Zn$^{2+}$ (E:3401)\n2.32-2.33 Å", C_INK, "left"),
             ("Cys3316", (0.03, 0.42), "Cys3316\n(4th ligand)", C_OCHRE, "left"),
             ("Cys3340", (0.96, 0.10), "Cys3340", C_RED, "right"),
-            ("Cys3337", (0.97, 0.64), "Cys3313 &\nCys3337\n(path. Zn-Cys)", C_RED, "right"),
+            ("Cys3337", (0.97, 0.64), "Cys3313 &\nCys3337\n(P/LP Zn-Cys)", C_RED, "right"),
             ("His3309", (0.03, 0.93), "VAL_01 His3309Arg\n(+1.38; 90.2%)", C_NAVY, "left"),
         ],
         pad_frac=0.23,
@@ -600,13 +605,17 @@ def build_fig2(t1: pd.DataFrame, s4: pd.DataFrame, df_exp: pd.DataFrame, master_
     axC.bar(xp - w / 2, w_vals, width=w, color=C_NAVY, label="Within-PDB (501 pairs)")
     axC.errorbar(xp - w / 2, w_vals, yerr=[w_lo, w_hi], fmt="none", ecolor=C_INK, elinewidth=0.72, capsize=2.0, zorder=5)
     axC.bar(xp + w / 2, p_vals, width=w, color=C_PALE, edgecolor="#9AA3AD", linewidth=0.40, label="Pooled Strict-98 (2,385 pairs)")
-    axC.scatter(xp - w / 2, m4_vals, marker="D", s=22, color=C_OCHRE, edgecolor=C_INK, lw=0.50, zorder=6, label="4-PDB macro-average")
-    axC.scatter(xp - w / 2, m3_vals, marker="s", s=21, color="white", edgecolor=C_RED, lw=0.90, zorder=7, label="3-globular macro-average")
+    axC.scatter(xp - w / 2 - 0.06, m4_vals, marker="D", s=22, color=C_OCHRE, edgecolor=C_INK, lw=0.50, zorder=6, label="4-PDB macro-average")
+    axC.scatter(xp - w / 2 + 0.06, m3_vals, marker="s", s=21, color="white", edgecolor=C_RED, lw=0.90, zorder=7, label="3-globular macro-average")
 
     for i in range(len(d_specs)):
-        y_left = w_vals[i] + w_hi[i] + 0.015
         y_right = p_vals[i] + 0.013
-        axC.text(xp[i] - w / 2, y_left, f"{w_vals[i]:.3f}", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=C_NAVY, zorder=8)
+        if i == 5:
+            # Place 0.775 cleanly inside the navy bar below the whisker/macro markers so it never sits visually above 0.859
+            axC.text(xp[i] - w / 2, w_vals[i] - 0.024, f"{w_vals[i]:.3f}", ha="center", va="top", fontsize=5.8, fontweight="bold", color="white", zorder=8)
+        else:
+            y_left = w_vals[i] + w_hi[i] + 0.015
+            axC.text(xp[i] - w / 2, y_left, f"{w_vals[i]:.3f}", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=C_NAVY, zorder=8)
         axC.text(xp[i] + w / 2, y_right, f"{p_vals[i]:.3f}", ha="center", va="bottom", fontsize=5.8, color=C_TEXT, zorder=8)
 
     axC.set_xticks(xp)
@@ -617,7 +626,7 @@ def build_fig2(t1: pd.DataFrame, s4: pd.DataFrame, df_exp: pd.DataFrame, master_
     axC.spines["left"].set_bounds(0.55, 1.00)
     axC.set_ylabel("Pairwise concordance (AUC)")
     top_legend(axC, ncol=4, y=1.01, fontsize=5.85, columnspacing=0.95)
-    add_panel_label(axC, "C", "Within-same-PDB concordance vs pooled Strict-98 ROC-AUC", y_offset=1.13, x_offset=-0.08, sub_dx=0.036)
+    add_panel_label(axC, "C", "Within-same-PDB concordance vs. pooled Strict-98 ROC-AUC", y_offset=1.13, x_offset=-0.08, sub_dx=0.036)
 
     save_fig(
         fig,
@@ -833,13 +842,18 @@ def build_fig4(df_cds: pd.DataFrame, s8_iso: pd.DataFrame, s10_hend: pd.DataFram
     ym = s8v["myvariant_isoform_max"].astype(float).to_numpy()
     disc = s8v["discordant_gt_0p0005"].astype(bool).to_numpy()
     flips = s8v["class_boundary_flip"].astype(bool).to_numpy()
+    cg_flips = s8v["Bergquist2025_tier_flip"].astype(str).str.lower().isin(["true", "1", "yes"]).to_numpy()
 
     for bnd in (0.340, 0.564):
-        axB.axhline(bnd, color=C_RULE, ls=":", lw=0.70, zorder=0)
-        axB.axvline(bnd, color=C_RULE, ls=":", lw=0.70, zorder=0)
+        axB.axhline(bnd, color=C_RULE, ls=":", lw=0.65, zorder=0)
+        axB.axvline(bnd, color=C_RULE, ls=":", lw=0.65, zorder=0)
+    for bnd in (0.170, 0.792, 0.906, 0.990):
+        axB.axhline(bnd, color=C_STEEL, ls="--", lw=0.45, alpha=0.55, zorder=0)
+        axB.axvline(bnd, color=C_STEEL, ls="--", lw=0.45, alpha=0.55, zorder=0)
     axB.scatter(xc[~disc], ym[~disc], s=18, color=C_GRAY, alpha=0.75, label=f"Concordant ({int((~disc).sum())}/76)")
-    axB.scatter(xc[disc & (~flips)], ym[disc & (~flips)], s=24, color=C_OCHRE, alpha=0.90, edgecolor="white", lw=0.30, label=f"Elevated ({int((disc & (~flips)).sum())}/76)")
-    axB.scatter(xc[flips], ym[flips], s=42, marker="D", color=C_RED, edgecolor=C_INK, lw=0.50, zorder=5, label=f"Tier shift ({int(flips.sum())}/76 B/LB)")
+    axB.scatter(xc[disc & (~flips) & (~cg_flips)], ym[disc & (~flips) & (~cg_flips)], s=24, color=C_OCHRE, alpha=0.88, edgecolor="white", lw=0.30, label=f"Elevated ({int((disc & (~flips) & (~cg_flips)).sum())}/76)")
+    axB.scatter(xc[flips], ym[flips], s=42, marker="D", color=C_RED, edgecolor=C_INK, lw=0.50, zorder=5, label=f"Dev. flip ({int(flips.sum())}/76 B/LB)")
+    axB.scatter(xc[cg_flips], ym[cg_flips], s=44, marker="s", facecolor="none", edgecolor=C_NAVY, lw=1.05, zorder=6, label=f"ClinGen 2025 flip ({int(cg_flips.sum())}/76)")
     axB.plot([0, 1], [0, 1], color=C_INK, ls="--", lw=0.65)
 
     flip_offsets = {"DMD_MS_004": (0.02, 0.68), "DMD_MS_012": (0.005, 0.43), "DMD_MS_015": (0.58, 0.42)}
@@ -877,7 +891,7 @@ def build_fig4(df_cds: pd.DataFrame, s8_iso: pd.DataFrame, s10_hend: pd.DataFram
             h_map[prot] = (float(r.ThermoMPNN_ddG_kcal_mol), float(r.Percentile_Rank_Within_9D58_Missense))
 
     mut_specs = [
-        ("Lys18Asn", C_MUTED, 0.34, -1.26, False),
+        ("Lys18Asn", "#334155", 0.34, -1.26, False),
         ("Asp165Val", C_NAVY, 0.68, -1.26, False),
         ("Ala168Asp", C_NAVY, 0.84, 3.28, False),
         ("Leu172His", C_NAVY, 0.66, 3.28, False),
@@ -905,7 +919,13 @@ def build_fig4(df_cds: pd.DataFrame, s8_iso: pd.DataFrame, s10_hend: pd.DataFram
     axC.set_ylim(0, ymax_c)
     axC.set_xlabel("ThermoMPNN $\\Delta\\Delta G$ on 9D58 (kcal/mol)")
     axC.set_ylabel("Density")
-    add_panel_label(axC, "C", "ABD1 biophysical comparison (9D58)", y_offset=1.08, x_offset=-0.18)
+    c_leg_handles = [
+        plt.Line2D([0], [0], color=C_NAVY, lw=1.2, label=">P75 (n=3)"),
+        plt.Line2D([0], [0], color=C_RED, lw=1.2, label="*Strict-98 (n=2)"),
+        plt.Line2D([0], [0], color="#334155", lw=1.2, label="<P75 (n=1)"),
+    ]
+    top_legend(axC, handles=c_leg_handles, ncol=3, y=1.01, fontsize=5.2, columnspacing=0.65)
+    add_panel_label(axC, "C", "ABD1 biophysical comparison (9D58)", y_offset=1.18, x_offset=-0.18)
 
     save_fig(
         fig,
@@ -1047,7 +1067,7 @@ def build_fig6(df_cds: pd.DataFrame, val01_rec: dict, val03_rec: dict, master_pr
          "• VAL_01 (p.His3309Arg, ZZ VUS; Broad-133): prov.\n  PP3_Mod (Table S17; PM2 withheld) + 8YT8/ESM1b/AM\n"
          "• VAL_02 (p.(Leu54del), ABD1): indel abstention (PM4);\n  Leu54 residue context in 9D58 (Panel C)\n"
          "• VAL_03 (p.Lys874Arg, SR5, norm. CK): discordant\n  splicing (PP3 withheld; RNA needed for PVS1(RNA))\n"
-         "• Scope limits (3): VAL_04 (p.Arg3370Ter, 2 brothers),\n  VAL_05 (Intron 60 SV; unresolved, α-DG diff.), VAL_06"),
+         "• Scope limits (3): VAL_04 (p.Arg3370Ter, 2 brothers),\n  VAL_05 (Intron 60 SV; VUS, α-DG diff.), VAL_06 (delEx51)"),
     ]
     for x, y, w, h, title, sub in flow_boxes:
         rect = mpatches.Rectangle((x, y), w, h, facecolor="white", edgecolor=C_INK, linewidth=0.65)
@@ -1111,11 +1131,11 @@ def build_fig6(df_cds: pd.DataFrame, val01_rec: dict, val03_rec: dict, master_pr
     axB3_r.bar([1 - 0.17, 1 + 0.17], [e1, e3], width=0.30, color=[C_NAVY, C_OCHRE], alpha=0.72, edgecolor="white", hatch="///")
     axB3_r.text(1 - 0.17, e1 + 0.35, f"LLR\n{val01_rec['esm1b_llr']:.1f}", ha="center", va="bottom", fontsize=4.85, color=C_NAVY, fontweight="bold", linespacing=0.95)
     axB3_r.text(1 + 0.17, e3 + 0.35, f"LLR\n{val03_rec['esm1b_llr']:.1f}", ha="center", va="bottom", fontsize=4.85, color=C_OCHRE, fontweight="bold", linespacing=0.95)
-    axB3_r.set_ylim(0, 17.8)
+    axB3_r.set_ylim(0, 19.2)
     axB3_r.set_ylabel("ESM1b (-LLR)", color=C_TEXT, fontsize=6.1)
     axB3.set_xticks([0, 1])
     axB3.set_xticklabels(["AlphaMissense", "ESM1b"], fontsize=5.9)
-    axB3.set_title("Sequence priors", loc="left", fontsize=6.5, color=C_INK, pad=3)
+    axB3.set_title("Sequence priors (hatched: ESM1b)", loc="left", fontsize=5.8, color=C_INK, pad=3)
 
     # Panel C: Leu54 structural context (legend OUTSIDE above axes!)
     axC = fig.add_subplot(gs[1, 1])
@@ -1298,6 +1318,10 @@ def main() -> None:
     master_prs.slide_width = Inches(13.333)
     master_prs.slide_height = Inches(7.5)
     master_prs.core_properties.author = "Sebahattin Cirak, MD"
+    master_prs.core_properties.last_modified_by = "Sebahattin Cirak, MD"
+    master_prs.core_properties.created = datetime(2026, 12, 25, 14, 0, 0)
+    master_prs.core_properties.modified = datetime(2026, 12, 25, 14, 0, 0)
+    master_prs.core_properties.title = "DMD Dual-Track v4.16 All Figures (450 DPI)"
     master_prs.core_properties.comments = ""
 
     build_fig1(master_prs)
