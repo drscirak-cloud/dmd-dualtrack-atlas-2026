@@ -30,7 +30,7 @@ Affiliations:
 
 11. West German Genome Center (WGGC), Faculty of Medicine, University of Cologne, Cologne, Germany
 
-Correspondence: Sebahattin Cirak, MD, Division of Neuropediatrics, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University, Frauensteige 10, 89075 Ulm, Germany. Tel. +49 731 500 57010. Fax +49 731 500 57011. Email: sebahattin.cirak@uni-ulm.de
+Correspondence: Univ.-Prof. Dr. med. Sebahattin Cirak, Division of Neuropediatrics, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University, Frauensteige 10, 89075 Ulm, Germany. Tel. +49 731 500 57025. Fax +49 731 500 57011. Email: sebahattin.cirak@uni-ulm.de
 
 Licensing: Source code under MIT License; original derived atlas outputs, REVEL-free structured open web portal, 19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (ucsc_v4_16/), all eight figures, and manuscript under CC-BY-NC-4.0; gnomAD v4.1 primary allele-frequency overlay under CC0 1.0; Illumina SpliceAI models and CLI cache under CC BY-NC 4.0 (source PolyForm Strict 1.0.0).
 
@@ -206,7 +206,7 @@ The authors declare no competing financial or non-financial interests.
 
 Author Biographies
 
-Sebahattin Cirak, MD, is a pediatric neurologist and clinician-scientist at Ulm University Medical Center and the German Center for Child and Adolescent Health (DZKJ), specializing in neuromuscular genetics, dystrophinopathies, and translational variant interpretation.
+Univ.-Prof. Dr. med. Sebahattin Cirak is W3 Professor of Neuropediatrics and Social Pediatrics and clinician-scientist at Ulm University Medical Center and the German Center for Child and Adolescent Health (DZKJ), specializing in neuromuscular genetics, dystrophinopathies, and translational variant interpretation.
 
 Uğur Akpulat, PhD, is an associate professor of medical biology at Kastamonu University focusing on Duchenne muscular dystrophy, skeletal muscle atrophy, non-coding RNAs, and molecular biomarkers.
 

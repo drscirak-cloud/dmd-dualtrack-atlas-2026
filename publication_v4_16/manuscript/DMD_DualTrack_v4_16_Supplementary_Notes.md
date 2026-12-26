@@ -26,7 +26,7 @@ Affiliations:
 
 11. West German Genome Center (WGGC), Faculty of Medicine, University of Cologne, Cologne, Germany
 
-Correspondence: Sebahattin Cirak, MD (sebahattin.cirak@uni-ulm.de)
+Correspondence: Univ.-Prof. Dr. med. Sebahattin Cirak (sebahattin.cirak@uni-ulm.de)
 
 Funding: German Federal Ministry of Education and Research (BMBF), grant 01GL2407A, German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm. Additional support came from the Deutsche Forschungsgemeinschaft (DFG) Emmy Noether Programme (CI 218/1-1), sequencing grant CI 218/5-1 (SC), and West German Genome Center (WGGC, project number 407493903).
 
