@@ -201,8 +201,8 @@
     "table_s17_unique_alleles": 191
   },
   "tables_sha256": {
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "369fb251d7adc3afa7aac11da1386428c8609e41956405ce39ef8bff20290958",
-    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "82017dd667ec332266c2818804abfe5d9c25a33d1491491f8e55a366b8ff3495",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "31698a5c5181fb14d8b47a70f2fb4d2b92e6ed9e38147a4809af2a6cccb2515e",
+    "DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "6f15effc4ec0c69c151286f0cafa419d228af90de8da1e84adf5533fe36ca7a7",
     "Table1_Missense_Benchmark_Summary_v4_16.csv": "57c557c3e8698aaff36f76cb37aefa044e76a4135661c76085d6a32d8ddec575",
     "Table2_CrossModel_Splicing_Threshold_Performance_v4_16.csv": "6ff667e7f6d6c06b296224701e88fb0774b1560c4d75cb098eda4196f930197c",
     "Table3_Deletion_Methodological_Evaluation_v4_16.csv": "83adc184920abf961ad2f03c2562d1a9eb2aefaec926650a6db1aab63ec0eb22",
@@ -318,8 +318,8 @@
     "repaired_data/pdb_renders_3d/9D58_3d.png": "9389acad8b4553a8972c1a4addafa69f745b7b3b43a429616d7ae11f19e2de2d",
     "repaired_data/pdb_renders_3d/pdb_3d_coords.json": "0285efc9d5c47d46c93d30de0828b806ae7f956bb93d40c424be34930897f814",
     "repaired_data/spliceai_pangolin_cache_v4_16_NC.json": "bcb4543141d904146d6b26d6b87dac095430b9a7bc910f87d2b949c14c05bca0",
-    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "369fb251d7adc3afa7aac11da1386428c8609e41956405ce39ef8bff20290958",
-    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "82017dd667ec332266c2818804abfe5d9c25a33d1491491f8e55a366b8ff3495",
+    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables.xlsx": "31698a5c5181fb14d8b47a70f2fb4d2b92e6ed9e38147a4809af2a6cccb2515e",
+    "tables/DMD_DualTrack_v4_16_Main_and_Supplementary_Tables_Open.xlsx": "6f15effc4ec0c69c151286f0cafa419d228af90de8da1e84adf5533fe36ca7a7",
     "tables/Table1_Missense_Benchmark_Summary_v4_16.csv": "57c557c3e8698aaff36f76cb37aefa044e76a4135661c76085d6a32d8ddec575",
     "tables/Table2_CrossModel_Splicing_Threshold_Performance_v4_16.csv": "6ff667e7f6d6c06b296224701e88fb0774b1560c4d75cb098eda4196f930197c",
     "tables/Table3_Deletion_Methodological_Evaluation_v4_16.csv": "83adc184920abf961ad2f03c2562d1a9eb2aefaec926650a6db1aab63ec0eb22",
