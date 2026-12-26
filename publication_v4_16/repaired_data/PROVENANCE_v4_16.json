@@ -9,11 +9,11 @@
       "orcid": "0009-0001-1011-2618"
     },
     {
-      "name": "U\u011fur Akpulat, PhD",
+      "name": "Uğur Akpulat, PhD",
       "orcid": "0000-0001-8126-8209"
     },
     {
-      "name": "\u00d6zkan \u00d6zdemir, PhD",
+      "name": "Özkan Özdemir, PhD",
       "orcid": "0000-0002-2647-6416"
     },
     {
@@ -21,11 +21,11 @@
       "orcid": "0000-0002-9868-0184"
     },
     {
-      "name": "Ulu\u00e7 Yi\u015f, MD",
+      "name": "Uluç Yiş, MD",
       "orcid": "0000-0001-8355-1411"
     },
     {
-      "name": "Slavica Ostoji\u0107, MD, PhD",
+      "name": "Slavica Ostojić, MD, PhD",
       "orcid": "0000-0002-8979-0445"
     },
     {
@@ -248,10 +248,9 @@
     "LICENSE_CODE_MIT.txt": "b7b8f9d9b4984b76f5a1992776d7448f47d10219a42408e8b41375e90f27a482",
     "LICENSE_DATA_CC_BY_NC_4_0.txt": "c4a503a64b3b69b1df390b82172ee2ffc61cddb31446fc57ecdaa79967025a99",
     "LICENSE_GNOMAD_CC0_1_0.txt": "f2721f694d21d764437f928d10b72be687de11d297e69a055f635394b2a614f7",
-    "README_PEER_REVIEW_v4_16.md": "9a5d9f340c26140e420a35b28671c2e67c3577955fb5e9a1b4e6b6ac8659015e",
+    "README_PEER_REVIEW_v4_16.md": "a75d46a2cd1211e4860df3c90e4896c8f06b8c706f5dad3d0dc621fc5d5e5f97",
     "code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py": "237c80dfae6cef2905da465c96bc5ebd8c610beb63ba5efc11f60182a8e374f3",
     "code_reproducibility/fetch_revel_enst00000357033_v4_16.py": "3aaefdf48fee75dcf6dfd3799ba7b8ba3a9fc3e96d8a718bd07f7a3a88e92e2f",
-    "code_reproducibility/generate_all_figures_v4_16.py": "508545a3abe1d8987f48f079132326ea6216802c1810695e1a9f41f4fc063013",
     "code_reproducibility/recompute_all_bootstraps_and_table3_v4_16.py": "d75ccc569ca0b19fe3cb38a8082d3e7a63560bcf0c8db98bed5b09e055aaa4db",
     "code_reproducibility/requirements.txt": "f4543119e6ec22321efabc16c3c3e1c4b8ae1a9f3ac92e3036d0510174dc7bc4",
     "code_reproducibility/run_track3_v3_2_5_corrected_evaluation.py": "0f9a5be015ebbd5e713c557cfcb81d21440e429106de570701cf4f426cabe057",
@@ -298,8 +297,6 @@
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.pptx": "d806b5e267b097d1cbe37bdd406f5e43cdd4c22b78012ab0d03b125f6e40df07",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.svg": "b9d9976d1d1d48f2b3bd6b99c0a8b2143996483d2c075fe90722197ed100f650",
     "figures_600dpi/FigS2_Genomic_Builds_ncRNA_Chromatin_v4_16.tif": "103316a555c3ef38cb5e07f969db276994408b0f69e1ed915085801e4066142a",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.docx": "75104f5f8b620ca7648f181b0f5ba9940b8999ebea76db9e96fdfe0de6bcd4b2",
-    "manuscript/Cover_Letter_BriefingsInBioinformatics_v4_16.md": "b82bb23f5488814d45d60b70b8872848418d6642d39bcbeddaa86b21e9e2489e",
     "manuscript/DMD_DualTrack_v4_16_Main_Tables_1_to_3.docx": "7f8942f84f6cc459c8030bbc6752bf6e526ea751b7fc21246eee928bab543519",
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.docx": "1c7ce6889ef50a010bdbfbdc05c0c7ea95e9de310e278aa7fb06735b70c5face",
     "manuscript/DMD_DualTrack_v4_16_Manuscript_BriefingsInBioinformatics.md": "5deeb7ac670b3503e852de6705e4582d5da02647953ce61eb12643bc5a644d8b",

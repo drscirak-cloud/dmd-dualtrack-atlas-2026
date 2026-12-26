@@ -31,9 +31,6 @@ python3 code_reproducibility/triage_dmd_variant.py chrX:32123456:A:C   # labeled
 python3 code_reproducibility/fetch_lovd_dmd_pdb_v4_16.py \
   --table-s2 tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
 python3 code_reproducibility/fetch_revel_enst00000357033_v4_16.py --help
-
-# 4. Regenerate all 8 publication figures (Figs. 1-6 and Figs. S1-S2; 600-DPI PNG/TIFF/PDF/SVG/PPTX) from primary CSV/JSON tables
-python3 code_reproducibility/generate_all_figures_v4_16.py
 ```
 
 ### B. Full Repository Checkout Only (10-Input In-Frame Deletion Reproduction)
@@ -47,7 +44,7 @@ python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py
 
 ## License Architecture (`Table S16`)
 
-- Original Python code, CLI, figure, verification, and fetcher scripts: MIT License (`LICENSE_CODE_MIT.txt`)
+- Original Python code, CLI, verification, and fetcher scripts: MIT License (`LICENSE_CODE_MIT.txt`)
 - Derived atlas outputs, 100%-REVEL-free web portal, 19-sheet open workbook (Tables 1-3 and S1-S16), REVEL-free UCSC Track Hub (`ucsc_v4_16/`), all 8 figures (Figs. 1-6 and Figs. S1-S2; 600 DPI), and manuscript: CC-BY-NC-4.0 (`LICENSE_DATA_CC_BY_NC_4_0.txt`)
 - Primary gnomAD v4.1 coding overlay (`repaired_data/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz`): CC0 1.0 (`LICENSE_GNOMAD_CC0_1_0.txt`)
 - Illumina SpliceAI CLI cache (`repaired_data/spliceai_pangolin_cache_v4_16_NC.json`): CC BY-NC 4.0 (upstream SpliceAI source code PolyForm Strict 1.0.0 not redistributed)

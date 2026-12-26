@@ -2,52 +2,52 @@
 
 **Manuscript:** *Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas* (*Briefings in Bioinformatics*, Problem Solving Protocol)  
 **Authors:** Sebahattin Cirak, MD ([0009-0001-1011-2618](https://orcid.org/0009-0001-1011-2618)), Uğur Akpulat, PhD ([0000-0001-8126-8209](https://orcid.org/0000-0001-8126-8209)), Özkan Özdemir, PhD ([0000-0002-2647-6416](https://orcid.org/0000-0002-2647-6416)), Daniel Bamborschke, MD ([0000-0002-9868-0184](https://orcid.org/0000-0002-9868-0184)), Uluç Yiş, MD ([0000-0001-8355-1411](https://orcid.org/0000-0001-8355-1411)), Slavica Ostojić, MD, PhD ([0000-0002-8979-0445](https://orcid.org/0000-0002-8979-0445)), Holger Thiele, MD ([0000-0003-4495-4597](https://orcid.org/0000-0003-4495-4597)), and Susanne Motameny, PhD ([0000-0003-1186-1108](https://orcid.org/0000-0003-1186-1108))  
-**Correspondence:** Sebahattin Cirak, MD, Division of Pediatric Neurology, Metabolics, and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University, Frauensteige 10, 89075 Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany · `sebahattin.cirak@uni-ulm.de` | Tel. +49 731 500 57010 | Fax +49 731 500 57011  
+**Correspondence:** Univ.-Prof. Dr. med. Sebahattin Cirak, Division of Neuropediatrics, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm University, Frauensteige 10, 89075 Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), Partner Site Ulm, Ulm, Germany; Center for Molecular Medicine Cologne (CMMC), Faculty of Medicine, University of Cologne, Cologne, Germany · `sebahattin.cirak@uni-ulm.de` | Tel. +49 731 500 57025 | Fax +49 731 500 57011  
 **Funding:** German Federal Ministry of Education and Research (BMBF), grant `01GL2407A` (DZKJ Partner Site Ulm); Deutsche Forschungsgemeinschaft (DFG) Emmy Noether Programme (`CI 218/1-1`), sequencing grant `CI 218/5-1`, and West German Genome Center (WGGC, `407493903`)  
 **Ethics (retrospective clinical case illustration):** University of Cologne Medical Faculty Ethics Committee approval `19-1269`
 
 ---
 
-## Planned Release Locations (Kept Private During Peer Review; Public Release Upon Publication)
+## Public Access Links (Release `v4.16.0`)
 
-- **Source Repository (planned public release):** https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026
-- **Interactive Web Portal (planned public release; 100% REVEL-Free, 6.73M-SNV Static Shard Explorer & Mol* 3D Viewer):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/
-- **UCSC Genome Browser Track Hub (planned public release; `hg38`, `ucsc_v4_16`, REVEL-Free, `hubCheck` Exit 0):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/ucsc_v4_16/hub.txt
+- **Code, Verification Scripts & Primary Tables (this repository):** https://github.com/drscirak-cloud/dmd-dualtrack-atlas-2026
+- **Interactive Web Portal (100% REVEL-Free, 6.73M-SNV Static Shard Explorer & Mol* 3D Viewer):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/
+- **UCSC Genome Browser Track Hub (`hg38`, `ucsc_v4_16`, REVEL-Free, `hubCheck` Exit 0):** https://drscirak-cloud.github.io/dmd-dualtrack-atlas-2026/ucsc_v4_16/hub.txt
+- **Full 6.73M-SNV Companion Dataset Archive (Zenodo, CC-BY-NC-4.0, code-free):** https://doi.org/10.5281/zenodo.25627577
 
 ---
 
-## Quick Start: Offline Single-Variant Triage CLI & Independent Verification
+## For Peer Reviewers: Independent Mathematical Verification (Quick Start)
 
-Standalone CLI and on-demand fetchers run on standard **Python 3.9+** stdlib only (`triage_dmd_variant.py`, `fetch_lovd_dmd_pdb_v4_16.py`, `fetch_revel_enst00000357033_v4_16.py`). Independent raw-data verification (`verify_v4_16_all_claims_offline.py`, including pure-NumPy exact tie-aware AP) requires only `numpy`, `pandas`, and `scipy`, whereas Track 3 nested deletion modeling (`run_track3_v3_2_5_corrected_evaluation.py`) additionally requires `scikit-learn` and `openpyxl`:
+Because ScholarOne blocks `.py` files inside journal uploads, all executable mathematical/statistical verification scripts, the clinical triage CLI, and primary source tables (including academic non-commercial `TableS17_REVEL_Reference_Scores_NC_v4_16.csv`) are organized directly here for one-step offline verification:
+
+| What to Verify | Exact Script | Command (run from repository root) |
+|---|---|---|
+| **1. All manuscript point estimates, Tables 1–3 & S1–S17, McNemar tests, Holm-Bonferroni, Henderson & 13 CLI tests** | `src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py` | `python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py` |
+| **2. All 10,000/20,000 bootstrap 95% CIs, DID shift (`+0.115`, `p = 0.0054`), LOVD-49 & Table 3 LOJO deletion refits** | `src/phase20_bib_v4_16/recompute_all_bootstraps_and_table3_v4_16.py` | `python3 src/phase20_bib_v4_16/recompute_all_bootstraps_and_table3_v4_16.py` |
+| **3. Offline single-variant clinical triage CLI (Python 3.9+ stdlib only, zero external packages)** | `src/phase20_bib_v4_16/triage_dmd_variant.py` | `python3 src/phase20_bib_v4_16/triage_dmd_variant.py --demo --table` |
+| **4. Full Track 3 unblinded deletion & initial 77-allele benchmark from 10 frozen CSV inputs** | `src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py` | `python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py` |
+
+Primary numeric tables are located in `publication_v4_16/tables/` (CSVs + workbooks) and `tables/` (10 frozen Track 1/2/3 inputs); compact caches and `PROVENANCE_v4_16.json` are in `publication_v4_16/repaired_data/`.
+
+### Additional CLI & Fetcher Examples
+
+Standalone CLI and on-demand fetchers run on standard **Python 3.9+** stdlib only (`triage_dmd_variant.py`, `fetch_lovd_dmd_pdb_v4_16.py`, `fetch_revel_enst00000357033_v4_16.py`). Independent raw-data verification (`verify_v4_16_all_claims_offline.py`) requires only `numpy`, `pandas`, and `scipy`; bootstrap/Table 3 recomputation (`recompute_all_bootstraps_and_table3_v4_16.py`) and Track 3 deletion modeling additionally require `scikit-learn` (and `openpyxl` for Track 3 workbook output):
 
 ```bash
-# 1. Run 6-scenario offline single-variant triage demo (< 2 s, stdlib only; prints RefChk & SpliceChk)
-python3 src/phase20_bib_v4_16/triage_dmd_variant.py --demo --table
-
-# 2. Query any GRCh38 DMD SNV (example: clinical VAL_01 p.His3309Arg; case-insensitive)
+# Query any GRCh38 DMD SNV (example: clinical VAL_01 p.His3309Arg; case-insensitive)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31182786:T:C
 
-# 3. Verify v4.16 transparency flags (unrounded P75 boundary, uncached 3-model splicing, unindexed GRCh38 REF)
+# Verify v4.16 transparency flags (unrounded P75 boundary, uncached 3-model splicing, unindexed GRCh38 REF)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32849738:C:T   # c.176G>A (74.96757% -> Stage 3)
 python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:31261301:T:C   # uncached comparator flag
-python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (true GRCh38 REF is G; returns REFERENCE_NOT_CHECKED)
-python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # labeled non-REF mismatch test at same unindexed site (also returns REFERENCE_NOT_CHECKED)
+python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:G:C   # unindexed GRCh38 site (returns REFERENCE_NOT_CHECKED)
+python3 src/phase20_bib_v4_16/triage_dmd_variant.py chrX:32123456:A:C   # non-REF mismatch test at unindexed site
 
-# 4. Run true independent raw-data recomputation across Tables 1-3, S2-S17, Track3 JSON & CLI
-python3 src/phase20_bib_v4_16/verify_v4_16_all_claims_offline.py
-
-# 4b. Recompute selected bootstrap CIs (Tables 1, S3, S4) and Table 3 deletion sensitivities directly from archived CSVs (does not recompute Table S7)
-python3 src/phase20_bib_v4_16/recompute_all_bootstraps_and_table3_v4_16.py
-
-# 5. Dry-run live Leiden LOVD v3 accession parser (142 valid DMD_/chrX_ IDs)
+# Dry-run live Leiden LOVD v3 accession parser (142 valid DMD_/chrX_ IDs)
 python3 src/phase20_bib_v4_16/fetch_lovd_dmd_pdb_v4_16.py \
   --table-s2 publication_v4_16/tables/TableS2_Expanded_PDB_Missense_ClinVar_LOVD_v4_16.csv --dry-run
-
-# 6. Reproduce Track 3 deletion and initial 77-allele benchmark offline (10/10 frozen hashes)
-python3 src/track3_nested_evaluation/run_track3_v3_2_5_corrected_evaluation.py
 ```
-
-Note on script scopes: standalone verification, CLI, figure, and linter scripts run directly from either the unpacked peer-review ZIP root (`code_reproducibility/`) or the full repository root (`src/phase20_bib_v4_16/`). Full-pipeline build scripts (`build_v4_16_all_tables_and_bundles.py`, `rebuild_clean_ucsc_hub_v4_16.py`, `build_portal_assets_v4_16.py`, `package_v4_16_repo_and_zips.py`, `audit_v4_16_zero_defect.py`) are archived for source transparency and operate on the full author build workspace (including the historical `publication_v4_15/` build cache, native UCSC Kent tools `bedToBigBed`/`hubCheck`, and Node.js).
 
 ---
 
