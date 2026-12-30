@@ -4676,7 +4676,7 @@
       "1 Xp21 contiguous multi-gene deletion project (2 WGS builds)",
       "1 unlocalized Mendeliome CNV"
     ],
-    "table_file": "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv",
+    "table_file": "TableS15_Clinical_WES_WGS_Series_v4_16.csv",
     "revel_note": "Per-variant REVEL comparator scores are excluded from this open JSON and consolidated in academic-NC Table S17.",
     "key_frozen_atlas_lookups": {
       "VAL_01_p_His3309Arg_8YT8": {

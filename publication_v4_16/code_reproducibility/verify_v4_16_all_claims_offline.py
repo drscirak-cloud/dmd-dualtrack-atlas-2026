@@ -426,7 +426,7 @@ def main() -> None:
     assert s4["Sensitivity_Cohort"].str.contains("14 carry ClinVar VUS").sum() == 6, "Table S4 Pure LOVD-49 VUS count must be 14"
 
     s1_txt = (tab / "TableS1_Original_77_ClinVar_Missense_v4_16.csv").read_text(encoding="utf-8")
-    s15_txt = (tab / "TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv").read_text(encoding="utf-8")
+    s15_txt = (tab / "TableS15_Clinical_WES_WGS_Series_v4_16.csv").read_text(encoding="utf-8")
     s16_txt = (tab / "TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv").read_text(encoding="utf-8")
     assert "0.895" not in s1_txt and "0.830" not in s1_txt, "Numeric REVEL leaked in Table S1!"
     assert "0.865" not in s15_txt and "PP3_Moderate" in s15_txt and "p.His3350Tyr" in s15_txt

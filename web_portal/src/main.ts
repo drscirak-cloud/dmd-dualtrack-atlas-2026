@@ -1073,7 +1073,7 @@ function renderMethods(): string {
           <a class="btn btn-ghost" href="./downloads/TableS12_Clinical_20Junctions_v4_16.csv" download>Table S12: 20 Clinical Deletion Junctions &amp; Full-Precision LOJO Predictions (.csv)</a>
           <a class="btn btn-ghost" href="./downloads/TableS13_Literature_60Junctions_Presence_v4_16.csv" download>Table S13: 60 Literature Deletion Junctions Presence Audit (.csv)</a>
           <a class="btn btn-ghost" href="./downloads/TableS14_Biopsy_WesternBlot_Evaluation_v4_16.csv" download>Table S14: Gherardi 2017 Muscle Biopsy Western-Blot Evaluation (.csv)</a>
-          <a class="btn btn-ghost" href="./downloads/TableS15_Cologne_WES_WGS_Clinical_Series_v4_16.csv" download>Table S15: De-Identified Clinical Case Illustration &amp; ACMG Criteria (6 Families .csv)</a>
+          <a class="btn btn-ghost" href="./downloads/TableS15_Clinical_WES_WGS_Series_v4_16.csv" download>Table S15: De-Identified Clinical Case Illustration &amp; ACMG Criteria (6 Families .csv)</a>
           <a class="btn btn-ghost" href="./downloads/TableS16_Data_Provenance_and_Split_Licenses_v4_16.csv" download>Table S16: Verified Data Provenance &amp; Per-Component License Registry (.csv)</a>
           <a class="btn btn-ghost" href="./downloads/cds_33174_original_v4_16_CC_BY_NC.json.gz" download>Original Coding Atlas (33,174 SNVs + ESM1b, 0 REVEL, CC-BY-NC-4.0 .json.gz)</a>
           <a class="btn btn-ghost" href="./downloads/gnomad_v4_1_dmd_cds_overlay_v4_16_CC0.tsv.gz" download>gnomAD v4.1 Primary Coding Overlay (CC0 1.0 .tsv.gz)</a>
