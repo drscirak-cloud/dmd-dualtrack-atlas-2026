@@ -49,3 +49,28 @@ keywords:
   - saturation mutagenesis atlas
   - OpenSpliceAI
 abstract: "Executable single-variant triage CLI, 6,725,799-SNV GRCh38 saturation atlas, REVEL-free structured web portal and hg38 UCSC Track Hub (ucsc_v4_16), ClinVar+LOVD 5-PDB missense benchmark with all-predictor within-same-PDB concordance decomposition (stratified and residue-clustered 95% CIs, 24-row per-PDB breakdown, 3-globular and 4-PDB macro-averages, exact tie-aware average precision, symmetric Strict-52 with template-collapse disclosure, and 11-control LOO sensitivity), cross-model splicing threshold evaluation, in-frame deletion evaluation with archived 5-seed inter-run reproducibility table, automated raw-data verification, and de-identified clinical case illustration for DMD."
+preferred-citation:
+  type: article
+  title: "Domain-Matched Structural Templates and Cross-Model Splicing Audits Resolve Pitfalls in DMD Variant Triage Across a 6.73-Million-SNV Atlas"
+  authors:
+    - family-names: "Cirak"
+      given-names: "Sebahattin"
+      orcid: "https://orcid.org/0009-0001-1011-2618"
+    - family-names: "Akpulat"
+      given-names: "Uğur"
+    - family-names: "Özdemir"
+      given-names: "Özkan"
+    - family-names: "Bamborschke"
+      given-names: "Daniel"
+    - family-names: "Yiş"
+      given-names: "Uluç"
+    - family-names: "Ostojić"
+      given-names: "Slavica"
+    - family-names: "Thiele"
+      given-names: "Holger"
+    - family-names: "Motameny"
+      given-names: "Susanne"
+  year: 2026
+  journal: "medRxiv"
+  doi: "10.64898/2026.12.30.26371754"
+  url: "https://doi.org/10.64898/2026.12.30.26371754"
